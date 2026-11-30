@@ -17,7 +17,7 @@
             @foreach (var item in Model)
             {
                 <div class="item">
-                    <a href="@Url.Action("DetailsProducts", "Menu", new { id = item.ProductID })">
+                    <a href="@Url.Action("DetailsProducts", "Index", new { id = item.ProductID })">
                         <img src="@Url.Content("~/" + item.ProductImage)"
                              alt="@item.ProductName">
                     </a>

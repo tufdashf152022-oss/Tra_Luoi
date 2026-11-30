@@ -18,6 +18,7 @@ namespace Tra_Luoi.Models
         public Topping()
         {
             this.OrderDetail_Topping = new HashSet<OrderDetail_Topping>();
+            this.Product_Topping = new HashSet<Product_Topping>();
         }
     
         public string ToppingID { get; set; }
@@ -27,5 +28,7 @@ namespace Tra_Luoi.Models
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderDetail_Topping> OrderDetail_Topping { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Product_Topping> Product_Topping { get; set; }
     }
 }

@@ -18,6 +18,8 @@ namespace Tra_Luoi.Models
         public Product()
         {
             this.OrderDetails = new HashSet<OrderDetail>();
+            this.Product_Topping = new HashSet<Product_Topping>();
+            this.OptionGroups = new HashSet<OptionGroup>();
         }
     
         public string ProductID { get; set; }
@@ -32,5 +34,9 @@ namespace Tra_Luoi.Models
         public virtual Category Category { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderDetail> OrderDetails { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Product_Topping> Product_Topping { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<OptionGroup> OptionGroups { get; set; }
     }
 }

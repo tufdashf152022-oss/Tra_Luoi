@@ -218,7 +218,13 @@
     <Compile Include="Models\Category.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Detail_News.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Discount.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DrinkOption.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Employees.cs" />
@@ -228,11 +234,20 @@
     <Compile Include="Models\Job_Stores.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\NewPromotion.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\News.cs" />
+    <Compile Include="Models\OptionGroup.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Order.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderDetail.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\OrderDetail_Option.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderDetail_Topping.cs">
@@ -255,6 +270,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>ProductModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Product_Topping.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Store.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
@@ -296,6 +314,7 @@
     <Content Include="Views\Menu\trasua.cshtml" />
     <Content Include="Views\Menu\travaivixa.cshtml" />
     <Content Include="Views\Index\Disan.cshtml" />
+    <Content Include="Views\Index\DetailsProducts.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

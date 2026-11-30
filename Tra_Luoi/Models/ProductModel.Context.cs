@@ -37,5 +37,11 @@ namespace Tra_Luoi.Models
         public virtual DbSet<Job_Stores> Job_Stores { get; set; }
         public virtual DbSet<Job> Jobs { get; set; }
         public virtual DbSet<Store> Stores { get; set; }
+        public virtual DbSet<NewPromotion> NewPromotions { get; set; }
+        public virtual DbSet<Detail_News> Detail_News { get; set; }
+        public virtual DbSet<DrinkOption> DrinkOptions { get; set; }
+        public virtual DbSet<OptionGroup> OptionGroups { get; set; }
+        public virtual DbSet<OrderDetail_Option> OrderDetail_Option { get; set; }
+        public virtual DbSet<Product_Topping> Product_Topping { get; set; }
     }
 }

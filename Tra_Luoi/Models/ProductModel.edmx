@@ -37,6 +37,15 @@
           <Property Name="CatID" Type="char" MaxLength="5" Nullable="false" />
           <Property Name="CatName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="Detail_News">
+          <Key>
+            <PropertyRef Name="Detail_News_ID" />
+          </Key>
+          <Property Name="Detail_News_ID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="NewPromotion_Id" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="Content" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Created_At" Type="date" />
+        </EntityType>
         <EntityType Name="Discount">
           <Key>
             <PropertyRef Name="DiscountID" />
@@ -49,6 +58,15 @@
           <Property Name="StartDate" Type="date" Nullable="false" />
           <Property Name="EndDate" Type="date" Nullable="false" />
           <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="DrinkOption">
+          <Key>
+            <PropertyRef Name="DrinkOption_ID" />
+          </Key>
+          <Property Name="DrinkOption_ID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="OptionGroupID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="DrinkOptionName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AdditionalPrice" Type="money" />
         </EntityType>
         <EntityType Name="Job_Stores">
           <Key>
@@ -80,6 +98,23 @@
           <Property Name="Benefits" Type="nvarchar(max)" Nullable="false" />
           <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="Created_At" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NewPromotion">
+          <Key>
+            <PropertyRef Name="NewPromotion_Id" />
+          </Key>
+          <Property Name="NewPromotion_Id" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="Image_NewPromotion" Type="nvarchar" MaxLength="255" />
+          <Property Name="Title" Type="nvarchar" MaxLength="255" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="OptionGroup">
+          <Key>
+            <PropertyRef Name="OptionGroupID" />
+          </Key>
+          <Property Name="OptionGroupID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="OptionGroupName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="Order">
           <Key>
@@ -115,6 +150,15 @@
           <Property Name="IceLevel" Type="nvarchar" MaxLength="10" />
           <Property Name="Note" Type="nvarchar" MaxLength="255" />
         </EntityType>
+        <EntityType Name="OrderDetail_Option">
+          <Key>
+            <PropertyRef Name="OrderDetail_Option_ID" />
+          </Key>
+          <Property Name="OrderDetail_Option_ID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="OrderDetailID" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="DrinkOption_ID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="Price" Type="money" Nullable="false" />
+        </EntityType>
         <EntityType Name="OrderDetail_Topping">
           <Key>
             <PropertyRef Name="OrderDetail_ToppingID" />
@@ -136,6 +180,22 @@
           <Property Name="Description" Type="nvarchar" MaxLength="255" />
           <Property Name="IsAvailable" Type="bit" />
           <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="Product_Topping">
+          <Key>
+            <PropertyRef Name="Product_Topping_Id" />
+          </Key>
+          <Property Name="Product_Topping_Id" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="ProductID" Type="nvarchar" MaxLength="10" />
+          <Property Name="ToppingID" Type="char" MaxLength="7" />
+        </EntityType>
+        <EntityType Name="ProductOption_Group">
+          <Key>
+            <PropertyRef Name="ProductID" />
+            <PropertyRef Name="OptionGroupID" />
+          </Key>
+          <Property Name="ProductID" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="OptionGroupID" Type="char" MaxLength="7" Nullable="false" />
         </EntityType>
         <EntityType Name="Store">
           <Key>
@@ -197,6 +257,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__Detail_Ne__NewPr__2A164134">
+          <End Role="NewPromotion" Type="Self.NewPromotion" Multiplicity="1" />
+          <End Role="Detail_News" Type="Self.Detail_News" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NewPromotion">
+              <PropertyRef Name="NewPromotion_Id" />
+            </Principal>
+            <Dependent Role="Detail_News">
+              <PropertyRef Name="NewPromotion_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DrinkOpti__Optio__0C85DE4D">
+          <End Role="OptionGroup" Type="Self.OptionGroup" Multiplicity="1" />
+          <End Role="DrinkOption" Type="Self.DrinkOption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OptionGroup">
+              <PropertyRef Name="OptionGroupID" />
+            </Principal>
+            <Dependent Role="DrinkOption">
+              <PropertyRef Name="OptionGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__Job_Store__Job_I__76969D2E">
           <End Role="Jobs" Type="Self.Jobs" Multiplicity="0..1" />
           <End Role="Job_Stores" Type="Self.Job_Stores" Multiplicity="*" />
@@ -230,6 +314,30 @@
             </Principal>
             <Dependent Role="Order">
               <PropertyRef Name="DiscountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderDeta__Drink__14270015">
+          <End Role="DrinkOption" Type="Self.DrinkOption" Multiplicity="1" />
+          <End Role="OrderDetail_Option" Type="Self.OrderDetail_Option" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DrinkOption">
+              <PropertyRef Name="DrinkOption_ID" />
+            </Principal>
+            <Dependent Role="OrderDetail_Option">
+              <PropertyRef Name="DrinkOption_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderDeta__Order__151B244E">
+          <End Role="OrderDetail" Type="Self.OrderDetail" Multiplicity="1" />
+          <End Role="OrderDetail_Option" Type="Self.OrderDetail_Option" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderDetail">
+              <PropertyRef Name="OrderDetailID" />
+            </Principal>
+            <Dependent Role="OrderDetail_Option">
+              <PropertyRef Name="OrderDetailID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -293,17 +401,72 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__Product_T__Produ__06CD04F7">
+          <End Role="Product" Type="Self.Product" Multiplicity="0..1" />
+          <End Role="Product_Topping" Type="Self.Product_Topping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="Product_Topping">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Product_T__Toppi__05D8E0BE">
+          <End Role="Topping" Type="Self.Topping" Multiplicity="0..1" />
+          <End Role="Product_Topping" Type="Self.Product_Topping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Topping">
+              <PropertyRef Name="ToppingID" />
+            </Principal>
+            <Dependent Role="Product_Topping">
+              <PropertyRef Name="ToppingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ProductOp__Optio__10566F31">
+          <End Role="OptionGroup" Type="Self.OptionGroup" Multiplicity="1" />
+          <End Role="ProductOption_Group" Type="Self.ProductOption_Group" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OptionGroup">
+              <PropertyRef Name="OptionGroupID" />
+            </Principal>
+            <Dependent Role="ProductOption_Group">
+              <PropertyRef Name="OptionGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ProductOp__Produ__0F624AF8">
+          <End Role="Product" Type="Self.Product" Multiplicity="1" />
+          <End Role="ProductOption_Group" Type="Self.ProductOption_Group" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="ProductOption_Group">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="ModelsStoreContainer">
           <EntitySet Name="Applications" EntityType="Self.Applications" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Candidates" EntityType="Self.Candidates" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Detail_News" EntityType="Self.Detail_News" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Discount" EntityType="Self.Discount" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DrinkOption" EntityType="Self.DrinkOption" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Job_Stores" EntityType="Self.Job_Stores" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Jobs" EntityType="Self.Jobs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NewPromotion" EntityType="Self.NewPromotion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OptionGroup" EntityType="Self.OptionGroup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderDetail" EntityType="Self.OrderDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderDetail_Option" EntityType="Self.OrderDetail_Option" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderDetail_Topping" EntityType="Self.OrderDetail_Topping" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product_Topping" EntityType="Self.Product_Topping" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductOption_Group" EntityType="Self.ProductOption_Group" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Store" EntityType="Self.Store" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Topping" EntityType="Self.Topping" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK__Applicati__Candi__7E37BEF6" Association="Self.FK__Applicati__Candi__7E37BEF6">
@@ -318,6 +481,14 @@
             <End Role="Store" EntitySet="Store" />
             <End Role="Applications" EntitySet="Applications" />
           </AssociationSet>
+          <AssociationSet Name="FK__Detail_Ne__NewPr__2A164134" Association="Self.FK__Detail_Ne__NewPr__2A164134">
+            <End Role="NewPromotion" EntitySet="NewPromotion" />
+            <End Role="Detail_News" EntitySet="Detail_News" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DrinkOpti__Optio__0C85DE4D" Association="Self.FK__DrinkOpti__Optio__0C85DE4D">
+            <End Role="OptionGroup" EntitySet="OptionGroup" />
+            <End Role="DrinkOption" EntitySet="DrinkOption" />
+          </AssociationSet>
           <AssociationSet Name="FK__Job_Store__Job_I__76969D2E" Association="Self.FK__Job_Store__Job_I__76969D2E">
             <End Role="Jobs" EntitySet="Jobs" />
             <End Role="Job_Stores" EntitySet="Job_Stores" />
@@ -329,6 +500,14 @@
           <AssociationSet Name="FK__Order__DiscountI__4222D4EF" Association="Self.FK__Order__DiscountI__4222D4EF">
             <End Role="Discount" EntitySet="Discount" />
             <End Role="Order" EntitySet="Order" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderDeta__Drink__14270015" Association="Self.FK__OrderDeta__Drink__14270015">
+            <End Role="DrinkOption" EntitySet="DrinkOption" />
+            <End Role="OrderDetail_Option" EntitySet="OrderDetail_Option" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderDeta__Order__151B244E" Association="Self.FK__OrderDeta__Order__151B244E">
+            <End Role="OrderDetail" EntitySet="OrderDetail" />
+            <End Role="OrderDetail_Option" EntitySet="OrderDetail_Option" />
           </AssociationSet>
           <AssociationSet Name="FK__OrderDeta__Order__4CA06362" Association="Self.FK__OrderDeta__Order__4CA06362">
             <End Role="Order" EntitySet="Order" />
@@ -349,6 +528,22 @@
           <AssociationSet Name="FK__Product__CatID__46E78A0C" Association="Self.FK__Product__CatID__46E78A0C">
             <End Role="Category" EntitySet="Category" />
             <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product_T__Produ__06CD04F7" Association="Self.FK__Product_T__Produ__06CD04F7">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="Product_Topping" EntitySet="Product_Topping" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product_T__Toppi__05D8E0BE" Association="Self.FK__Product_T__Toppi__05D8E0BE">
+            <End Role="Topping" EntitySet="Topping" />
+            <End Role="Product_Topping" EntitySet="Product_Topping" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ProductOp__Optio__10566F31" Association="Self.FK__ProductOp__Optio__10566F31">
+            <End Role="OptionGroup" EntitySet="OptionGroup" />
+            <End Role="ProductOption_Group" EntitySet="ProductOption_Group" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ProductOp__Produ__0F624AF8" Association="Self.FK__ProductOp__Produ__0F624AF8">
+            <End Role="Product" EntitySet="Product" />
+            <End Role="ProductOption_Group" EntitySet="ProductOption_Group" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -415,6 +610,7 @@
           <NavigationProperty Name="Order" Relationship="Self.FK__OrderDeta__Order__4CA06362" FromRole="OrderDetail" ToRole="Order" />
           <NavigationProperty Name="OrderDetail_Topping" Relationship="Self.FK__OrderDeta__Order__534D60F1" FromRole="OrderDetail" ToRole="OrderDetail_Topping" />
           <NavigationProperty Name="Product" Relationship="Self.FK__OrderDeta__Produ__4D94879B" FromRole="OrderDetail" ToRole="Product" />
+          <NavigationProperty Name="OrderDetail_Option" Relationship="Models.FK__OrderDeta__Order__151B244E" FromRole="OrderDetail" ToRole="OrderDetail_Option" />
         </EntityType>
         <EntityType Name="OrderDetail_Topping">
           <Key>
@@ -441,6 +637,8 @@
           <Property Name="IsActive" Type="Boolean" />
           <NavigationProperty Name="Category" Relationship="Self.FK__Product__CatID__46E78A0C" FromRole="Product" ToRole="Category" />
           <NavigationProperty Name="OrderDetails" Relationship="Self.FK__OrderDeta__Produ__4D94879B" FromRole="Product" ToRole="OrderDetail" />
+          <NavigationProperty Name="Product_Topping" Relationship="Models.FK__Product_T__Produ__06CD04F7" FromRole="Product" ToRole="Product_Topping" />
+          <NavigationProperty Name="OptionGroups" Relationship="Models.ProductOption_Group" FromRole="Product" ToRole="OptionGroup" />
         </EntityType>
         <EntityType Name="Topping">
           <Key>
@@ -451,6 +649,7 @@
           <Property Name="Price" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
           <Property Name="IsAvailable" Type="Boolean" />
           <NavigationProperty Name="OrderDetail_Topping" Relationship="Self.FK__OrderDeta__Toppi__5441852A" FromRole="Topping" ToRole="OrderDetail_Topping" />
+          <NavigationProperty Name="Product_Topping" Relationship="Models.FK__Product_T__Toppi__05D8E0BE" FromRole="Topping" ToRole="Product_Topping" />
         </EntityType>
         <Association Name="FK__Product__CatID__46E78A0C">
           <End Role="Category" Type="Self.Category" Multiplicity="1" />
@@ -580,6 +779,40 @@
           <AssociationSet Name="FK__Job_Store__Store__75A278F5" Association="Models.FK__Job_Store__Store__75A278F5">
             <End Role="Store" EntitySet="Stores" />
             <End Role="Job_Stores" EntitySet="Job_Stores" />
+          </AssociationSet>
+          <EntitySet Name="NewPromotions" EntityType="Models.NewPromotion" />
+          <EntitySet Name="Detail_News" EntityType="Models.Detail_News" />
+          <EntitySet Name="DrinkOptions" EntityType="Models.DrinkOption" />
+          <EntitySet Name="OptionGroups" EntityType="Models.OptionGroup" />
+          <EntitySet Name="OrderDetail_Option" EntityType="Models.OrderDetail_Option" />
+          <EntitySet Name="Product_Topping" EntityType="Models.Product_Topping" />
+          <AssociationSet Name="FK__Detail_Ne__NewPr__2A164134" Association="Models.FK__Detail_Ne__NewPr__2A164134">
+            <End Role="NewPromotion" EntitySet="NewPromotions" />
+            <End Role="Detail_News" EntitySet="Detail_News" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DrinkOpti__Optio__0C85DE4D" Association="Models.FK__DrinkOpti__Optio__0C85DE4D">
+            <End Role="OptionGroup" EntitySet="OptionGroups" />
+            <End Role="DrinkOption" EntitySet="DrinkOptions" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderDeta__Drink__14270015" Association="Models.FK__OrderDeta__Drink__14270015">
+            <End Role="DrinkOption" EntitySet="DrinkOptions" />
+            <End Role="OrderDetail_Option" EntitySet="OrderDetail_Option" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderDeta__Order__151B244E" Association="Models.FK__OrderDeta__Order__151B244E">
+            <End Role="OrderDetail" EntitySet="OrderDetails" />
+            <End Role="OrderDetail_Option" EntitySet="OrderDetail_Option" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product_T__Produ__06CD04F7" Association="Models.FK__Product_T__Produ__06CD04F7">
+            <End Role="Product" EntitySet="Products" />
+            <End Role="Product_Topping" EntitySet="Product_Topping" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Product_T__Toppi__05D8E0BE" Association="Models.FK__Product_T__Toppi__05D8E0BE">
+            <End Role="Topping" EntitySet="Toppings" />
+            <End Role="Product_Topping" EntitySet="Product_Topping" />
+          </AssociationSet>
+          <AssociationSet Name="ProductOption_Group" Association="Models.ProductOption_Group">
+            <End Role="OptionGroup" EntitySet="OptionGroups" />
+            <End Role="Product" EntitySet="Products" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="Application">
@@ -722,6 +955,144 @@
               <PropertyRef Name="Store_ID" />
             </Dependent>
           </ReferentialConstraint>
+        </Association>
+        <EntityType Name="NewPromotion">
+          <Key>
+            <PropertyRef Name="NewPromotion_Id" />
+          </Key>
+          <Property Name="NewPromotion_Id" Type="String" Nullable="false" MaxLength="3" FixedLength="true" Unicode="false" />
+          <Property Name="Image_NewPromotion" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Detail_News" Relationship="Models.FK__Detail_Ne__NewPr__2A164134" FromRole="NewPromotion" ToRole="Detail_News" />
+        </EntityType>
+        <EntityType Name="Detail_News">
+          <Key>
+            <PropertyRef Name="Detail_News_ID" />
+          </Key>
+          <Property Name="Detail_News_ID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="NewPromotion_Id" Type="String" Nullable="false" MaxLength="3" FixedLength="true" Unicode="false" />
+          <Property Name="Content" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Created_At" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="NewPromotion" Relationship="Models.FK__Detail_Ne__NewPr__2A164134" FromRole="Detail_News" ToRole="NewPromotion" />
+        </EntityType>
+        <EntityType Name="DrinkOption">
+          <Key>
+            <PropertyRef Name="DrinkOption_ID" />
+          </Key>
+          <Property Name="DrinkOption_ID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="OptionGroupID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="DrinkOptionName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AdditionalPrice" Type="Decimal" Precision="19" Scale="4" />
+          <NavigationProperty Name="OptionGroup" Relationship="Models.FK__DrinkOpti__Optio__0C85DE4D" FromRole="DrinkOption" ToRole="OptionGroup" />
+          <NavigationProperty Name="OrderDetail_Option" Relationship="Models.FK__OrderDeta__Drink__14270015" FromRole="DrinkOption" ToRole="OrderDetail_Option" />
+        </EntityType>
+        <EntityType Name="OptionGroup">
+          <Key>
+            <PropertyRef Name="OptionGroupID" />
+          </Key>
+          <Property Name="OptionGroupID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="OptionGroupName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DrinkOptions" Relationship="Models.FK__DrinkOpti__Optio__0C85DE4D" FromRole="OptionGroup" ToRole="DrinkOption" />
+          <NavigationProperty Name="Products" Relationship="Models.ProductOption_Group" FromRole="OptionGroup" ToRole="Product" />
+        </EntityType>
+        <EntityType Name="OrderDetail_Option">
+          <Key>
+            <PropertyRef Name="OrderDetail_Option_ID" />
+          </Key>
+          <Property Name="OrderDetail_Option_ID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="OrderDetailID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="DrinkOption_ID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <NavigationProperty Name="DrinkOption" Relationship="Models.FK__OrderDeta__Drink__14270015" FromRole="OrderDetail_Option" ToRole="DrinkOption" />
+          <NavigationProperty Name="OrderDetail" Relationship="Models.FK__OrderDeta__Order__151B244E" FromRole="OrderDetail_Option" ToRole="OrderDetail" />
+        </EntityType>
+        <EntityType Name="Product_Topping">
+          <Key>
+            <PropertyRef Name="Product_Topping_Id" />
+          </Key>
+          <Property Name="Product_Topping_Id" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="ProductID" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ToppingID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="Product" Relationship="Models.FK__Product_T__Produ__06CD04F7" FromRole="Product_Topping" ToRole="Product" />
+          <NavigationProperty Name="Topping" Relationship="Models.FK__Product_T__Toppi__05D8E0BE" FromRole="Product_Topping" ToRole="Topping" />
+        </EntityType>
+        <Association Name="FK__Detail_Ne__NewPr__2A164134">
+          <End Type="Models.NewPromotion" Role="NewPromotion" Multiplicity="1" />
+          <End Type="Models.Detail_News" Role="Detail_News" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NewPromotion">
+              <PropertyRef Name="NewPromotion_Id" />
+            </Principal>
+            <Dependent Role="Detail_News">
+              <PropertyRef Name="NewPromotion_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DrinkOpti__Optio__0C85DE4D">
+          <End Type="Models.OptionGroup" Role="OptionGroup" Multiplicity="1" />
+          <End Type="Models.DrinkOption" Role="DrinkOption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OptionGroup">
+              <PropertyRef Name="OptionGroupID" />
+            </Principal>
+            <Dependent Role="DrinkOption">
+              <PropertyRef Name="OptionGroupID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderDeta__Drink__14270015">
+          <End Type="Models.DrinkOption" Role="DrinkOption" Multiplicity="1" />
+          <End Type="Models.OrderDetail_Option" Role="OrderDetail_Option" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DrinkOption">
+              <PropertyRef Name="DrinkOption_ID" />
+            </Principal>
+            <Dependent Role="OrderDetail_Option">
+              <PropertyRef Name="DrinkOption_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderDeta__Order__151B244E">
+          <End Type="Models.OrderDetail" Role="OrderDetail" Multiplicity="1" />
+          <End Type="Models.OrderDetail_Option" Role="OrderDetail_Option" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderDetail">
+              <PropertyRef Name="OrderDetailID" />
+            </Principal>
+            <Dependent Role="OrderDetail_Option">
+              <PropertyRef Name="OrderDetailID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Product_T__Produ__06CD04F7">
+          <End Type="Models.Product" Role="Product" Multiplicity="0..1" />
+          <End Type="Models.Product_Topping" Role="Product_Topping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product">
+              <PropertyRef Name="ProductID" />
+            </Principal>
+            <Dependent Role="Product_Topping">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Product_T__Toppi__05D8E0BE">
+          <End Type="Models.Topping" Role="Topping" Multiplicity="0..1" />
+          <End Type="Models.Product_Topping" Role="Product_Topping" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Topping">
+              <PropertyRef Name="ToppingID" />
+            </Principal>
+            <Dependent Role="Product_Topping">
+              <PropertyRef Name="ToppingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ProductOption_Group">
+          <End Type="Models.OptionGroup" Role="OptionGroup" Multiplicity="*" />
+          <End Type="Models.Product" Role="Product" Multiplicity="*" />
         </Association>
       </Schema>
     </edmx:ConceptualModels>
@@ -897,6 +1268,72 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="NewPromotions">
+            <EntityTypeMapping TypeName="Models.NewPromotion">
+              <MappingFragment StoreEntitySet="NewPromotion">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Image_NewPromotion" ColumnName="Image_NewPromotion" />
+                <ScalarProperty Name="NewPromotion_Id" ColumnName="NewPromotion_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Detail_News">
+            <EntityTypeMapping TypeName="Models.Detail_News">
+              <MappingFragment StoreEntitySet="Detail_News">
+                <ScalarProperty Name="Created_At" ColumnName="Created_At" />
+                <ScalarProperty Name="Content" ColumnName="Content" />
+                <ScalarProperty Name="NewPromotion_Id" ColumnName="NewPromotion_Id" />
+                <ScalarProperty Name="Detail_News_ID" ColumnName="Detail_News_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DrinkOptions">
+            <EntityTypeMapping TypeName="Models.DrinkOption">
+              <MappingFragment StoreEntitySet="DrinkOption">
+                <ScalarProperty Name="AdditionalPrice" ColumnName="AdditionalPrice" />
+                <ScalarProperty Name="DrinkOptionName" ColumnName="DrinkOptionName" />
+                <ScalarProperty Name="OptionGroupID" ColumnName="OptionGroupID" />
+                <ScalarProperty Name="DrinkOption_ID" ColumnName="DrinkOption_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OptionGroups">
+            <EntityTypeMapping TypeName="Models.OptionGroup">
+              <MappingFragment StoreEntitySet="OptionGroup">
+                <ScalarProperty Name="OptionGroupName" ColumnName="OptionGroupName" />
+                <ScalarProperty Name="OptionGroupID" ColumnName="OptionGroupID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderDetail_Option">
+            <EntityTypeMapping TypeName="Models.OrderDetail_Option">
+              <MappingFragment StoreEntitySet="OrderDetail_Option">
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="DrinkOption_ID" ColumnName="DrinkOption_ID" />
+                <ScalarProperty Name="OrderDetailID" ColumnName="OrderDetailID" />
+                <ScalarProperty Name="OrderDetail_Option_ID" ColumnName="OrderDetail_Option_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product_Topping">
+            <EntityTypeMapping TypeName="Models.Product_Topping">
+              <MappingFragment StoreEntitySet="Product_Topping">
+                <ScalarProperty Name="ToppingID" ColumnName="ToppingID" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="Product_Topping_Id" ColumnName="Product_Topping_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="ProductOption_Group" TypeName="Models.ProductOption_Group" StoreEntitySet="ProductOption_Group">
+            <EndProperty Name="Product">
+              <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+            </EndProperty>
+            <EndProperty Name="OptionGroup">
+              <ScalarProperty Name="OptionGroupID" ColumnName="OptionGroupID" />
+            </EndProperty>
+          </AssociationSetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

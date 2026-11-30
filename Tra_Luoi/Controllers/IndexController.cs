@@ -22,18 +22,42 @@ namespace Tra_Luoi.Controllers
         {
             return View();
         }
-        public ActionResult Menu()
+        public ActionResult Menu(String id)
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
-                List<Product> products = db.Products.ToList();
+                List<Product> products; 
+                    if(id == null)
+                {
+                    products = db.Products.ToList();
+                }
+                else
+                {
+                    products = db.Products.Where(p => p.CatID == id).ToList();
+                }
 
                 return View(products);
             }
         }
+        public ActionResult DetailsProducts(string id)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                Product product = db.Products.FirstOrDefault(p => p.ProductID == id);
+
+                if (product == null)
+                {
+                    return HttpNotFound();
+                }
+
+                return View(product);
+            }
+        }
         public ActionResult NewPromotion()
         {
-            return View();
+            Tra_LuoiDBContext db = new Tra_LuoiDBContext();
+            List<NewPromotion> NewsPromtion = db.NewPromotions.ToList();
+            return View(NewsPromtion);
         }
         public ActionResult Store()
         {
