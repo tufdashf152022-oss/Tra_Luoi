@@ -1,0 +1,143 @@
+﻿
+@model Tra_Luoi.ViewModels.ProductDetailViewModel
+
+@{
+    ViewBag.Title = "epdautam";
+    Layout = "~/Views/Shared/Tra_Luoi.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/products.css")" />
+}
+
+<main>
+    <div class="product-container">
+
+        <div class="product-image">
+            <img src="../img/z7955591112699_ca0ee584387e882be2383e1be277ff43.jpg"
+                 alt="@Model.Product.ProductName">
+        </div>
+
+        <div class="product-info">
+
+            <h1>@Model.Product.ProductName</h1>
+
+            <h2 id="productPrice">
+                @String.Format("{0:N0} VNĐ", Model.Product.ProductPrice)
+            </h2>
+
+            <p class="description">
+                @Model.Product.Description
+            </p>
+
+            <h3>Kích cỡ</h3>
+
+            <div class="size">
+                <button type="button" data-price="25000">S</button>
+                <button type="button" class="active" data-price="30000">M</button>
+                <button type="button" data-price="35000">L</button>
+            </div>
+
+            <h3>Chọn mức đá</h3>
+
+            <div class="ice-options">
+                <label>
+                    <input type="radio" name="ice" value="Không đá">
+                    Không đá
+                </label>
+
+                <label>
+                    <input type="radio" name="ice" value="Ít đá">
+                    Ít đá
+                </label>
+
+                <label>
+                    <input type="radio" name="ice" value="Bình thường" checked>
+                    Bình thường
+                </label>
+            </div>
+
+            <details class="topping-box">
+                <summary>
+                    <span>Chọn topping</span>
+                    <span class="topping-summary">Tùy chọn thêm</span>
+                </summary>
+
+                <div class="topping-content">
+
+                    <h4>Topping</h4>
+
+                    <div class="topping-options">
+
+                        @if (Model.Toppings != null && Model.Toppings.Any())
+                        {
+                            foreach (var topping in Model.Toppings)
+                            {
+                                <label>
+                                    <input type="checkbox"
+                                           class="topping-checkbox"
+                                           value="@topping.ToppingID"
+                                           data-price="@topping.Price">
+
+                                    @topping.ToppingName
+                                    (+@String.Format("{0:N0} VNĐ", topping.Price))
+                                </label>
+                            }
+                        }
+                        else
+                        {
+                            <p>Hiện chưa có topping cho sản phẩm này.</p>
+                        }
+
+                    </div>
+
+                    <p class="topping-note">
+                        Bạn có thể chọn nhiều loại topping.
+                    </p>
+
+                </div>
+            </details>
+
+            <h3>Số lượng</h3>
+
+            <input type="number" id="quantity"
+                   value="1" min="1">
+
+            <div class="total-price">
+                Tổng tiền:
+                <span id="totalPrice"></span>
+            </div>
+
+            <br>
+
+            <button type="button" class="buy-btn">
+                Thêm vào giỏ hàng
+            </button>
+
+            <button type="button" class="order-btn">
+                Mua ngay
+            </button>
+
+        </div>
+    </div>
+
+    <div class="detail">
+
+        <h2>Thông tin sản phẩm</h2>
+
+        <p>
+            Được chế biến từ dâu tằm tươi tuyển chọn,
+            giữ nguyên hương vị tự nhiên.
+        </p>
+
+        <p>
+            Giàu vitamin và chất chống oxy hóa,
+            giúp cơ thể luôn tươi mát và khỏe mạnh.
+        </p>
+
+    </div>
+</main>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/products.js")"></script>
+}

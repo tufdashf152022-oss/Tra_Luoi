@@ -1,0 +1,62 @@
+﻿
+
+@{
+    ViewBag.Title = "NewPromotion";
+    Layout = "~/Views/Shared/Tra_Luoi.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/newap.css")" />
+}
+
+<main class="news-page">
+
+    <!-- NEWS / PROMOTIONS -->
+    <div class="news-tabs">
+
+        <a href="#" class="tab">
+            <i class="bi bi-cup-straw"></i>
+            <span>News</span>
+        </a>
+
+        <a href="#" class="tab">
+            <i class="bi bi-cup-straw"></i>
+            <span>Promotions</span>
+        </a>
+
+    </div>
+
+    <!-- DANH SÁCH BÀI VIẾT -->
+    <section class="news-grid">
+
+        @foreach (var item in Model)
+        {
+            <article class="news-card">
+
+                <div class="news-image">
+                    <img src="@Url.Content("~/" + item.Image_NewPromotion)" />
+                    <span class="news-label">News</span>
+                </div>
+
+                <div class="news-content">
+
+                    <div class="news-title">
+                        <h2>@item.Title</h2>
+
+                        <a href="@Url.Action("Details", "News", new { id = item.NewPromotion_Id })">
+                            CHI TIẾT <span>›</span>
+                        </a>
+                    </div>
+
+                    <p>
+                        @item.Description
+                    </p>
+
+                </div>
+
+            </article>
+        }
+
+    </section>
+
+</main>
