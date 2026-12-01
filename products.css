@@ -1,0 +1,282 @@
+
+
+            
+            /* Giỏ hàng */
+            
+            .cart{
+                display:flex;
+                align-items:center;
+                gap:10px;
+                border:2px solid #d94135;
+                border-radius:8px;
+                padding:8px 14px;
+            }
+            
+            .cart i{
+                color:#f5b400;
+                font-size:24px;
+            }
+            
+            .count{
+                width:22px;
+                height:22px;
+                background:#ddd2c7;
+                color:#b43b2d;
+                border-radius:4px;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                font-size:13px;
+                font-weight:bold;
+            }
+            .acc{
+                display:flex;
+                align-items:center;
+                gap:20px;}
+            .product-container{
+                width:1200px;
+                margin:0px auto;
+                display:flex;
+                gap:70px;
+            }
+            
+            .product-image{
+                flex:1;
+            }
+            
+            .product-image img{
+                width:100%;
+                border-radius:10px;
+            }
+            
+            .product-info{
+                flex:1;
+            }
+            
+            .product-info h1{
+                color:#5B3A29;
+                font-size:42px;
+                margin-bottom:10px;
+            }
+            
+            .product-info h2{
+                text-align:left;
+                color:#D35400;
+                margin-bottom:20px;
+            }
+            
+            .description{
+                font-size:18px;
+                line-height:1.8;
+                color:#555;
+            }
+            
+            .size{
+                display:flex;
+                gap:15px;
+                margin:20px 0;
+            }
+            
+            .size button{
+                width:50px;
+                height:45px;
+                border:2px solid #5B3A29;
+                background:white;
+                cursor:pointer;
+                font-size:18px;
+            }
+            
+            .size button:hover,
+            .size .active{
+                background:#5B3A29;
+                color:white;
+            }
+
+/* =========================
+   TOPPING
+========================= */
+
+.topping-box {
+    margin: 25px 0;
+    border: 1px solid #dfcba7;
+    border-radius: 10px;
+    background: #fffdf8;
+    overflow: hidden;
+}
+
+    .topping-box summary {
+        padding: 15px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        list-style: none;
+        color: #5B3A29;
+        font-size: 18px;
+        font-weight: bold;
+        transition: .3s;
+    }
+
+        .topping-box summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .topping-box summary:hover {
+            background: #F8F3E8;
+        }
+
+        .topping-box summary .bi-chevron-down {
+            transition: .3s;
+        }
+
+    .topping-box[open] summary .bi-chevron-down {
+        transform: rotate(180deg);
+    }
+
+.topping-content {
+    padding: 5px 18px 20px;
+    border-top: 1px solid #e8dcc9;
+}
+
+    .topping-content h4 {
+        color: #5B3A29;
+        font-size: 16px;
+        margin: 18px 0 12px;
+    }
+
+.topping-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+    .topping-options label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 13px;
+        background: #F8F3E8;
+        border: 1px solid #dfcba7;
+        border-radius: 7px;
+        font-size: 14px;
+        color: #5B3A29;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .topping-options label:hover {
+            border-color: #8D6E63;
+        }
+
+    .topping-options input {
+        accent-color: #8D6E63;
+        cursor: pointer;
+    }
+
+    .topping-options label:has(input:checked) {
+        background: #eee1d0;
+        border-color: #8D6E63;
+    }
+
+.topping-note {
+    color: #888;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.topping-summary {
+    display: block;
+    color: #9b8066;
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+/* TỔNG TIỀN */
+
+.total-price {
+    color: #D35400;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+/* SỐ LƯỢNG */
+
+.quantity-section {
+    margin: 20px 0;
+}
+
+    .quantity-section h3 {
+        color: #5B3A29;
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+#quantity {
+    width: 80px;
+    padding: 10px;
+    font-size: 18px;
+}
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 700px) {
+    .product-container {
+        width: 90%;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .topping-options {
+        gap: 8px;
+    }
+
+        .topping-options label {
+            padding: 9px 10px;
+        }
+}
+            input[type=number]{
+                width:80px;
+                padding:10px;
+                font-size:18px;
+            }
+            
+            .buy-btn,
+            .order-btn{
+                padding:15px 35px;
+                border:none;
+                cursor:pointer;
+                font-size:18px;
+                border-radius:6px;
+                margin-right:15px;
+            }
+            
+            .buy-btn{
+                background:#5B3A29;
+                color:white;
+            }
+            
+            .order-btn{
+                background:#C49A6C;
+                color:white;
+            }
+            
+            .buy-btn:hover{
+                background:#3d261b;
+            }
+            
+            .order-btn:hover{
+                background:#a87c50;
+            }
+            
+            .detail{
+                width:1200px;
+                margin:50px auto;
+                line-height:1.8;
+                font-size:18px;
+            }
+            
+            .detail h2{
+                text-align:left;
+                color:#5B3A29;
+            }
