@@ -188,6 +188,7 @@
     <Content Include="img\z7955591127576_f8819339b7548feecd51849fecddb0a1.jpg" />
     <Content Include="img\z7955591130217_4bba29551173b25a61e5cfb01086b19b.jpg" />
     <Content Include="js\giohang.js" />
+    <Content Include="js\products.js" />
     <Content Include="Models\ProductModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>ProductModel.edmx</DependentUpon>
@@ -281,6 +282,7 @@
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewModels\ProductDetailViewModel.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Views\web.config" />
