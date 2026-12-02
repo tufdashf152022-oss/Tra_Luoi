@@ -1,9 +1,9 @@
-﻿
-@model Tra_Luoi.Models.Product
+﻿@model Tra_Luoi.Models.Product
 
 @{
     ViewBag.Title = "Chi tiết sản phẩm";
     Layout = "~/Views/Shared/Tra_Luoi.cshtml";
+    int basePrice = Convert.ToInt32(Model != null ? Model.ProductPrice : 0);
 }
 
 @section Styles {
@@ -25,7 +25,7 @@
                 <h1 id="product-name">@Model.ProductName</h1>
 
                 <h2 id="product-price">
-                    @string.Format("{0:N0} VNĐ", Model.ProductPrice)
+                    <span id="basePrice">@string.Format("{0:N0}đ", basePrice)</span>
                 </h2>
 
                 <p class="description">
@@ -35,16 +35,56 @@
                 <h3>Kích cỡ</h3>
 
                 <div class="size">
-                    <button type="button">S</button>
-                    <button type="button" class="active">M</button>
-                    <button type="button">L</button>
+                    <button type="button" data-size="S" data-price="@(basePrice > 5000 ? basePrice - 5000 : basePrice)">S</button>
+                    <button type="button" data-size="M" data-price="@basePrice" class="active">M</button>
+                    <button type="button" data-size="L" data-price="@(basePrice + 5000)">L</button>
                 </div>
 
-                <h3>Số lượng</h3>
+                @* KHỐI TÙY CHỈNH & TOPPING TỪ DATABASE *@
+                <details class="topping-box">
+                    <summary>
+                        <div>
+                            <span>Tùy chỉnh & Topping</span>
+                            <span id="toppingSummary" class="topping-summary">Chưa chọn tùy chỉnh</span>
+                        </div>
+                        <i class="bi bi-chevron-down"></i>
+                    </summary>
 
-                <input type="number" value="1" min="1">
+                    <div class="topping-content">
+                        <h4>Chọn mức đá</h4>
+                        <div class="topping-options">
+                            <label><input type="radio" name="ice" value="Đá bình thường" checked /><span>Đá bình thường</span></label>
+                            <label><input type="radio" name="ice" value="Ít đá" /><span>Ít đá</span></label>
+                            <label><input type="radio" name="ice" value="Không đá" /><span>Không đá</span></label>
+                        </div>
 
-                <br><br>
+                        @if (ViewBag.Toppings != null && ((IEnumerable<Tra_Luoi.Models.Topping>)ViewBag.Toppings).Any())
+                        {
+                            <h4>Thêm Topping</h4>
+                            <div class="topping-options">
+                                @foreach (var item in (IEnumerable<Tra_Luoi.Models.Topping>)ViewBag.Toppings)
+                                {
+                                    <label>
+                                        <input type="checkbox"
+                                               class="topping-checkbox"
+                                               value="@item.ToppingID"
+                                               data-price="@Convert.ToInt32(item.Price)" />
+                                        <span>@item.ToppingName (+@String.Format("{0:N0}", item.Price)đ)</span>
+                                    </label>
+                                }
+                            </div>
+                        }
+                    </div>
+                </details>
+
+                <div class="quantity-section">
+                    <h3>Số lượng</h3>
+                    <input type="number" id="quantity" value="1" min="1" max="99">
+                </div>
+
+                <div class="total-price">
+                    Tổng cộng: <span id="totalPrice">@string.Format("{0:N0}đ", basePrice)</span>
+                </div>
 
                 <button type="button" class="buy-btn btn-add">
                     Thêm vào giỏ hàng
@@ -72,3 +112,7 @@
         </p>
     }
 </main>
+
+
+    <script src="@Url.Content("~/js/products.js")"></script>
+

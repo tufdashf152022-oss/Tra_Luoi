@@ -50,9 +50,24 @@ namespace Tra_Luoi.Controllers
                     return HttpNotFound();
                 }
 
+                // Lấy danh sách Topping của riêng món này
+                var toppings = db.Product_Topping
+                                 .Where(pt => pt.ProductID == id && pt.Topping.IsAvailable != false)
+                                 .Select(pt => pt.Topping)
+                                 .ToList();
+
+                // Nếu món chưa gắn topping riêng, lấy tạm toàn bộ bảng Topping để test
+                if (!toppings.Any())
+                {
+                    toppings = db.Toppings.Where(t => t.IsAvailable != false).ToList();
+                }
+
+                ViewBag.Toppings = toppings;
+
                 return View(product);
             }
         }
+
         public ActionResult NewPromotion()
         {
             Tra_LuoiDBContext db = new Tra_LuoiDBContext();
