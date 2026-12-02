@@ -43,5 +43,7 @@ namespace Tra_Luoi.Models
         public virtual DbSet<OptionGroup> OptionGroups { get; set; }
         public virtual DbSet<OrderDetail_Option> OrderDetail_Option { get; set; }
         public virtual DbSet<Product_Topping> Product_Topping { get; set; }
+        public virtual DbSet<FAQ> FAQs { get; set; }
+        public virtual DbSet<FAQ_Category> FAQ_Category { get; set; }
     }
 }

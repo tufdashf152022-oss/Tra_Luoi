@@ -198,6 +198,7 @@
       <DependentUpon>ProductModel.edmx</DependentUpon>
       <LastGenOutput>ProductModel.cs</LastGenOutput>
     </Content>
+    <Content Include="Script\Faq.js" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -228,6 +229,12 @@
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Employees.cs" />
+    <Compile Include="Models\FAQ.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FAQ_Category.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Job.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
@@ -303,7 +310,6 @@
     <Content Include="Views\Index\Recruiment.cshtml" />
     <Content Include="Views\Index\Contact.cshtml" />
     <Content Include="Views\Index\FAQ.cshtml" />
-    <Content Include="Views\Index\News.cshtml" />
     <Content Include="Views\News\Details.cshtml" />
     <Content Include="Views\Index\Employees.cshtml" />
     <Content Include="Views\Employees\Employees.cshtml" />
@@ -315,6 +321,7 @@
     <Content Include="Views\Menu\travaivixa.cshtml" />
     <Content Include="Views\Index\Disan.cshtml" />
     <Content Include="Views\Index\DetailsProducts.cshtml" />
+    <Content Include="Views\Index\DetailPromotion.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="0996ebd588d2485a9b29f96831195ed1" Name="Diagram1" ZoomLevel="51">
+      <Diagram DiagramId="0996ebd588d2485a9b29f96831195ed1" Name="Diagram1" ZoomLevel="75">
         <EntityTypeShape EntityType="Models.Category" Width="1.5" PointX="0.75" PointY="7.375" IsExpanded="true" />
         <EntityTypeShape EntityType="Models.Discount" Width="1.5" PointX="0.75" PointY="1.75" IsExpanded="true" />
         <EntityTypeShape EntityType="Models.Order" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
@@ -41,6 +41,9 @@
         <AssociationConnector Association="Models.FK__Product_T__Produ__06CD04F7" />
         <AssociationConnector Association="Models.FK__Product_T__Toppi__05D8E0BE" />
         <AssociationConnector Association="Models.ProductOption_Group" />
+        <EntityTypeShape EntityType="Models.FAQ" Width="1.5" PointX="14.625" PointY="11.875" />
+        <EntityTypeShape EntityType="Models.FAQ_Category" Width="1.5" PointX="12.375" PointY="12.125" />
+        <AssociationConnector Association="Models.FK__FAQ__CategoryID__3E1D39E1" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

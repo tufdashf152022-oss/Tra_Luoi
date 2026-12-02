@@ -1,5 +1,5 @@
 ﻿
-
+@model IEnumerable<Tra_Luoi.Models.NewPromotion>
 @{
     ViewBag.Title = "NewPromotion";
     Layout = "~/Views/Shared/Tra_Luoi.cshtml";
@@ -43,7 +43,7 @@
                     <div class="news-title">
                         <h2>@item.Title</h2>
 
-                        <a href="@Url.Action("Details", "News", new { id = item.NewPromotion_Id })">
+                        <a href="@Url.Action("DetailPromotion", "Index", new { id = item.Detail_News.FirstOrDefault()?.Detail_News_ID })">
                             CHI TIẾT <span>›</span>
                         </a>
                     </div>

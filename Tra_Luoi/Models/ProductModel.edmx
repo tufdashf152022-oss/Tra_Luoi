@@ -68,6 +68,22 @@
           <Property Name="DrinkOptionName" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="AdditionalPrice" Type="money" />
         </EntityType>
+        <EntityType Name="FAQ">
+          <Key>
+            <PropertyRef Name="FAQ_Id" />
+          </Key>
+          <Property Name="FAQ_Id" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="255" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="CategoryID" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="FAQ_Category">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="100" />
+        </EntityType>
         <EntityType Name="Job_Stores">
           <Key>
             <PropertyRef Name="Job_Store_ID" />
@@ -281,6 +297,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__FAQ__CategoryID__3E1D39E1">
+          <End Role="FAQ_Category" Type="Self.FAQ_Category" Multiplicity="0..1" />
+          <End Role="FAQ" Type="Self.FAQ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FAQ_Category">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="FAQ">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__Job_Store__Job_I__76969D2E">
           <End Role="Jobs" Type="Self.Jobs" Multiplicity="0..1" />
           <End Role="Job_Stores" Type="Self.Job_Stores" Multiplicity="*" />
@@ -456,6 +484,8 @@
           <EntitySet Name="Detail_News" EntityType="Self.Detail_News" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Discount" EntityType="Self.Discount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DrinkOption" EntityType="Self.DrinkOption" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FAQ" EntityType="Self.FAQ" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FAQ_Category" EntityType="Self.FAQ_Category" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Job_Stores" EntityType="Self.Job_Stores" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Jobs" EntityType="Self.Jobs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NewPromotion" EntityType="Self.NewPromotion" Schema="dbo" store:Type="Tables" />
@@ -488,6 +518,10 @@
           <AssociationSet Name="FK__DrinkOpti__Optio__0C85DE4D" Association="Self.FK__DrinkOpti__Optio__0C85DE4D">
             <End Role="OptionGroup" EntitySet="OptionGroup" />
             <End Role="DrinkOption" EntitySet="DrinkOption" />
+          </AssociationSet>
+          <AssociationSet Name="FK__FAQ__CategoryID__3E1D39E1" Association="Self.FK__FAQ__CategoryID__3E1D39E1">
+            <End Role="FAQ_Category" EntitySet="FAQ_Category" />
+            <End Role="FAQ" EntitySet="FAQ" />
           </AssociationSet>
           <AssociationSet Name="FK__Job_Store__Job_I__76969D2E" Association="Self.FK__Job_Store__Job_I__76969D2E">
             <End Role="Jobs" EntitySet="Jobs" />
@@ -814,6 +848,12 @@
             <End Role="OptionGroup" EntitySet="OptionGroups" />
             <End Role="Product" EntitySet="Products" />
           </AssociationSet>
+          <EntitySet Name="FAQs" EntityType="Models.FAQ" />
+          <EntitySet Name="FAQ_Category" EntityType="Models.FAQ_Category" />
+          <AssociationSet Name="FK__FAQ__CategoryID__3E1D39E1" Association="Models.FK__FAQ__CategoryID__3E1D39E1">
+            <End Role="FAQ_Category" EntitySet="FAQ_Category" />
+            <End Role="FAQ" EntitySet="FAQs" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="Application">
           <Key>
@@ -1094,6 +1134,36 @@
           <End Type="Models.OptionGroup" Role="OptionGroup" Multiplicity="*" />
           <End Type="Models.Product" Role="Product" Multiplicity="*" />
         </Association>
+        <EntityType Name="FAQ">
+          <Key>
+            <PropertyRef Name="FAQ_Id" />
+          </Key>
+          <Property Name="FAQ_Id" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CategoryID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="FAQ_Category" Relationship="Models.FK__FAQ__CategoryID__3E1D39E1" FromRole="FAQ" ToRole="FAQ_Category" />
+        </EntityType>
+        <EntityType Name="FAQ_Category">
+          <Key>
+            <PropertyRef Name="CategoryID" />
+          </Key>
+          <Property Name="CategoryID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CategoryName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="FAQs" Relationship="Models.FK__FAQ__CategoryID__3E1D39E1" FromRole="FAQ_Category" ToRole="FAQ" />
+        </EntityType>
+        <Association Name="FK__FAQ__CategoryID__3E1D39E1">
+          <End Type="Models.FAQ_Category" Role="FAQ_Category" Multiplicity="0..1" />
+          <End Type="Models.FAQ" Role="FAQ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FAQ_Category">
+              <PropertyRef Name="CategoryID" />
+            </Principal>
+            <Dependent Role="FAQ">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1334,6 +1404,24 @@
               <ScalarProperty Name="OptionGroupID" ColumnName="OptionGroupID" />
             </EndProperty>
           </AssociationSetMapping>
+          <EntitySetMapping Name="FAQs">
+            <EntityTypeMapping TypeName="Models.FAQ">
+              <MappingFragment StoreEntitySet="FAQ">
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="FAQ_Id" ColumnName="FAQ_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FAQ_Category">
+            <EntityTypeMapping TypeName="Models.FAQ_Category">
+              <MappingFragment StoreEntitySet="FAQ_Category">
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
