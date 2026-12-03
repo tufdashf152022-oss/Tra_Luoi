@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using Tra_Luoi.Models;
-
+using System.Data.Entity;
 namespace Tra_Luoi.Controllers
 {
     public class IndexController : Controller
@@ -85,9 +85,30 @@ namespace Tra_Luoi.Controllers
 
         public ActionResult NewPromotion()
         {
-            Tra_LuoiDBContext db = new Tra_LuoiDBContext();
-            List<NewPromotion> NewsPromtion = db.NewPromotions.ToList();
-            return View(NewsPromtion);
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                List<NewPromotion> NewsPromtion = db.NewPromotions
+                    .Include("Detail_News")
+                    .ToList();
+
+                return View(NewsPromtion);
+            }
+        }
+        public ActionResult DetailPromotion(String id)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                Detail_News detailNews = db.Detail_News
+                    .Include("NewPromotion")
+                    .FirstOrDefault(p => p.Detail_News_ID == id);
+
+                if (detailNews == null)
+                {
+                    return HttpNotFound();
+                }
+
+                return View(detailNews);
+            }
         }
         public ActionResult Store()
         {
@@ -103,13 +124,44 @@ namespace Tra_Luoi.Controllers
         {
             return View();
         }
-        public ActionResult FAQ()
+        public ActionResult FAQ(String id)
         {
-            return View();
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                var faq = db.FAQs.Include(f => f.FAQ_Category).ToList();
+                return View(faq);
+            }
         }
-        public ActionResult News()
+        public ActionResult GetFAQ(string searchName)
         {
-            return View();
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                var faq = db.FAQs.AsQueryable();
+
+                if (!string.IsNullOrWhiteSpace(searchName))
+                {
+                    searchName = searchName.Trim();
+
+                    faq = faq.Where(f =>
+                        f.Title.Contains(searchName) ||
+                        f.Description.Contains(searchName));
+                }
+
+                var results = faq.Select(f => new
+                {
+                    f.FAQ_Id,
+                    f.Title,
+                    f.Description,
+                    f.CategoryID,
+                    CategoryName = f.FAQ_Category.CategoryName
+                }).ToList();
+
+                return Json(new
+                {
+                    Data = results,
+                    TotalItems = results.Count
+                }, JsonRequestBehavior.AllowGet);
+            }
         }
         public ActionResult Employees()
         {

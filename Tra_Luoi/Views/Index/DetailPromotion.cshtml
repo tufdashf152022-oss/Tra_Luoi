@@ -1,0 +1,68 @@
+﻿
+@model Tra_Luoi.Models.Detail_News
+
+@{
+    ViewBag.Title = "DetailPromotion";
+    Layout = "~/Views/Shared/Tra_Luoi.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/new1.css")" />
+}
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <a href="#">Trang chủ</a> /
+    <a href="#">Tin tức</a> /
+    Chi tiết tin tức
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <img src="@Url.Content("~/" + Model.NewPromotion.Image_NewPromotion)"
+             alt="@Model.NewPromotion.Title">
+
+        <h3>@Model.NewPromotion.Title</h3>
+
+        <p>
+            @Model.NewPromotion.Description
+        </p>
+
+        <span class="category">TIN TỨC</span>
+
+        <div class="info">
+            <p><b>Danh mục:</b> Tin tức</p>
+            <p><b>Ngày đăng:</b> @(Model.Created_At?.ToString("dd/MM/yyyy"))</p>
+            <p><b>Thương hiệu:</b> Trà Lười</p>
+        </div>
+
+    </aside>
+
+    <!-- ARTICLE -->
+    <article class="article">
+
+        <div class="date">
+            TIN TỨC | @(Model.Created_At?.ToString("dd/MM/yyyy"))
+        </div>
+
+        <h1>@Model.NewPromotion.Title</h1>
+
+        <p class="intro">
+            @Model.NewPromotion.Description
+        </p>
+
+        <div class="content" style="white-space: pre-line;">
+            @Model.Content
+        </div>
+
+        <a href="@Url.Action("NewPromotion", "Index")" class="back">
+            ← Quay lại trang
+        </a>
+
+    </article>
+
+</main>

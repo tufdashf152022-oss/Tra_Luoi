@@ -209,4 +209,10 @@
     background: #b80000;
 }
 
+.faq-answer {
+    display: none;
+}
 
+    .faq-answer.active {
+        display: block;
+    }

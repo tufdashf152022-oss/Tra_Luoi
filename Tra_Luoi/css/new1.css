@@ -1,3 +1,4 @@
+
 /* MENU */
 
 header.main-header nav {
@@ -25,10 +26,7 @@ header.main-header nav {
             color: #d94135;
         }
 
-
-/* ==============================
-   BREADCRUMB
-============================== */
+/* BREADCRUMB */
 
 .breadcrumb {
     padding: 20px 7%;
@@ -42,8 +40,6 @@ header.main-header nav {
         text-decoration: none;
     }
 
-
-
 .container {
     width: 100%;
     margin: 0;
@@ -54,11 +50,10 @@ header.main-header nav {
     gap: 30px;
     align-items: start;
     background: #F8F3E8;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ==============================
-   SIDEBAR
-============================== */
+/* SIDEBAR */
 
 .sidebar {
     background: #FFFFFF;
@@ -102,9 +97,7 @@ header.main-header nav {
     line-height: 2;
 }
 
-/* ==============================
-   ARTICLE
-============================== */
+/* ARTICLE */
 
 .article {
     background: #FFFFFF;
@@ -158,3 +151,8 @@ header.main-header nav {
     .back:hover {
         color: #5B3A29;
     }
+.article .content {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
