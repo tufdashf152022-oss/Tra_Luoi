@@ -1,5 +1,3 @@
-
-
 /* =========================
    GIỎ HÀNG
 ========================= */
@@ -8,31 +6,25 @@
     display: flex;
     align-items: center;
     gap: 10px;
-
     border: 2px solid #d94135;
     border-radius: 8px;
-
     padding: 8px 14px;
 }
 
-.cart i {
-    color: #f5b400;
-    font-size: 24px;
-}
+    .cart i {
+        color: #f5b400;
+        font-size: 24px;
+    }
 
 .count {
     width: 22px;
     height: 22px;
-
     background: #ddd2c7;
     color: #b43b2d;
-
     border-radius: 4px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     font-size: 13px;
     font-weight: bold;
 }
@@ -60,10 +52,70 @@ main {
 .menu {
     width: 1200px;
     max-width: 100%;
-
     margin: 0 auto;
-
     padding: 50px 40px 70px;
+}
+
+
+/* =========================
+   BỐ CỤC 2 CỘT MENU & PHÂN LOẠI
+========================= */
+
+.menu-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.menu-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 20px;
+    border: 1px solid #e6dccf;
+    box-shadow: 0 4px 12px rgba(91, 58, 41, 0.06);
+}
+
+    .menu-sidebar h3 {
+        color: #c62828;
+        font-size: 20px;
+        margin: 0 0 15px;
+        padding-bottom: 12px;
+        border-bottom: 2px dashed #d8a900;
+        text-align: center;
+    }
+
+    .menu-sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .menu-sidebar ul li {
+            margin-bottom: 8px;
+        }
+
+            .menu-sidebar ul li a {
+                display: block;
+                padding: 10px 15px;
+                color: #5B3A29;
+                text-decoration: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 500;
+                transition: 0.25s;
+            }
+
+                .menu-sidebar ul li a:hover,
+                .menu-sidebar ul li a.active {
+                    background: #c62828;
+                    color: #ffffff;
+                }
+
+.menu-content {
+    flex: 1;
+    min-width: 0;
 }
 
 
@@ -73,9 +125,7 @@ main {
 
 .menu-grid {
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     column-gap: 50px;
     row-gap: 60px;
 }
@@ -87,71 +137,57 @@ main {
 
 .item {
     text-align: center;
-
     min-width: 0;
-
     padding: 20px 20px 35px;
-
     border-bottom: 2px dashed #d8a900;
 }
 
 
-/* =========================
+    /* =========================
    ẢNH SẢN PHẨM
 ========================= */
 
-.item img {
-    display: block;
-
-    width: 180px;
-    height: 180px;
-
-    object-fit: contain;
-
-    margin: 0 auto 15px;
-}
+    .item img {
+        display: block;
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        margin: 0 auto 15px;
+    }
 
 
-/* =========================
+    /* =========================
    TÊN TIẾNG ANH
 ========================= */
 
-.item h3 {
-    color: #c62828;
-
-    font-size: 20px;
-
-    font-weight: normal;
-
-    margin: 15px 0 8px;
-
-    min-height: 28px;
-}
+    .item h3 {
+        color: #c62828;
+        font-size: 20px;
+        font-weight: normal;
+        margin: 15px 0 8px;
+        min-height: 28px;
+    }
 
 
-/* =========================
+    /* =========================
    TÊN TIẾNG VIỆT
 ========================= */
 
-.item p {
-    font-size: 18px;
+    .item p {
+        font-size: 18px;
+        color: #333;
+        margin: 0 0 15px;
+        min-height: 26px;
+    }
 
-    color: #333;
+        .item p a {
+            color: #333;
+            text-decoration: none;
+        }
 
-    margin: 0 0 15px;
-
-    min-height: 26px;
-}
-
-.item p a {
-    color: #333;
-
-    text-decoration: none;
-}
-
-.item p a:hover {
-    color: #c62828;
-}
+            .item p a:hover {
+                color: #c62828;
+            }
 
 
 /* =========================
@@ -160,11 +196,8 @@ main {
 
 .price {
     font-size: 24px;
-
     color: #5B3A29;
-
     font-weight: bold;
-
     margin-bottom: 20px;
 }
 
@@ -175,20 +208,50 @@ main {
 
 .buy-btn {
     display: inline-block;
-
     background: #8D6E63;
-
     color: white;
-
     text-decoration: none;
-
     padding: 12px 28px;
-
     border-radius: 30px;
-
     transition: 0.3s;
 }
 
-.buy-btn:hover {
-    background: #5B3A29;
+    .buy-btn:hover {
+        background: #5B3A29;
+    }
+
+
+/* =========================
+   PHÂN TRANG 3 TRANG BÊN DƯỚI
+========================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 50px;
 }
+
+.page-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #8D6E63;
+    background: #ffffff;
+    color: #5B3A29;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .page-btn:hover {
+        background: #f3e9dc;
+    }
+
+    .page-btn.active {
+        background: #c62828;
+        border-color: #c62828;
+        color: #ffffff;
+    }

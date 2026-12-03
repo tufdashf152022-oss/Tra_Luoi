@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Tra_Luoi.Models;
 using System.Data.Entity;
+
 namespace Tra_Luoi.Controllers
 {
     public class IndexController : Controller
@@ -26,19 +27,40 @@ namespace Tra_Luoi.Controllers
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
-                List<Product> products;
-                if (id == null)
+                // Lấy danh sách loại thức uống cho cột phân loại bên góc trái
+                ViewBag.Categories = db.Categories.ToList();
+                ViewBag.SelectedCatID = id;
+                return View();
+            }
+        }
+
+        // Action AJAX cắt trang sản phẩm trả về PartialView (Chuẩn Slide Trang 20 của thầy)
+        public ActionResult LoadMenu(string catId = "", int pageNo = 0)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                List<Product> list;
+                if (string.IsNullOrEmpty(catId))
                 {
-                    products = db.Products.ToList();
+                    list = db.Products.ToList();
                 }
                 else
                 {
-                    products = db.Products.Where(p => p.CatID == id).ToList();
+                    list = db.Products.Where(p => p.CatID == catId).ToList();
                 }
 
-                return View(products);
+                // Chia đều tổng số món thành tối đa 3 trang
+                int pageSize = (int)Math.Ceiling(list.Count / 3.0);
+                if (pageSize < 1) pageSize = 1;
+
+                ViewBag.PageCount = Math.Min(3, (int)Math.Ceiling((double)list.Count / pageSize));
+                ViewBag.CurrentPage = pageNo;
+
+                List<Product> model = list.Skip(pageNo * pageSize).Take(pageSize).ToList();
+                return PartialView("_MenuPartial", model);
             }
         }
+
         public ActionResult DetailsProducts(string id)
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
