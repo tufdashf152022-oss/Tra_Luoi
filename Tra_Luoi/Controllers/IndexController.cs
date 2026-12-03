@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.Mvc;
 using Tra_Luoi.Models;
 using System.Data.Entity;
+
 namespace Tra_Luoi.Controllers
 {
     public class IndexController : Controller
@@ -26,19 +27,40 @@ namespace Tra_Luoi.Controllers
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
-                List<Product> products;
-                if (id == null)
+                // Lấy danh sách loại thức uống cho cột phân loại bên góc trái
+                ViewBag.Categories = db.Categories.ToList();
+                ViewBag.SelectedCatID = id;
+                return View();
+            }
+        }
+
+        // Action AJAX cắt trang sản phẩm trả về PartialView (Chuẩn Slide Trang 20 của thầy)
+        public ActionResult LoadMenu(string catId = "", int pageNo = 0)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                List<Product> list;
+                if (string.IsNullOrEmpty(catId))
                 {
-                    products = db.Products.ToList();
+                    list = db.Products.ToList();
                 }
                 else
                 {
-                    products = db.Products.Where(p => p.CatID == id).ToList();
+                    list = db.Products.Where(p => p.CatID == catId).ToList();
                 }
 
-                return View(products);
+                // Chia đều tổng số món thành tối đa 3 trang
+                int pageSize = (int)Math.Ceiling(list.Count / 3.0);
+                if (pageSize < 1) pageSize = 1;
+
+                ViewBag.PageCount = Math.Min(3, (int)Math.Ceiling((double)list.Count / pageSize));
+                ViewBag.CurrentPage = pageNo;
+
+                List<Product> model = list.Skip(pageNo * pageSize).Take(pageSize).ToList();
+                return PartialView("_MenuPartial", model);
             }
         }
+
         public ActionResult DetailsProducts(string id)
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
@@ -50,21 +72,36 @@ namespace Tra_Luoi.Controllers
                     return HttpNotFound();
                 }
 
-                // Lấy danh sách Topping của riêng món này
-                var toppings = db.Product_Topping
-                                 .Where(pt => pt.ProductID == id && pt.Topping.IsAvailable != false)
-                                 .Select(pt => pt.Topping)
-                                 .ToList();
+                return View(product);
+            }
+        }
 
-                // Nếu món chưa gắn topping riêng, lấy tạm toàn bộ bảng Topping để test
-                if (!toppings.Any())
+        // Action dành riêng cho AJAX gọi lấy danh sách Topping 
+        public ActionResult GetToppings(string id)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                // 1. Lấy danh sách từ bảng trung gian theo mã sản phẩm
+                List<Product_Topping> productToppings = db.Product_Topping.Where(pt => pt.ProductID == id).ToList();
+
+                // 2. Tạo danh sách kết quả để trả về JSON (tránh lỗi vòng lặp khóa ngoại của .edmx)
+                var result = new List<object>();
+
+                foreach (Product_Topping item in productToppings)
                 {
-                    toppings = db.Toppings.Where(t => t.IsAvailable != false).ToList();
+                    Topping tp = db.Toppings.FirstOrDefault(t => t.ToppingID == item.ToppingID && t.IsAvailable == true);
+                    if (tp != null)
+                    {
+                        result.Add(new
+                        {
+                            Id = tp.ToppingID,
+                            Name = tp.ToppingName,
+                            Price = tp.Price
+                        });
+                    }
                 }
 
-                ViewBag.Toppings = toppings;
-
-                return View(product);
+                return Json(result, JsonRequestBehavior.AllowGet);
             }
         }
 
