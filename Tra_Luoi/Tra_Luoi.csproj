@@ -323,6 +323,7 @@
     <Content Include="Views\Index\Disan.cshtml" />
     <Content Include="Views\Index\DetailsProducts.cshtml" />
     <Content Include="Views\Index\DetailPromotion.cshtml" />
+    <Content Include="Views\Index\_MenuPartial.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

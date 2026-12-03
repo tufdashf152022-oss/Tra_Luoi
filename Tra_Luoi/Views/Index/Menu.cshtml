@@ -1,9 +1,7 @@
-﻿
-@model IEnumerable<Tra_Luoi.Models.Product>
-
-@{
+﻿@{
     ViewBag.Title = "Menu";
     Layout = "~/Views/Shared/Tra_Luoi.cshtml";
+    List<Tra_Luoi.Models.Category> cats = ViewBag.Categories as List<Tra_Luoi.Models.Category>;
 }
 
 @section Styles {
@@ -11,27 +9,55 @@
 }
 
 <main>
-    <section class="menu">
-        <div class="menu-grid">
+    <section class="menu menu-layout">
+        <!-- Cột trái: Bảng phân loại -->
+        <aside class="menu-sidebar">
+            <h3>DANH MỤC</h3>
+            <ul>
+                <li><a href="javascript:void(0)" class="cat-link active" data-id="">Tất cả</a></li>
+                @if (cats != null)
+                {
+                    foreach (var c in cats)
+                    {
+                        <li><a href="javascript:void(0)" class="cat-link" data-id="@c.CatID">@c.CatName</a></li>
+                    }
+                }
+            </ul>
+        </aside>
 
-            @foreach (var item in Model)
-            {
-                <div class="item">
-                    <a href="@Url.Action("DetailsProducts", "Index", new { id = item.ProductID })">
-                        <img src="@Url.Content("~/" + item.ProductImage)"
-                             alt="@item.ProductName">
-                    </a>
-
-                    <h3>@item.ProductName</h3>
-
-                    <p>@item.ProductName</p>
-
-                    <div class="price">
-                        @item.ProductPrice.ToString("N0")đ
-                    </div>
-                </div>
-            }
-
-        </div>
+        <!-- Cột phải: Khung chứa AJAX đổ lưới sản phẩm & 3 trang vào -->
+        <div class="menu-content" id="menu-result"></div>
     </section>
 </main>
+
+<script src="https://jquery.com"></script>
+<script>
+    $(function () {
+        var catId = "@(ViewBag.SelectedCatID ?? "")";
+
+        function loadData(page) {
+            $.ajax({
+                url: "/Index/LoadMenu",
+                data: { catId: catId, pageNo: page },
+                success: function (res) {
+                    $("#menu-result").html(res);
+                }
+            });
+        }
+
+        // Bấm chọn loại bên trái
+        $(".cat-link").click(function () {
+            $(".cat-link").removeClass("active");
+            $(this).addClass("active");
+            catId = $(this).data("id");
+            loadData(0);
+        });
+
+        // Bấm chuyển trang 1, 2, 3 bên dưới
+        $(document).on("click", ".page-btn", function () {
+            loadData($(this).data("page"));
+        });
+
+        loadData(0);
+    });
+</script>

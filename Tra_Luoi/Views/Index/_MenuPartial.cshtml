@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Tra_Luoi.Models.Product>
+
+<div class="menu-grid">
+    @foreach (var item in Model)
+    {
+        <div class="item">
+            <a href="@Url.Action("DetailsProducts", "Index", new { id = item.ProductID })">
+                <img src="@Url.Content("~/" + item.ProductImage)" alt="@item.ProductName">
+            </a>
+            <h3>@item.ProductName</h3>
+            <p>@item.ProductName</p>
+            <div class="price">@item.ProductPrice.ToString("N0")đ</div>
+        </div>
+    }
+</div>
+
+<div class="pagination">
+    @for (int i = 0; i < ViewBag.PageCount; i++)
+    {
+        <button type="button" class="page-btn @(i == ViewBag.CurrentPage ? "active" : "")" data-page="@i">
+            @(i + 1)
+        </button>
+    }
+</div>
