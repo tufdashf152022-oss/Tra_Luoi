@@ -26,8 +26,8 @@ namespace Tra_Luoi.Controllers
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
-                List<Product> products; 
-                    if(id == null)
+                List<Product> products;
+                if (id == null)
                 {
                     products = db.Products.ToList();
                 }
@@ -50,21 +50,36 @@ namespace Tra_Luoi.Controllers
                     return HttpNotFound();
                 }
 
-                // Lấy danh sách Topping của riêng món này
-                var toppings = db.Product_Topping
-                                 .Where(pt => pt.ProductID == id && pt.Topping.IsAvailable != false)
-                                 .Select(pt => pt.Topping)
-                                 .ToList();
+                return View(product);
+            }
+        }
 
-                // Nếu món chưa gắn topping riêng, lấy tạm toàn bộ bảng Topping để test
-                if (!toppings.Any())
+        // Action dành riêng cho AJAX gọi lấy danh sách Topping 
+        public ActionResult GetToppings(string id)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                // 1. Lấy danh sách từ bảng trung gian theo mã sản phẩm
+                List<Product_Topping> productToppings = db.Product_Topping.Where(pt => pt.ProductID == id).ToList();
+
+                // 2. Tạo danh sách kết quả để trả về JSON (tránh lỗi vòng lặp khóa ngoại của .edmx)
+                var result = new List<object>();
+
+                foreach (Product_Topping item in productToppings)
                 {
-                    toppings = db.Toppings.Where(t => t.IsAvailable != false).ToList();
+                    Topping tp = db.Toppings.FirstOrDefault(t => t.ToppingID == item.ToppingID && t.IsAvailable == true);
+                    if (tp != null)
+                    {
+                        result.Add(new
+                        {
+                            Id = tp.ToppingID,
+                            Name = tp.ToppingName,
+                            Price = tp.Price
+                        });
+                    }
                 }
 
-                ViewBag.Toppings = toppings;
-
-                return View(product);
+                return Json(result, JsonRequestBehavior.AllowGet);
             }
         }
 
@@ -76,7 +91,7 @@ namespace Tra_Luoi.Controllers
         }
         public ActionResult Store()
         {
-            return View(); 
+            return View();
         }
         public ActionResult Recruiment()
         {

@@ -1,5 +1,4 @@
-﻿
-document.addEventListener("DOMContentLoaded", function () {
+﻿document.addEventListener("DOMContentLoaded", function () {
 
     // Tìm các khu vực sản phẩm trên trang
     const products = document.querySelectorAll(".product-container");
@@ -7,28 +6,15 @@ document.addEventListener("DOMContentLoaded", function () {
     products.forEach(function (product) {
 
         // =========================
-        // LẤY CÁC PHẦN TỬ
+        // LẤY CÁC PHẦN TỬ TĨNH
         // =========================
 
         const sizeButtons = product.querySelectorAll(".size button");
-
-        const toppingCheckboxes =
-            product.querySelectorAll(".topping-checkbox");
-
-        const iceOptions =
-            product.querySelectorAll('input[name="ice"]');
-
-        const quantityInput =
-            product.querySelector("#quantity");
-
-        const totalPrice =
-            product.querySelector("#totalPrice");
-
-        const basePrice =
-            product.querySelector("#basePrice");
-
-        const toppingSummary =
-            product.querySelector("#toppingSummary");
+        const iceOptions = product.querySelectorAll('input[name="ice"]');
+        const quantityInput = product.querySelector("#quantity");
+        const totalPrice = product.querySelector("#totalPrice");
+        const basePrice = product.querySelector("#basePrice");
+        const toppingSummary = product.querySelector("#toppingSummary");
 
         // Nếu trang không có chức năng tính giá thì bỏ qua
         if (!sizeButtons.length || !totalPrice || !quantityInput) {
@@ -48,15 +34,11 @@ document.addEventListener("DOMContentLoaded", function () {
         // =========================
 
         function getSizePrice(button) {
-
-            // Ưu tiên giá khai báo trong HTML
             if (button.dataset.price !== undefined) {
                 return Number(button.dataset.price) || 0;
             }
 
-            // Dự phòng cho sản phẩm ép dâu tằm
             const size = button.dataset.size;
-
             const defaultPrices = {
                 S: 25000,
                 M: 30000,
@@ -71,8 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // =========================
 
         function getSelectedSizeButton() {
-            return product.querySelector(".size button.active")
-                || sizeButtons[0];
+            return product.querySelector(".size button.active") || sizeButtons[0];
         }
 
         // =========================
@@ -80,31 +61,26 @@ document.addEventListener("DOMContentLoaded", function () {
         // =========================
 
         function updateTotal() {
-
             const selectedSize = getSelectedSizeButton();
-
             const sizePrice = getSizePrice(selectedSize);
 
-            // Tính tiền topping
+            // Quét lại danh sách checkbox hiện có trên giao diện (bao gồm cả checkbox do AJAX sinh ra)
+            const currentToppings = product.querySelectorAll(".topping-checkbox");
             let toppingPrice = 0;
 
-            toppingCheckboxes.forEach(function (checkbox) {
-
+            currentToppings.forEach(function (checkbox) {
                 if (checkbox.checked) {
                     toppingPrice += Number(checkbox.dataset.price) || 0;
                 }
-
             });
 
             // Lấy số lượng
             let quantity = parseInt(quantityInput.value, 10);
-
             if (isNaN(quantity) || quantity < 1) {
                 quantity = 1;
             }
 
             const maxQuantity = Number(quantityInput.max) || 99;
-
             if (quantity > maxQuantity) {
                 quantity = maxQuantity;
             }
@@ -129,7 +105,6 @@ document.addEventListener("DOMContentLoaded", function () {
         // =========================
 
         function updateSummary() {
-
             if (!toppingSummary) {
                 return;
             }
@@ -138,32 +113,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Lượng đá
             iceOptions.forEach(function (ice) {
-
                 if (ice.checked) {
                     selectedOptions.push(ice.value);
                 }
-
             });
 
-            // Topping
-            toppingCheckboxes.forEach(function (checkbox) {
-
+            // Quét lại danh sách Topping hiện có
+            const currentToppings = product.querySelectorAll(".topping-checkbox");
+            currentToppings.forEach(function (checkbox) {
                 if (checkbox.checked) {
-
                     const label = checkbox.closest("label");
-
                     if (label) {
                         const nameElement = label.querySelector("span");
-
                         if (nameElement) {
                             selectedOptions.push(
-                                nameElement.textContent.split(" (+")[0]
+                                nameElement.textContent.split(" (+")[0].trim()
                             );
                         }
                     }
-
                 }
-
             });
 
             toppingSummary.textContent =
@@ -177,28 +145,23 @@ document.addEventListener("DOMContentLoaded", function () {
         // =========================
 
         sizeButtons.forEach(function (button) {
-
             button.addEventListener("click", function () {
-
                 sizeButtons.forEach(function (btn) {
                     btn.classList.remove("active");
                 });
-
                 button.classList.add("active");
-
                 updateTotal();
             });
-
         });
 
         // =========================
-        // SỰ KIỆN CHỌN TOPPING
+        // SỰ KIỆN CHỌN TOPPING (BẮT SỰ KIỆN CHO PHẦN TỬ SINH RA TỪ AJAX)
         // =========================
 
-        toppingCheckboxes.forEach(function (checkbox) {
-
-            checkbox.addEventListener("change", updateTotal);
-
+        product.addEventListener("change", function (e) {
+            if (e.target && e.target.classList.contains("topping-checkbox")) {
+                updateTotal();
+            }
         });
 
         // =========================
@@ -206,9 +169,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // =========================
 
         iceOptions.forEach(function (ice) {
-
             ice.addEventListener("change", updateSummary);
-
         });
 
         // =========================
