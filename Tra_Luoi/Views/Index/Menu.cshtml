@@ -10,7 +10,6 @@
 
 <main>
     <section class="menu menu-layout" data-selected-cat="@(ViewBag.SelectedCatID ?? "")">
-        <!-- Cột trái: Bảng phân loại -->
         <aside class="menu-sidebar">
             <h3>DANH MỤC</h3>
             <ul>
@@ -25,10 +24,9 @@
             </ul>
         </aside>
 
-        <!-- Cột phải: Khung chứa AJAX đổ lưới sản phẩm & 3 trang vào -->
         <div class="menu-content" id="menu-result"></div>
     </section>
 </main>
 
 <script src="https://jquery.com"></script>
-<script src="@Url.Content("~/Script/Menu.js")"></script>
+<script src="@Url.Content("~/Script/Menu.js?v=2")"></script>
