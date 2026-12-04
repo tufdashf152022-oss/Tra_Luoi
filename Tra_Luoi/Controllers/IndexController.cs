@@ -152,14 +152,14 @@ namespace Tra_Luoi.Controllers
         }
 
         [HttpPost]
-        public JsonResult RegisterAjax(string fullName, string phone, string email, string userName, string password)
+        public ActionResult RegisterAjax(string fullName, string phone, string email, string userName, string password)
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
                 Account_User checkExist = db.Account_User.FirstOrDefault(a => a.UserName == userName);
                 if (checkExist != null)
                 {
-                    return Json(new { success = false, message = "Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!" });
+                    return Json(new { success = false, message = "Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!" }, JsonRequestBehavior.AllowGet);
                 }
 
                 string code = DateTime.Now.ToString("ddHHmmss");
@@ -202,21 +202,9 @@ namespace Tra_Luoi.Controllers
                 Session["Account"] = newAcc;
                 Session["Customer"] = newCus;
                 Session["Points"] = 0;
-                Session["IsGuest"] = false;
 
-                return Json(new { success = true, redirectUrl = Url.Action("Menu", "Index") });
+                return Json(new { success = true, redirectUrl = Url.Action("Menu", "Index") }, JsonRequestBehavior.AllowGet);
             }
-        }
-
-        // Dành cho khách lớn tuổi / trẻ nhỏ quét mã QR mua ngay (Không tích điểm)
-        public ActionResult QuickOrder()
-        {
-            Session["Account"] = null;
-            Session["Customer"] = null;
-            Session["Points"] = 0;
-            Session["IsGuest"] = true;
-
-            return RedirectToAction("Menu", "Index");
         }
 
         public ActionResult Logout()

@@ -1,9 +1,7 @@
 ﻿@{
-    ViewBag.Title = "Đăng nhập & Mua nhanh";
+    ViewBag.Title = "Đăng nhập & Đăng ký";
     Layout = "~/Views/Shared/Tra_Luoi.cshtml";
-    string quickOrderUrl = Request.Url.GetLeftPart(UriPartial.Authority) + Url.Action("QuickOrder", "Index");
-    string jqueryCdn = "https://" + "https://jquery.com";
-    string qrcodeCdn = "https://" + "https://cloudflare.com";
+    string jqueryCdn = "https://" + "code.jquery.com/jquery-3.6.0.min.js";
 }
 
 @section Styles {
@@ -13,11 +11,10 @@
 <main class="auth-wrapper">
     <div class="auth-container">
 
-        <!-- THANH 3 NÚT CHUYỂN CHẾ ĐỘ -->
+        <!-- THANH 2 NÚT CHUYỂN TAB -->
         <div class="auth-tabs">
             <button type="button" id="btn-tab-login" class="tab-btn active" onclick="doiTab('login')">Đăng nhập</button>
             <button type="button" id="btn-tab-register" class="tab-btn" onclick="doiTab('register')">Đăng ký thành viên</button>
-            <button type="button" id="btn-tab-qr" class="tab-btn" onclick="doiTab('qr')">Quét mã QR mua ngay</button>
         </div>
 
         <!-- TAB 1: FORM ĐĂNG NHẬP -->
@@ -37,7 +34,7 @@
                 <input type="password" name="password" placeholder="Nhập mật khẩu..." required />
             </div>
 
-            <button type="submit" class="btn-submit">Đăng nhập & Tích điểm</button>
+            <button type="submit" class="btn-submit">Đăng nhập</button>
 
             <p style="text-align: center; margin-top: 15px; font-size: 14px; color: #5B3A29;">
                 Bạn chưa có tài khoản?
@@ -85,25 +82,8 @@
             </p>
         </form>
 
-        <!-- TAB 3: QUÉT MÃ QR MUA NGAY -->
-        <div id="box-qr" class="auth-qr-panel" style="display: none;">
-            <div class="qr-badge">Dành cho khách không dùng tài khoản</div>
-            <h2>Quét mã để mua ngay</h2>
-            <p class="qr-desc">
-                Dành cho cô chú lớn tuổi, các bé nhỏ hoặc khách muốn đặt món nhanh mà <strong>không cần đăng ký tài khoản</strong>.
-            </p>
-
-            <div class="qr-box">
-                <div id="qrcode-container" data-url="@quickOrderUrl"></div>
-            </div>
-
-            <div class="qr-note">
-                <span>* Lưu ý: Đơn hàng mua nhanh sẽ <strong>không được áp dụng tích điểm</strong> và voucher thành viên.</span>
-            </div>
-        </div>
-
+    </div>
 </main>
 
 <script src="@jqueryCdn"></script>
-<script src="@qrcodeCdn"></script>
-<script src="@Url.Content("~/Script/Login.js?v=4")"></script>
+<script src="@Url.Content("~/Script/Login.js?v=5")"></script>

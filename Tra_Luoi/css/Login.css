@@ -8,7 +8,7 @@
 }
 
 .auth-container {
-    width: 600px;
+    width: 520px;
     max-width: 100%;
     background: #ffffff;
     border-radius: 16px;
@@ -18,27 +18,22 @@
     box-sizing: border-box;
 }
 
-/* =========================
-   THANH 3 NÚT CHUYỂN TAB
-========================= */
-
 .auth-tabs {
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 25px;
     border-bottom: 2px solid #f0e6d8;
     padding-bottom: 14px;
-    flex-wrap: wrap;
 }
 
 .tab-btn {
     background: #f5efe6;
     border: none;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: bold;
     color: #5B3A29;
-    padding: 10px 16px;
+    padding: 10px 22px;
     cursor: pointer;
     border-radius: 8px;
     transition: 0.25s;
@@ -52,10 +47,6 @@
         background: #c62828;
         color: #ffffff;
     }
-
-/* =========================
-   FORM ĐĂNG NHẬP & ĐĂNG KÝ
-========================= */
 
 .auth-form h2 {
     color: #5B3A29;
@@ -124,78 +115,3 @@
     margin-bottom: 15px;
     border: 1px solid #ffcdd2;
 }
-
-/* =========================
-   TAB 3: QUÉT MÃ QR MUA NGAY
-========================= */
-
-.auth-qr-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 10px 0;
-}
-
-.qr-badge {
-    background: #d8a900;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 5px 14px;
-    border-radius: 20px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-.auth-qr-panel h2 {
-    color: #c62828;
-    font-size: 24px;
-    margin: 0 0 10px;
-}
-
-.qr-desc {
-    color: #5B3A29;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 20px;
-    max-width: 440px;
-}
-
-.qr-box {
-    background: #fdf9f2;
-    padding: 15px;
-    border-radius: 12px;
-    border: 2px solid #5B3A29;
-    margin-bottom: 18px;
-}
-
-    .qr-box img,
-    .qr-box canvas {
-        display: block;
-        margin: 0 auto;
-    }
-
-.qr-note {
-    font-size: 13px;
-    color: #777;
-    margin-bottom: 20px;
-    line-height: 1.4;
-}
-
-.btn-quick-order {
-    display: inline-block;
-    padding: 12px 28px;
-    background: #5B3A29;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-    .btn-quick-order:hover {
-        background: #3e271c;
-    }
