@@ -34,7 +34,7 @@ namespace Tra_Luoi.Controllers
             }
         }
 
-        // Action AJAX cắt trang sản phẩm trả về PartialView (Chuẩn Slide Trang 20 của thầy)
+        // Action AJAX cắt trang sản phẩm trả về PartialView 
         public ActionResult LoadMenu(string catId = "", int pageNo = 0)
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
@@ -81,16 +81,28 @@ namespace Tra_Luoi.Controllers
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
-                // 1. Lấy danh sách từ bảng trung gian theo mã sản phẩm
                 List<Product_Topping> productToppings = db.Product_Topping.Where(pt => pt.ProductID == id).ToList();
-
-                // 2. Tạo danh sách kết quả để trả về JSON (tránh lỗi vòng lặp khóa ngoại của .edmx)
                 var result = new List<object>();
 
                 foreach (Product_Topping item in productToppings)
                 {
-                    Topping tp = db.Toppings.FirstOrDefault(t => t.ToppingID == item.ToppingID && t.IsAvailable == true);
+                    Topping tp = db.Toppings.FirstOrDefault(t => t.ToppingID == item.ToppingID && (t.IsAvailable == true || t.IsAvailable == null));
                     if (tp != null)
+                    {
+                        result.Add(new
+                        {
+                            Id = tp.ToppingID,
+                            Name = tp.ToppingName,
+                            Price = tp.Price
+                        });
+                    }
+                }
+
+                // Nếu món này chưa có dữ liệu trong Product_Topping thì lấy tất cả Topping có sẵn
+                if (result.Count == 0)
+                {
+                    var allToppings = db.Toppings.Where(t => t.IsAvailable == true || t.IsAvailable == null).ToList();
+                    foreach (var tp in allToppings)
                     {
                         result.Add(new
                         {
@@ -104,6 +116,7 @@ namespace Tra_Luoi.Controllers
                 return Json(result, JsonRequestBehavior.AllowGet);
             }
         }
+
 
         // ==========================================
         // ĐĂNG NHẬP / ĐĂNG KÝ / QUÉT MÃ QR MUA NGAY
