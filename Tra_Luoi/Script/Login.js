@@ -1,26 +1,52 @@
-﻿// Hàm chuyển tab Đăng nhập <-> Đăng ký (Chạy độc lập, bấm là ăn ngay)
+﻿// Hàm chuyển tab Đăng nhập <-> Đăng ký <-> Quét mã QR mua ngay
 function doiTab(target) {
     var btnLogin = document.getElementById("btn-tab-login");
     var btnRegister = document.getElementById("btn-tab-register");
+    var btnQr = document.getElementById("btn-tab-qr");
+
     var formLogin = document.getElementById("form-login");
     var formRegister = document.getElementById("form-register");
+    var boxQr = document.getElementById("box-qr");
+
+    btnLogin.classList.remove("active");
+    btnRegister.classList.remove("active");
+    if (btnQr) btnQr.classList.remove("active");
+
+    formLogin.style.display = "none";
+    formRegister.style.display = "none";
+    if (boxQr) boxQr.style.display = "none";
 
     if (target === "login") {
         btnLogin.classList.add("active");
-        btnRegister.classList.remove("active");
         formLogin.style.display = "block";
-        formRegister.style.display = "none";
-    } else {
+    } else if (target === "register") {
         btnRegister.classList.add("active");
-        btnLogin.classList.remove("active");
-        formLogin.style.display = "none";
         formRegister.style.display = "block";
+    } else if (target === "qr") {
+        if (btnQr) btnQr.classList.add("active");
+        if (boxQr) boxQr.style.display = "flex";
+
+        // Vẽ mã QR ngay khi khung tab QR hiển thị
+        var qrBox = document.getElementById("qrcode-container");
+        if (qrBox && typeof QRCode !== "undefined") {
+            var qrUrl = qrBox.getAttribute("data-url");
+            qrBox.innerHTML = "";
+            new QRCode(qrBox, {
+                text: qrUrl,
+                width: 190,
+                height: 190,
+                colorDark: "#5B3A29",
+                colorLight: "#ffffff"
+            });
+        }
     }
+
     $(".alert-error").hide();
 }
 
+
 $(function () {
-    // 1. Tự động vẽ mã QR sắc nét vào khung bên phải
+    // 1. Tự động vẽ mã QR sắc nét vào khung #qrcode-container
     var qrBox = document.getElementById("qrcode-container");
     if (qrBox && typeof QRCode !== "undefined") {
         var qrUrl = qrBox.getAttribute("data-url");
