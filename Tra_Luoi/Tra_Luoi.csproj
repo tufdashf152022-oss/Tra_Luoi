@@ -199,7 +199,9 @@
       <DependentUpon>ProductModel.edmx</DependentUpon>
       <LastGenOutput>ProductModel.cs</LastGenOutput>
     </Content>
+    <Content Include="Script\DetailsProducts.js" />
     <Content Include="Script\Faq.js" />
+    <Content Include="Script\Menu.js" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>

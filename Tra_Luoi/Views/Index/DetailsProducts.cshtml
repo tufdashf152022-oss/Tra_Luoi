@@ -13,7 +13,7 @@
 <main>
     @if (Model != null)
     {
-        <div class="product-container">
+        <div class="product-container" data-product-id="@Model.ProductID">
 
             <div class="product-image">
                 <img src="@Url.Content("~/" + Model.ProductImage)"
@@ -57,11 +57,9 @@
                             <label><input type="radio" name="ice" value="Không đá" /><span>Không đá</span></label>
                         </div>
 
-                        @* KHUNG CHỨA TOPPING ĐỂ AJAX TỰ ĐỔ DỮ LIỆU VÀO *@
                         <div id="topping-box-area" style="display: none;">
                             <h4>Thêm Topping</h4>
                             <div class="topping-options" id="topping-list">
-                                <!-- jQuery AJAX sẽ tự động sinh các checkbox topping tại đây -->
                             </div>
                         </div>
                     </div>
@@ -104,35 +102,5 @@
 </main>
 
 <script src="https://jquery.com"></script>
-<script>
-    $(function () {
-        var prodId = "@(Model != null ? Model.ProductID : "")";
-
-        if (prodId !== "") {
-            $.ajax({
-                url: "/Index/GetToppings",
-                data: { id: prodId },
-                success: function (response) {
-                    if (response != null && response.length > 0) {
-                        $("#topping-box-area").show();
-                        $("#topping-list").html("");
-
-                        $(response).each(function (i, e) {
-                            var priceFormatted = Number(e.Price).toLocaleString('vi-VN');
-                            var label = $("<label/>");
-                            var checkbox = $('<input type="checkbox" class="topping-checkbox" />')
-                                           .val(e.Id)
-                                           .attr("data-price", e.Price);
-                            var span = $("<span/>").html(e.Name + " (+" + priceFormatted + "đ)");
-
-                            checkbox.appendTo(label);
-                            span.appendTo(label);
-                            label.appendTo("#topping-list");
-                        });
-                    }
-                }
-            });
-        }
-    });
-</script>
+<script src="@Url.Content("~/Script/DetailsProducts.js")"></script>
 <script src="@Url.Content("~/js/products.js")"></script>
