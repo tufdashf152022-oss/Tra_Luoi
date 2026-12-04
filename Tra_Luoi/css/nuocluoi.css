@@ -50,10 +50,11 @@ main {
 ========================= */
 
 .menu {
-    width: 1200px;
+    width: 100%;
     max-width: 100%;
-    margin: 0 auto;
-    padding: 50px 40px 70px;
+    margin: 0;
+    padding: 50px 50px 70px 20px;
+    box-sizing: border-box;
 }
 
 
@@ -64,7 +65,7 @@ main {
 .menu-layout {
     display: flex;
     align-items: flex-start;
-    gap: 40px;
+    gap: 60px;
 }
 
 .menu-sidebar {
@@ -116,6 +117,8 @@ main {
 .menu-content {
     flex: 1;
     min-width: 0;
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
 
