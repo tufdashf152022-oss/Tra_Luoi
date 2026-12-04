@@ -45,5 +45,10 @@ namespace Tra_Luoi.Models
         public virtual DbSet<Product_Topping> Product_Topping { get; set; }
         public virtual DbSet<FAQ> FAQs { get; set; }
         public virtual DbSet<FAQ_Category> FAQ_Category { get; set; }
+        public virtual DbSet<Account_User> Account_User { get; set; }
+        public virtual DbSet<Customer> Customers { get; set; }
+        public virtual DbSet<Member_Voucher> Member_Voucher { get; set; }
+        public virtual DbSet<Membership> Memberships { get; set; }
+        public virtual DbSet<Point_History> Point_History { get; set; }
     }
 }

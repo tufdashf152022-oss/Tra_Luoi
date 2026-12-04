@@ -211,6 +211,9 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\Account_User.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Application.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
@@ -218,6 +221,9 @@
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Category.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customer.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Detail_News.cs">
@@ -242,6 +248,12 @@
     <Compile Include="Models\Job_Stores.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Membership.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Member_Voucher.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\NewPromotion.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
@@ -259,6 +271,9 @@
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\OrderDetail_Topping.cs">
+      <DependentUpon>ProductModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Point_History.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Product.cs">

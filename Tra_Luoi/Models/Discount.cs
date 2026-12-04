@@ -18,6 +18,7 @@ namespace Tra_Luoi.Models
         public Discount()
         {
             this.Orders = new HashSet<Order>();
+            this.Member_Voucher = new HashSet<Member_Voucher>();
         }
     
         public string DiscountID { get; set; }
@@ -28,8 +29,11 @@ namespace Tra_Luoi.Models
         public System.DateTime StartDate { get; set; }
         public System.DateTime EndDate { get; set; }
         public Nullable<bool> IsActive { get; set; }
+        public Nullable<int> PointsRequired { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Order> Orders { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Member_Voucher> Member_Voucher { get; set; }
     }
 }
