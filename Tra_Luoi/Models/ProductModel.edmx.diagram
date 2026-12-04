@@ -44,6 +44,19 @@
         <EntityTypeShape EntityType="Models.FAQ" Width="1.5" PointX="14.625" PointY="11.875" />
         <EntityTypeShape EntityType="Models.FAQ_Category" Width="1.5" PointX="12.375" PointY="12.125" />
         <AssociationConnector Association="Models.FK__FAQ__CategoryID__3E1D39E1" />
+        <EntityTypeShape EntityType="Models.Account_User" Width="1.5" PointX="10.375" PointY="17" />
+        <EntityTypeShape EntityType="Models.Customer" Width="1.5" PointX="12.625" PointY="16.375" />
+        <EntityTypeShape EntityType="Models.Member_Voucher" Width="1.5" PointX="15.875" PointY="7.125" />
+        <EntityTypeShape EntityType="Models.Membership" Width="1.5" PointX="14.875" PointY="21" />
+        <EntityTypeShape EntityType="Models.Point_History" Width="1.5" PointX="16.875" PointY="12" />
+        <AssociationConnector Association="Models.FK__Customer__Accoun__57DD0BE4" />
+        <AssociationConnector Association="Models.FK__Member_Vo__Custo__6BE40491" />
+        <AssociationConnector Association="Models.FK__Membershi__Custo__5F7E2DAC" />
+        <AssociationConnector Association="Models.FK__Point_His__Custo__634EBE90" />
+        <AssociationConnector Association="Models.FK_Order_Customer" />
+        <AssociationConnector Association="Models.FK__Member_Vo__Disco__6CD828CA" />
+        <AssociationConnector Association="Models.FK_Order_MemberVoucher" />
+        <AssociationConnector Association="Models.FK__Point_His__Order__6442E2C9" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

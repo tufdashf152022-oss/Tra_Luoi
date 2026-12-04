@@ -5,6 +5,15 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="Models.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Account_User">
+          <Key>
+            <PropertyRef Name="Account_User_Id" />
+          </Key>
+          <Property Name="Account_User_Id" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Created_At" Type="datetime" />
+        </EntityType>
         <EntityType Name="Applications">
           <Key>
             <PropertyRef Name="Application_ID" />
@@ -37,6 +46,18 @@
           <Property Name="CatID" Type="char" MaxLength="5" Nullable="false" />
           <Property Name="CatName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerID" />
+          </Key>
+          <Property Name="CustomerID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="Account_User_Id" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Phone" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="Date_Of_Birth" Type="date" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
+        </EntityType>
         <EntityType Name="Detail_News">
           <Key>
             <PropertyRef Name="Detail_News_ID" />
@@ -58,6 +79,7 @@
           <Property Name="StartDate" Type="date" Nullable="false" />
           <Property Name="EndDate" Type="date" Nullable="false" />
           <Property Name="IsActive" Type="bit" />
+          <Property Name="PointsRequired" Type="int" />
         </EntityType>
         <EntityType Name="DrinkOption">
           <Key>
@@ -115,6 +137,28 @@
           <Property Name="Status" Type="varchar" MaxLength="20" Nullable="false" />
           <Property Name="Created_At" Type="datetime" Nullable="false" />
         </EntityType>
+        <EntityType Name="Member_Voucher">
+          <Key>
+            <PropertyRef Name="MemberVoucherID" />
+          </Key>
+          <Property Name="MemberVoucherID" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="CustomerID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="DiscountID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="VoucherCode" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="PointsUsed" Type="int" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="Redeemed_At" Type="datetime" />
+          <Property Name="Used_At" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Membership">
+          <Key>
+            <PropertyRef Name="CustomerID" />
+          </Key>
+          <Property Name="CustomerID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="CurrentPoints" Type="int" Nullable="false" />
+          <Property Name="TotalEarnedPoints" Type="int" Nullable="false" />
+          <Property Name="Created_At" Type="datetime" />
+        </EntityType>
         <EntityType Name="NewPromotion">
           <Key>
             <PropertyRef Name="NewPromotion_Id" />
@@ -151,6 +195,8 @@
           <Property Name="CustomerEmail" Type="nvarchar" MaxLength="70" />
           <Property Name="CustomerAddress" Type="nvarchar" MaxLength="70" />
           <Property Name="Note" Type="nvarchar" MaxLength="100" />
+          <Property Name="MemberVoucherID" Type="char" MaxLength="10" />
+          <Property Name="CustomerID" Type="char" MaxLength="7" />
         </EntityType>
         <EntityType Name="OrderDetail">
           <Key>
@@ -183,6 +229,18 @@
           <Property Name="OrderDetailID" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="ToppingID" Type="char" MaxLength="7" Nullable="false" />
           <Property Name="Price" Type="money" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Point_History">
+          <Key>
+            <PropertyRef Name="PointHistoryID" />
+          </Key>
+          <Property Name="PointHistoryID" Type="char" MaxLength="10" Nullable="false" />
+          <Property Name="CustomerID" Type="char" MaxLength="7" Nullable="false" />
+          <Property Name="OrderID" Type="char" MaxLength="5" />
+          <Property Name="PointsChange" Type="int" Nullable="false" />
+          <Property Name="TransactionType" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+          <Property Name="Created_At" Type="datetime" />
         </EntityType>
         <EntityType Name="Product">
           <Key>
@@ -273,6 +331,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__Customer__Accoun__57DD0BE4">
+          <End Role="Account_User" Type="Self.Account_User" Multiplicity="1" />
+          <End Role="Customer" Type="Self.Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account_User">
+              <PropertyRef Name="Account_User_Id" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="Account_User_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__Detail_Ne__NewPr__2A164134">
           <End Role="NewPromotion" Type="Self.NewPromotion" Multiplicity="1" />
           <End Role="Detail_News" Type="Self.Detail_News" Multiplicity="*" />
@@ -330,6 +400,42 @@
             </Principal>
             <Dependent Role="Job_Stores">
               <PropertyRef Name="Store_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Member_Vo__Custo__6BE40491">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+          <End Role="Member_Voucher" Type="Self.Member_Voucher" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Member_Voucher">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Member_Vo__Disco__6CD828CA">
+          <End Role="Discount" Type="Self.Discount" Multiplicity="1" />
+          <End Role="Member_Voucher" Type="Self.Member_Voucher" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Discount">
+              <PropertyRef Name="DiscountID" />
+            </Principal>
+            <Dependent Role="Member_Voucher">
+              <PropertyRef Name="DiscountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Membershi__Custo__5F7E2DAC">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+          <End Role="Membership" Type="Self.Membership" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Membership">
+              <PropertyRef Name="CustomerID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -417,6 +523,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK__Point_His__Custo__634EBE90">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+          <End Role="Point_History" Type="Self.Point_History" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Point_History">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Point_His__Order__6442E2C9">
+          <End Role="Order" Type="Self.Order" Multiplicity="0..1" />
+          <End Role="Point_History" Type="Self.Point_History" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Point_History">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK__Product__CatID__46E78A0C">
           <End Role="Category" Type="Self.Category" Multiplicity="1" />
           <End Role="Product" Type="Self.Product" Multiplicity="*" />
@@ -477,10 +607,36 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Order_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_MemberVoucher">
+          <End Role="Member_Voucher" Type="Self.Member_Voucher" Multiplicity="0..1" />
+          <End Role="Order" Type="Self.Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member_Voucher">
+              <PropertyRef Name="MemberVoucherID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="MemberVoucherID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="ModelsStoreContainer">
+          <EntitySet Name="Account_User" EntityType="Self.Account_User" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Applications" EntityType="Self.Applications" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Candidates" EntityType="Self.Candidates" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Detail_News" EntityType="Self.Detail_News" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Discount" EntityType="Self.Discount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DrinkOption" EntityType="Self.DrinkOption" Schema="dbo" store:Type="Tables" />
@@ -488,12 +644,15 @@
           <EntitySet Name="FAQ_Category" EntityType="Self.FAQ_Category" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Job_Stores" EntityType="Self.Job_Stores" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Jobs" EntityType="Self.Jobs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Member_Voucher" EntityType="Self.Member_Voucher" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Membership" EntityType="Self.Membership" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NewPromotion" EntityType="Self.NewPromotion" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OptionGroup" EntityType="Self.OptionGroup" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderDetail" EntityType="Self.OrderDetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderDetail_Option" EntityType="Self.OrderDetail_Option" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderDetail_Topping" EntityType="Self.OrderDetail_Topping" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Point_History" EntityType="Self.Point_History" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Product_Topping" EntityType="Self.Product_Topping" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProductOption_Group" EntityType="Self.ProductOption_Group" Schema="dbo" store:Type="Tables" />
@@ -510,6 +669,10 @@
           <AssociationSet Name="FK__Applicati__Prefe__7F2BE32F" Association="Self.FK__Applicati__Prefe__7F2BE32F">
             <End Role="Store" EntitySet="Store" />
             <End Role="Applications" EntitySet="Applications" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Customer__Accoun__57DD0BE4" Association="Self.FK__Customer__Accoun__57DD0BE4">
+            <End Role="Account_User" EntitySet="Account_User" />
+            <End Role="Customer" EntitySet="Customer" />
           </AssociationSet>
           <AssociationSet Name="FK__Detail_Ne__NewPr__2A164134" Association="Self.FK__Detail_Ne__NewPr__2A164134">
             <End Role="NewPromotion" EntitySet="NewPromotion" />
@@ -530,6 +693,18 @@
           <AssociationSet Name="FK__Job_Store__Store__75A278F5" Association="Self.FK__Job_Store__Store__75A278F5">
             <End Role="Store" EntitySet="Store" />
             <End Role="Job_Stores" EntitySet="Job_Stores" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Member_Vo__Custo__6BE40491" Association="Self.FK__Member_Vo__Custo__6BE40491">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="Member_Voucher" EntitySet="Member_Voucher" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Member_Vo__Disco__6CD828CA" Association="Self.FK__Member_Vo__Disco__6CD828CA">
+            <End Role="Discount" EntitySet="Discount" />
+            <End Role="Member_Voucher" EntitySet="Member_Voucher" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Membershi__Custo__5F7E2DAC" Association="Self.FK__Membershi__Custo__5F7E2DAC">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="Membership" EntitySet="Membership" />
           </AssociationSet>
           <AssociationSet Name="FK__Order__DiscountI__4222D4EF" Association="Self.FK__Order__DiscountI__4222D4EF">
             <End Role="Discount" EntitySet="Discount" />
@@ -559,6 +734,14 @@
             <End Role="Topping" EntitySet="Topping" />
             <End Role="OrderDetail_Topping" EntitySet="OrderDetail_Topping" />
           </AssociationSet>
+          <AssociationSet Name="FK__Point_His__Custo__634EBE90" Association="Self.FK__Point_His__Custo__634EBE90">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="Point_History" EntitySet="Point_History" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Point_His__Order__6442E2C9" Association="Self.FK__Point_His__Order__6442E2C9">
+            <End Role="Order" EntitySet="Order" />
+            <End Role="Point_History" EntitySet="Point_History" />
+          </AssociationSet>
           <AssociationSet Name="FK__Product__CatID__46E78A0C" Association="Self.FK__Product__CatID__46E78A0C">
             <End Role="Category" EntitySet="Category" />
             <End Role="Product" EntitySet="Product" />
@@ -578,6 +761,14 @@
           <AssociationSet Name="FK__ProductOp__Produ__0F624AF8" Association="Self.FK__ProductOp__Produ__0F624AF8">
             <End Role="Product" EntitySet="Product" />
             <End Role="ProductOption_Group" EntitySet="ProductOption_Group" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_Customer" Association="Self.FK_Order_Customer">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="Order" EntitySet="Order" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_MemberVoucher" Association="Self.FK_Order_MemberVoucher">
+            <End Role="Member_Voucher" EntitySet="Member_Voucher" />
+            <End Role="Order" EntitySet="Order" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -605,6 +796,8 @@
           <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="IsActive" Type="Boolean" />
           <NavigationProperty Name="Orders" Relationship="Self.FK__Order__DiscountI__4222D4EF" FromRole="Discount" ToRole="Order" />
+          <Property Name="PointsRequired" Type="Int32" />
+          <NavigationProperty Name="Member_Voucher" Relationship="Models.FK__Member_Vo__Disco__6CD828CA" FromRole="Discount" ToRole="Member_Voucher" />
         </EntityType>
         <EntityType Name="Order">
           <Key>
@@ -627,6 +820,11 @@
           <Property Name="Note" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Discount" Relationship="Self.FK__Order__DiscountI__4222D4EF" FromRole="Order" ToRole="Discount" />
           <NavigationProperty Name="OrderDetails" Relationship="Self.FK__OrderDeta__Order__4CA06362" FromRole="Order" ToRole="OrderDetail" />
+          <Property Name="MemberVoucherID" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="CustomerID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" />
+          <NavigationProperty Name="Customer" Relationship="Models.FK_Order_Customer" FromRole="Order" ToRole="Customer" />
+          <NavigationProperty Name="Member_Voucher" Relationship="Models.FK_Order_MemberVoucher" FromRole="Order" ToRole="Member_Voucher" />
+          <NavigationProperty Name="Point_History" Relationship="Models.FK__Point_His__Order__6442E2C9" FromRole="Order" ToRole="Point_History" />
         </EntityType>
         <EntityType Name="OrderDetail">
           <Key>
@@ -853,6 +1051,43 @@
           <AssociationSet Name="FK__FAQ__CategoryID__3E1D39E1" Association="Models.FK__FAQ__CategoryID__3E1D39E1">
             <End Role="FAQ_Category" EntitySet="FAQ_Category" />
             <End Role="FAQ" EntitySet="FAQs" />
+          </AssociationSet>
+          <EntitySet Name="Account_User" EntityType="Models.Account_User" />
+          <EntitySet Name="Customers" EntityType="Models.Customer" />
+          <EntitySet Name="Member_Voucher" EntityType="Models.Member_Voucher" />
+          <EntitySet Name="Memberships" EntityType="Models.Membership" />
+          <EntitySet Name="Point_History" EntityType="Models.Point_History" />
+          <AssociationSet Name="FK__Customer__Accoun__57DD0BE4" Association="Models.FK__Customer__Accoun__57DD0BE4">
+            <End Role="Account_User" EntitySet="Account_User" />
+            <End Role="Customer" EntitySet="Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Member_Vo__Custo__6BE40491" Association="Models.FK__Member_Vo__Custo__6BE40491">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Member_Voucher" EntitySet="Member_Voucher" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Membershi__Custo__5F7E2DAC" Association="Models.FK__Membershi__Custo__5F7E2DAC">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Membership" EntitySet="Memberships" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Point_His__Custo__634EBE90" Association="Models.FK__Point_His__Custo__634EBE90">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Point_History" EntitySet="Point_History" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_Customer" Association="Models.FK_Order_Customer">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Member_Vo__Disco__6CD828CA" Association="Models.FK__Member_Vo__Disco__6CD828CA">
+            <End Role="Discount" EntitySet="Discounts" />
+            <End Role="Member_Voucher" EntitySet="Member_Voucher" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Order_MemberVoucher" Association="Models.FK_Order_MemberVoucher">
+            <End Role="Member_Voucher" EntitySet="Member_Voucher" />
+            <End Role="Order" EntitySet="Orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Point_His__Order__6442E2C9" Association="Models.FK__Point_His__Order__6442E2C9">
+            <End Role="Order" EntitySet="Orders" />
+            <End Role="Point_History" EntitySet="Point_History" />
           </AssociationSet>
         </EntityContainer>
         <EntityType Name="Application">
@@ -1164,6 +1399,169 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="Account_User">
+          <Key>
+            <PropertyRef Name="Account_User_Id" />
+          </Key>
+          <Property Name="Account_User_Id" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="UserName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Created_At" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Customers" Relationship="Models.FK__Customer__Accoun__57DD0BE4" FromRole="Account_User" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerID" />
+          </Key>
+          <Property Name="CustomerID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="Account_User_Id" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="FullName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Date_Of_Birth" Type="DateTime" Precision="0" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Account_User" Relationship="Models.FK__Customer__Accoun__57DD0BE4" FromRole="Customer" ToRole="Account_User" />
+          <NavigationProperty Name="Member_Voucher" Relationship="Models.FK__Member_Vo__Custo__6BE40491" FromRole="Customer" ToRole="Member_Voucher" />
+          <NavigationProperty Name="Membership" Relationship="Models.FK__Membershi__Custo__5F7E2DAC" FromRole="Customer" ToRole="Membership" />
+          <NavigationProperty Name="Point_History" Relationship="Models.FK__Point_His__Custo__634EBE90" FromRole="Customer" ToRole="Point_History" />
+          <NavigationProperty Name="Orders" Relationship="Models.FK_Order_Customer" FromRole="Customer" ToRole="Order" />
+        </EntityType>
+        <EntityType Name="Member_Voucher">
+          <Key>
+            <PropertyRef Name="MemberVoucherID" />
+          </Key>
+          <Property Name="MemberVoucherID" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="CustomerID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="DiscountID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="VoucherCode" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="PointsUsed" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Redeemed_At" Type="DateTime" Precision="3" />
+          <Property Name="Used_At" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Customer" Relationship="Models.FK__Member_Vo__Custo__6BE40491" FromRole="Member_Voucher" ToRole="Customer" />
+          <NavigationProperty Name="Discount" Relationship="Models.FK__Member_Vo__Disco__6CD828CA" FromRole="Member_Voucher" ToRole="Discount" />
+          <NavigationProperty Name="Orders" Relationship="Models.FK_Order_MemberVoucher" FromRole="Member_Voucher" ToRole="Order" />
+        </EntityType>
+        <EntityType Name="Membership">
+          <Key>
+            <PropertyRef Name="CustomerID" />
+          </Key>
+          <Property Name="CustomerID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="CurrentPoints" Type="Int32" Nullable="false" />
+          <Property Name="TotalEarnedPoints" Type="Int32" Nullable="false" />
+          <Property Name="Created_At" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Customer" Relationship="Models.FK__Membershi__Custo__5F7E2DAC" FromRole="Membership" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="Point_History">
+          <Key>
+            <PropertyRef Name="PointHistoryID" />
+          </Key>
+          <Property Name="PointHistoryID" Type="String" Nullable="false" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="CustomerID" Type="String" Nullable="false" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="OrderID" Type="String" MaxLength="5" FixedLength="true" Unicode="false" />
+          <Property Name="PointsChange" Type="Int32" Nullable="false" />
+          <Property Name="TransactionType" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Created_At" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Customer" Relationship="Models.FK__Point_His__Custo__634EBE90" FromRole="Point_History" ToRole="Customer" />
+          <NavigationProperty Name="Order" Relationship="Models.FK__Point_His__Order__6442E2C9" FromRole="Point_History" ToRole="Order" />
+        </EntityType>
+        <Association Name="FK__Customer__Accoun__57DD0BE4">
+          <End Type="Models.Account_User" Role="Account_User" Multiplicity="1" />
+          <End Type="Models.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Account_User">
+              <PropertyRef Name="Account_User_Id" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="Account_User_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Member_Vo__Custo__6BE40491">
+          <End Type="Models.Customer" Role="Customer" Multiplicity="1" />
+          <End Type="Models.Member_Voucher" Role="Member_Voucher" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Member_Voucher">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Membershi__Custo__5F7E2DAC">
+          <End Type="Models.Customer" Role="Customer" Multiplicity="1" />
+          <End Type="Models.Membership" Role="Membership" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Membership">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Point_His__Custo__634EBE90">
+          <End Type="Models.Customer" Role="Customer" Multiplicity="1" />
+          <End Type="Models.Point_History" Role="Point_History" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Point_History">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_Customer">
+          <End Type="Models.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="Models.Order" Role="Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Member_Vo__Disco__6CD828CA">
+          <End Type="Models.Discount" Role="Discount" Multiplicity="1" />
+          <End Type="Models.Member_Voucher" Role="Member_Voucher" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Discount">
+              <PropertyRef Name="DiscountID" />
+            </Principal>
+            <Dependent Role="Member_Voucher">
+              <PropertyRef Name="DiscountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Order_MemberVoucher">
+          <End Type="Models.Member_Voucher" Role="Member_Voucher" Multiplicity="0..1" />
+          <End Type="Models.Order" Role="Order" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Member_Voucher">
+              <PropertyRef Name="MemberVoucherID" />
+            </Principal>
+            <Dependent Role="Order">
+              <PropertyRef Name="MemberVoucherID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Point_His__Order__6442E2C9">
+          <End Type="Models.Order" Role="Order" Multiplicity="0..1" />
+          <End Type="Models.Point_History" Role="Point_History" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Order">
+              <PropertyRef Name="OrderID" />
+            </Principal>
+            <Dependent Role="Point_History">
+              <PropertyRef Name="OrderID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1181,6 +1579,7 @@
           <EntitySetMapping Name="Discounts">
             <EntityTypeMapping TypeName="Models.Discount">
               <MappingFragment StoreEntitySet="Discount">
+                <ScalarProperty Name="PointsRequired" ColumnName="PointsRequired" />
                 <ScalarProperty Name="DiscountID" ColumnName="DiscountID" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
                 <ScalarProperty Name="DiscountType" ColumnName="DiscountType" />
@@ -1195,6 +1594,8 @@
           <EntitySetMapping Name="Orders">
             <EntityTypeMapping TypeName="Models.Order">
               <MappingFragment StoreEntitySet="Order">
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="MemberVoucherID" ColumnName="MemberVoucherID" />
                 <ScalarProperty Name="OrderID" ColumnName="OrderID" />
                 <ScalarProperty Name="OrderCode" ColumnName="OrderCode" />
                 <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
@@ -1419,6 +1820,66 @@
               <MappingFragment StoreEntitySet="FAQ_Category">
                 <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
                 <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Account_User">
+            <EntityTypeMapping TypeName="Models.Account_User">
+              <MappingFragment StoreEntitySet="Account_User">
+                <ScalarProperty Name="Created_At" ColumnName="Created_At" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="Account_User_Id" ColumnName="Account_User_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Customers">
+            <EntityTypeMapping TypeName="Models.Customer">
+              <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Date_Of_Birth" ColumnName="Date_Of_Birth" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Account_User_Id" ColumnName="Account_User_Id" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Member_Voucher">
+            <EntityTypeMapping TypeName="Models.Member_Voucher">
+              <MappingFragment StoreEntitySet="Member_Voucher">
+                <ScalarProperty Name="Used_At" ColumnName="Used_At" />
+                <ScalarProperty Name="Redeemed_At" ColumnName="Redeemed_At" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="PointsUsed" ColumnName="PointsUsed" />
+                <ScalarProperty Name="VoucherCode" ColumnName="VoucherCode" />
+                <ScalarProperty Name="DiscountID" ColumnName="DiscountID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="MemberVoucherID" ColumnName="MemberVoucherID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Memberships">
+            <EntityTypeMapping TypeName="Models.Membership">
+              <MappingFragment StoreEntitySet="Membership">
+                <ScalarProperty Name="Created_At" ColumnName="Created_At" />
+                <ScalarProperty Name="TotalEarnedPoints" ColumnName="TotalEarnedPoints" />
+                <ScalarProperty Name="CurrentPoints" ColumnName="CurrentPoints" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Point_History">
+            <EntityTypeMapping TypeName="Models.Point_History">
+              <MappingFragment StoreEntitySet="Point_History">
+                <ScalarProperty Name="Created_At" ColumnName="Created_At" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
+                <ScalarProperty Name="PointsChange" ColumnName="PointsChange" />
+                <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="PointHistoryID" ColumnName="PointHistoryID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
