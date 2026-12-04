@@ -50,10 +50,10 @@ namespace Tra_Luoi.Controllers
                 }
 
                 // Chia đều tổng số món thành tối đa 3 trang
-                int pageSize = (int)Math.Ceiling(list.Count / 3.0);
+                int pageSize = 6;
                 if (pageSize < 1) pageSize = 1;
 
-                ViewBag.PageCount = Math.Min(3, (int)Math.Ceiling((double)list.Count / pageSize));
+                ViewBag.PageCount = (int)Math.Ceiling((double)list.Count / pageSize);
                 ViewBag.CurrentPage = pageNo;
 
                 List<Product> model = list.Skip(pageNo * pageSize).Take(pageSize).ToList();

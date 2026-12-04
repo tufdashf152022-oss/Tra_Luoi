@@ -1,4 +1,5 @@
-﻿@{
+﻿
+@{
     ViewBag.Title = "Menu";
     Layout = "~/Views/Shared/Tra_Luoi.cshtml";
     List<Tra_Luoi.Models.Category> cats = ViewBag.Categories as List<Tra_Luoi.Models.Category>;
@@ -10,25 +11,29 @@
 
 <main>
     <section class="menu menu-layout" data-selected-cat="@(ViewBag.SelectedCatID ?? "")">
-        <!-- Cột trái: Bảng phân loại -->
         <aside class="menu-sidebar">
             <h3>DANH MỤC</h3>
             <ul>
                 <li><a href="javascript:void(0)" class="cat-link active" data-id="">Tất cả</a></li>
+
                 @if (cats != null)
                 {
                     foreach (var c in cats)
                     {
-                        <li><a href="javascript:void(0)" class="cat-link" data-id="@c.CatID">@c.CatName</a></li>
+                        <li>
+                            <a href="javascript:void(0)" class="cat-link" data-id="@c.CatID">
+                                @c.CatName
+                            </a>
+                        </li>
                     }
                 }
             </ul>
         </aside>
 
-        <!-- Cột phải: Khung chứa AJAX đổ lưới sản phẩm & 3 trang vào -->
         <div class="menu-content" id="menu-result"></div>
     </section>
 </main>
 
-<script src="https://jquery.com"></script>
-<script src="@Url.Content("~/Script/Menu.js")"></script>
+@section Scripts {
+    <script src="@Url.Content("~/Script/Menu.js")"></script>
+}
