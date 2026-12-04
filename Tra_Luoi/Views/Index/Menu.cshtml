@@ -1,4 +1,5 @@
-﻿@{
+﻿
+@{
     ViewBag.Title = "Menu";
     Layout = "~/Views/Shared/Tra_Luoi.cshtml";
     List<Tra_Luoi.Models.Category> cats = ViewBag.Categories as List<Tra_Luoi.Models.Category>;
@@ -13,12 +14,19 @@
         <aside class="menu-sidebar">
             <h3>DANH MỤC</h3>
             <ul>
-                <li><a href="javascript:void(0)" class="cat-link active" data-id="">Tất cả</a></li>
+                <li>
+                    <a href="javascript:void(0)" class="cat-link active" data-id="">Tất cả</a>
+                </li>
+
                 @if (cats != null)
                 {
                     foreach (var c in cats)
                     {
-                        <li><a href="javascript:void(0)" class="cat-link" data-id="@c.CatID">@c.CatName</a></li>
+                        <li>
+                            <a href="javascript:void(0)" class="cat-link" data-id="@c.CatID">
+                                @c.CatName
+                            </a>
+                        </li>
                     }
                 }
             </ul>
@@ -28,5 +36,6 @@
     </section>
 </main>
 
-<script src="https://jquery.com"></script>
-<script src="@Url.Content("~/Script/Menu.js?v=2")"></script>
+@section Scripts {
+    <script src="@Url.Content("~/Script/Menu.js?v=2")"></script>
+}

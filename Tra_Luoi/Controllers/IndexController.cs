@@ -35,11 +35,13 @@ namespace Tra_Luoi.Controllers
         }
 
         // Action AJAX cắt trang sản phẩm trả về PartialView 
+
         public ActionResult LoadMenu(string catId = "", int pageNo = 0)
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
                 List<Product> list;
+
                 if (string.IsNullOrEmpty(catId))
                 {
                     list = db.Products.ToList();
@@ -49,17 +51,35 @@ namespace Tra_Luoi.Controllers
                     list = db.Products.Where(p => p.CatID == catId).ToList();
                 }
 
-                // Chia đều tổng số món thành tối đa 3 trang
-                int pageSize = (int)Math.Ceiling(list.Count / 3.0);
-                if (pageSize < 1) pageSize = 1;
+                // Mỗi trang hiển thị 6 sản phẩm
+                int pageSize = 6;
 
-                ViewBag.PageCount = Math.Min(3, (int)Math.Ceiling((double)list.Count / pageSize));
+                // Tính tổng số trang
+                ViewBag.PageCount = (int)Math.Ceiling((double)list.Count / pageSize);
+
+                // Kiểm tra số trang
+                if (pageNo < 0)
+                {
+                    pageNo = 0;
+                }
+
+                if (ViewBag.PageCount > 0 && pageNo >= ViewBag.PageCount)
+                {
+                    pageNo = ViewBag.PageCount - 1;
+                }
+
                 ViewBag.CurrentPage = pageNo;
 
-                List<Product> model = list.Skip(pageNo * pageSize).Take(pageSize).ToList();
-                return PartialView("_MenuPartial", model);
+                // Lấy sản phẩm theo trang
+                List<Product> model = list
+                    .Skip(pageNo * pageSize)
+                    .Take(pageSize)
+                    .ToList();
+
+                return PartialView("_Categoties", model);
             }
         }
+
 
         public ActionResult DetailsProducts(string id)
         {
