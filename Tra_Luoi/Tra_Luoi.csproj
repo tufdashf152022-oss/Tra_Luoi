@@ -342,7 +342,6 @@
     <Content Include="Views\Index\Disan.cshtml" />
     <Content Include="Views\Index\DetailsProducts.cshtml" />
     <Content Include="Views\Index\DetailPromotion.cshtml" />
-    <Content Include="Views\Index\_MenuPartial.cshtml" />
     <Content Include="Views\Index\Login.cshtml" />
     <Content Include="Views\Shared\_Categoties.cshtml" />
     <None Include="Web.Debug.config">

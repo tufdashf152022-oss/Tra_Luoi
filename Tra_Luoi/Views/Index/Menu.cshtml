@@ -14,7 +14,9 @@
         <aside class="menu-sidebar">
             <h3>DANH MỤC</h3>
             <ul>
-                <li><a href="javascript:void(0)" class="cat-link active" data-id="">Tất cả</a></li>
+                <li>
+                    <a href="javascript:void(0)" class="cat-link active" data-id="">Tất cả</a>
+                </li>
 
                 @if (cats != null)
                 {
@@ -34,5 +36,6 @@
     </section>
 </main>
 
-<script src="https://jquery.com"></script>
-<script src="@Url.Content("~/Script/Menu.js?v=2")"></script>
+@section Scripts {
+    <script src="@Url.Content("~/Script/Menu.js?v=2")"></script>
+}

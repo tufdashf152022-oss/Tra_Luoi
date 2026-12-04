@@ -1,12 +1,4 @@
-﻿
-@using Tra_Luoi.Models
-
-@model IEnumerable<Tra_Luoi.Models.Product>
-
-@{
-    Tra_LuoiDBContext db = new Tra_LuoiDBContext();
-    List<Category> Listcategories = db.Categories.ToList();
-}
+﻿@model IEnumerable<Tra_Luoi.Models.Product>
 
 <div class="menu-grid">
     @foreach (var item in Model)
