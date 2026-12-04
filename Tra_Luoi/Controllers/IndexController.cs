@@ -105,6 +105,115 @@ namespace Tra_Luoi.Controllers
             }
         }
 
+        // ==========================================
+        // ĐĂNG NHẬP / ĐĂNG KÝ / QUÉT MÃ QR MUA NGAY
+        // ==========================================
+
+        [HttpGet]
+        public ActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public JsonResult LoginAjax(string userName, string password)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                Account_User acc = db.Account_User.FirstOrDefault(a => a.UserName == userName && a.Password == password);
+                if (acc == null)
+                {
+                    return Json(new { success = false, message = "Tên đăng nhập hoặc mật khẩu không đúng!" });
+                }
+
+                Customer cus = db.Customers.FirstOrDefault(c => c.Account_User_Id == acc.Account_User_Id);
+                Membership mem = cus != null ? db.Memberships.FirstOrDefault(m => m.CustomerID == cus.CustomerID) : null;
+
+                Session["Account"] = acc;
+                Session["Customer"] = cus;
+                Session["Points"] = mem != null ? mem.CurrentPoints : 0;
+                Session["IsGuest"] = false;
+
+                return Json(new { success = true, redirectUrl = Url.Action("Menu", "Index") });
+            }
+        }
+
+        [HttpPost]
+        public JsonResult RegisterAjax(string fullName, string phone, string email, string userName, string password)
+        {
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                Account_User checkExist = db.Account_User.FirstOrDefault(a => a.UserName == userName);
+                if (checkExist != null)
+                {
+                    return Json(new { success = false, message = "Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!" });
+                }
+
+                string code = DateTime.Now.ToString("ddHHmmss");
+                string accId = "ACC" + code;
+                string cusId = "CUS" + code;
+
+                // 1. Lưu vào bảng Account_User
+                Account_User newAcc = new Account_User
+                {
+                    Account_User_Id = accId,
+                    UserName = userName,
+                    Password = password,
+                    Created_At = DateTime.Now
+                };
+                db.Account_User.Add(newAcc);
+
+                // 2. Lưu vào bảng Customer
+                Customer newCus = new Customer
+                {
+                    CustomerID = cusId,
+                    Account_User_Id = accId,
+                    FullName = fullName,
+                    Phone = phone,
+                    Email = email
+                };
+                db.Customers.Add(newCus);
+
+                // 3. Khởi tạo thẻ thành viên 0 điểm trong bảng Membership
+                Membership newMem = new Membership
+                {
+                    CustomerID = cusId,
+                    CurrentPoints = 0,
+                    TotalEarnedPoints = 0,
+                    Created_At = DateTime.Now
+                };
+                db.Memberships.Add(newMem);
+
+                db.SaveChanges();
+
+                Session["Account"] = newAcc;
+                Session["Customer"] = newCus;
+                Session["Points"] = 0;
+                Session["IsGuest"] = false;
+
+                return Json(new { success = true, redirectUrl = Url.Action("Menu", "Index") });
+            }
+        }
+
+        // Dành cho khách lớn tuổi / trẻ nhỏ quét mã QR mua ngay (Không tích điểm)
+        public ActionResult QuickOrder()
+        {
+            Session["Account"] = null;
+            Session["Customer"] = null;
+            Session["Points"] = 0;
+            Session["IsGuest"] = true;
+
+            return RedirectToAction("Menu", "Index");
+        }
+
+        public ActionResult Logout()
+        {
+            Session.Clear();
+            return RedirectToAction("Login", "Index");
+        }
+
+        // ==========================================
+
         public ActionResult NewPromotion()
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())

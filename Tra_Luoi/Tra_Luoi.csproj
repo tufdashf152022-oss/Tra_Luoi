@@ -104,6 +104,7 @@
     <Content Include="css\dieukhoan.css" />
     <Content Include="css\faq.css" />
     <Content Include="css\giohang.css" />
+    <Content Include="css\Login.css" />
     <Content Include="css\nav.css" />
     <Content Include="css\new1.css" />
     <Content Include="css\newap.css" />
@@ -201,6 +202,7 @@
     </Content>
     <Content Include="Script\DetailsProducts.js" />
     <Content Include="Script\Faq.js" />
+    <Content Include="Script\Login.js" />
     <Content Include="Script\Menu.js" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -341,6 +343,7 @@
     <Content Include="Views\Index\DetailsProducts.cshtml" />
     <Content Include="Views\Index\DetailPromotion.cshtml" />
     <Content Include="Views\Index\_MenuPartial.cshtml" />
+    <Content Include="Views\Index\Login.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
