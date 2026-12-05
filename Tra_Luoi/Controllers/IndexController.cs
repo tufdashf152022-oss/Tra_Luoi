@@ -182,7 +182,8 @@ namespace Tra_Luoi.Controllers
                     return Json(new { success = false, message = "Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!" }, JsonRequestBehavior.AllowGet);
                 }
 
-                string code = DateTime.Now.ToString("ddHHmmss");
+                string code = Guid.NewGuid().ToString("N").Substring(0, 4).ToUpper();
+
                 string accId = "ACC" + code;
                 string cusId = "CUS" + code;
 
@@ -217,7 +218,23 @@ namespace Tra_Luoi.Controllers
                 };
                 db.Memberships.Add(newMem);
 
-                db.SaveChanges();
+                try
+                {
+                    db.SaveChanges();
+                }
+                catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+                {
+                    var errors = ex.EntityValidationErrors
+                        .SelectMany(e => e.ValidationErrors)
+                        .Select(e => "Thuộc tính: " + e.PropertyName
+                                   + " | Lỗi: " + e.ErrorMessage);
+
+                    return Json(new
+                    {
+                        success = false,
+                        message = string.Join("\n", errors)
+                    });
+                }
 
                 Session["Account"] = newAcc;
                 Session["Customer"] = newCus;
