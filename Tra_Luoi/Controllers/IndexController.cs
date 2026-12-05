@@ -243,20 +243,67 @@ namespace Tra_Luoi.Controllers
         }
 
         [HttpPost]
+
         public ActionResult CheckoutAjax(CheckoutRequest req)
         {
+            // 1. Kiểm tra giỏ hàng
             if (req == null || req.Items == null || req.Items.Count == 0)
             {
-                return Json(new { success = false, message = "Giỏ hàng của bạn đang trống!" }, JsonRequestBehavior.AllowGet);
+                return Json(new
+                {
+                    success = false,
+                    message = "Giỏ hàng của bạn đang trống!"
+                });
+            }
+
+            // 2. Kiểm tra thông tin khách hàng
+            if (string.IsNullOrWhiteSpace(req.CustomerPhone))
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Vui lòng nhập số điện thoại!"
+                });
+            }
+
+            if (req.CustomerPhone.Length > 20)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Số điện thoại không được vượt quá 20 ký tự!"
+                });
+            }
+
+            if (req.CustomerName != null && req.CustomerName.Length > 50)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Tên khách hàng không được vượt quá 50 ký tự!"
+                });
+            }
+
+            if (req.TotalAmount <= 0)
+            {
+                return Json(new
+                {
+                    success = false,
+                    message = "Tổng tiền đơn hàng không hợp lệ!"
+                });
             }
 
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
                 Customer cus = Session["Customer"] as Customer;
-                string code = DateTime.Now.ToString("ddHHmmss");
-                string orderId = "ORD" + code;
 
-                // 1. Lưu bảng Order
+                // 3. Tạo mã đơn hàng gồm 5 ký tự
+                string orderId = "O" +
+                    Guid.NewGuid().ToString("N").Substring(0, 4).ToUpper();
+
+                string code = DateTime.Now.ToString("yyyyMMddHHmmss");
+
+                // 4. Tạo đơn hàng
                 Order newOrder = new Order
                 {
                     OrderID = orderId,
@@ -267,20 +314,52 @@ namespace Tra_Luoi.Controllers
                     SubTotal = req.TotalAmount,
                     TotalAmount = req.TotalAmount,
                     Status = "Đang chuẩn bị",
-                    CustomerName = string.IsNullOrWhiteSpace(req.CustomerName) ? "Khách vãng lai" : req.CustomerName,
+
+                    CustomerName = string.IsNullOrWhiteSpace(req.CustomerName)
+                        ? "Khách vãng lai"
+                        : req.CustomerName,
+
                     CustomerPhone = req.CustomerPhone,
                     CustomerEmail = req.CustomerEmail,
                     CustomerAddress = req.CustomerAddress,
                     Note = req.Note,
                     CustomerID = cus != null ? cus.CustomerID : null
                 };
+
                 db.Orders.Add(newOrder);
 
-                // 2. Lưu bảng OrderDetail và OrderDetail_Topping
-                int index = 1;
+                // 5. Lưu chi tiết đơn hàng và topping
                 foreach (var item in req.Items)
                 {
-                    string detailId = "OD" + code + index;
+                    // OrderDetailID tối đa 20 ký tự
+                    string detailId = Guid.NewGuid()
+                        .ToString("N")
+                        .Substring(0, 20)
+                        .ToUpper();
+
+                    // Kiểm tra sản phẩm
+                    Product product = db.Products.FirstOrDefault(
+                        p => p.ProductID == item.ProductId
+                    );
+
+                    if (product == null)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Sản phẩm không tồn tại!"
+                        });
+                    }
+
+                    if (item.Quantity <= 0 || item.UnitPrice < 0)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Thông tin số lượng hoặc giá sản phẩm không hợp lệ!"
+                        });
+                    }
+
                     OrderDetail detail = new OrderDetail
                     {
                         OrderDetailID = detailId,
@@ -289,45 +368,107 @@ namespace Tra_Luoi.Controllers
                         UnitPrice = item.UnitPrice,
                         Size = item.Size,
                         Quantity = item.Quantity,
-                        IceLevel = item.IceLevel,
-                        SugarLevel = "Bình thường"
+                        IceLevel = NormalizeLevel(item.IceLevel),
+                        SugarLevel = "Vừa"
                     };
+
                     db.OrderDetails.Add(detail);
 
+                    // Lưu topping
                     if (item.Toppings != null)
                     {
-                        int tpIndex = 1;
                         foreach (var tp in item.Toppings)
                         {
+                            Topping topping = db.Toppings.FirstOrDefault(
+                                t => t.ToppingID == tp.Id &&
+                                (t.IsAvailable == true || t.IsAvailable == null)
+                            );
+
+                            if (topping == null)
+                            {
+                                return Json(new
+                                {
+                                    success = false,
+                                    message = "Topping không tồn tại hoặc đã ngừng bán!"
+                                });
+                            }
+
                             OrderDetail_Topping odTp = new OrderDetail_Topping
                             {
-                                OrderDetail_ToppingID = "ODT" + code + index + tpIndex,
+                                // OrderDetail_ToppingID char(7)
+                                OrderDetail_ToppingID = "T" +
+                                    Guid.NewGuid().ToString("N")
+                                    .Substring(0, 6).ToUpper(),
+
                                 OrderDetailID = detailId,
-                                ToppingID = tp.Id,
-                                Price = tp.Price
+                                ToppingID = topping.ToppingID,
+                                Price = topping.Price
                             };
+
                             db.OrderDetail_Topping.Add(odTp);
-                            tpIndex++;
                         }
                     }
-                    index++;
                 }
 
-                // 3. Nếu khách đã đăng nhập -> Cộng điểm tích lũy (10.000đ = 1 điểm)
+                // 6. Cộng điểm thành viên
                 int earnedPoints = 0;
+
+                Membership mem = null;
+
                 if (cus != null)
                 {
-                    earnedPoints = (int)(req.TotalAmount / 10000);
-                    Membership mem = db.Memberships.FirstOrDefault(m => m.CustomerID == cus.CustomerID);
-                    if (mem != null && earnedPoints > 0)
+                    mem = db.Memberships.FirstOrDefault(
+                        m => m.CustomerID == cus.CustomerID
+                    );
+
+                    if (mem != null)
                     {
-                        mem.CurrentPoints += earnedPoints;
-                        mem.TotalEarnedPoints += earnedPoints;
-                        Session["Points"] = mem.CurrentPoints;
+                        earnedPoints = (int)(req.TotalAmount / 10000);
+
+                        if (earnedPoints > 0)
+                        {
+                            mem.CurrentPoints += earnedPoints;
+                            mem.TotalEarnedPoints += earnedPoints;
+                        }
                     }
                 }
 
-                db.SaveChanges();
+                // 7. Lưu tất cả dữ liệu
+                try
+                {
+                    db.SaveChanges();
+                }
+                catch (System.Data.Entity.Validation.DbEntityValidationException ex)
+                {
+                    List<string> errors = new List<string>();
+
+                    foreach (var entityError in ex.EntityValidationErrors)
+                    {
+                        string tableName =
+                            entityError.Entry.Entity.GetType().Name;
+
+                        foreach (var error in entityError.ValidationErrors)
+                        {
+                            errors.Add(
+                                "Bảng: " + tableName +
+                                " | Thuộc tính: " + error.PropertyName +
+                                " | Lỗi: " + error.ErrorMessage
+                            );
+                        }
+                    }
+
+                    return Json(new
+                    {
+                        success = false,
+                        message = string.Join(" ; ", errors)
+                    });
+                }
+
+                // 8. Cập nhật Session sau khi lưu thành công
+                if (mem != null)
+                {
+                    Session["Points"] = mem.CurrentPoints;
+                }
 
                 return Json(new
                 {
@@ -335,7 +476,35 @@ namespace Tra_Luoi.Controllers
                     orderCode = newOrder.OrderCode,
                     earnedPoints = earnedPoints,
                     isMember = (cus != null)
-                }, JsonRequestBehavior.AllowGet);
+                });
+            }
+        }
+        private string NormalizeLevel(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return "Vừa";
+
+            switch (value.Trim())
+            {
+                case "Không đá":
+                case "Không đường":
+                    return "Không";
+
+                case "Ít đá":
+                case "Ít đường":
+                    return "Ít";
+
+                case "Bình thường":
+                case "Đá bình thường":
+                case "Đường bình thường":
+                    return "Vừa";
+
+                case "Nhiều đá":
+                case "Nhiều đường":
+                    return "Nhiều";
+
+                default:
+                    return value.Trim();
             }
         }
 

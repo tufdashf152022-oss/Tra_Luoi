@@ -91,7 +91,7 @@
                 <p>📍 TP. Hồ Chí Minh</p>
                 <p>📞 0123 456 789</p>
                 <p>✉ traluoi@gmail.com</p>
-            </div>x`x
+            </div>
 
             <div class="footer-box">
                 <h3>Theo dõi</h3>
@@ -111,14 +111,24 @@
     </footer>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
-                function updateHeaderCartCount() {
-                    var cart = JSON.parse(localStorage.getItem("traluoi_cart") || "[]");
-                    var totalQty = 0;
-                    cart.forEach(function (item) { totalQty += item.quantity; });
-                    var badge = document.getElementById("header-cart-count");
-                    if (badge) badge.textContent = totalQty;
-                }
-                document.addEventListener("DOMContentLoaded", updateHeaderCartCount);
+
+
+function updateHeaderCartCount() {
+    var cart = JSON.parse(localStorage.getItem("traluoi_cart") || "[]");
+    var totalQty = 0;
+
+    for (var i = 0; i < cart.length; i++) {
+        totalQty += Number(cart[i].quantity) || 0;
+    }
+
+    var badge = document.getElementById("header-cart-count");
+
+    if (badge) {
+        badge.textContent = String(totalQty);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", updateHeaderCartCount);
     </script>
 
     @RenderSection("Scripts", required: false)
