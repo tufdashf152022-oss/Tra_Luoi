@@ -232,6 +232,113 @@ namespace Tra_Luoi.Controllers
             Session.Clear();
             return RedirectToAction("Login", "Index");
         }
+        // ==========================================
+        // GIỎ HÀNG & THANH TOÁN QR
+        // ==========================================
+
+        [HttpGet]
+        public ActionResult Cart()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult CheckoutAjax(CheckoutRequest req)
+        {
+            if (req == null || req.Items == null || req.Items.Count == 0)
+            {
+                return Json(new { success = false, message = "Giỏ hàng của bạn đang trống!" }, JsonRequestBehavior.AllowGet);
+            }
+
+            using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
+            {
+                Customer cus = Session["Customer"] as Customer;
+                string code = DateTime.Now.ToString("ddHHmmss");
+                string orderId = "ORD" + code;
+
+                // 1. Lưu bảng Order
+                Order newOrder = new Order
+                {
+                    OrderID = orderId,
+                    OrderCode = "DH" + code,
+                    OrderDate = DateTime.Now,
+                    PaymentMethod = "Chuyển khoản QR",
+                    PaymentStatus = "Đã thanh toán",
+                    SubTotal = req.TotalAmount,
+                    TotalAmount = req.TotalAmount,
+                    Status = "Đang chuẩn bị",
+                    CustomerName = string.IsNullOrWhiteSpace(req.CustomerName) ? "Khách vãng lai" : req.CustomerName,
+                    CustomerPhone = req.CustomerPhone,
+                    CustomerEmail = req.CustomerEmail,
+                    CustomerAddress = req.CustomerAddress,
+                    Note = req.Note,
+                    CustomerID = cus != null ? cus.CustomerID : null
+                };
+                db.Orders.Add(newOrder);
+
+                // 2. Lưu bảng OrderDetail và OrderDetail_Topping
+                int index = 1;
+                foreach (var item in req.Items)
+                {
+                    string detailId = "OD" + code + index;
+                    OrderDetail detail = new OrderDetail
+                    {
+                        OrderDetailID = detailId,
+                        OrderID = orderId,
+                        ProductID = item.ProductId,
+                        UnitPrice = item.UnitPrice,
+                        Size = item.Size,
+                        Quantity = item.Quantity,
+                        IceLevel = item.IceLevel,
+                        SugarLevel = "Bình thường"
+                    };
+                    db.OrderDetails.Add(detail);
+
+                    if (item.Toppings != null)
+                    {
+                        int tpIndex = 1;
+                        foreach (var tp in item.Toppings)
+                        {
+                            OrderDetail_Topping odTp = new OrderDetail_Topping
+                            {
+                                OrderDetail_ToppingID = "ODT" + code + index + tpIndex,
+                                OrderDetailID = detailId,
+                                ToppingID = tp.Id,
+                                Price = tp.Price
+                            };
+                            db.OrderDetail_Topping.Add(odTp);
+                            tpIndex++;
+                        }
+                    }
+                    index++;
+                }
+
+                // 3. Nếu khách đã đăng nhập -> Cộng điểm tích lũy (10.000đ = 1 điểm)
+                int earnedPoints = 0;
+                if (cus != null)
+                {
+                    earnedPoints = (int)(req.TotalAmount / 10000);
+                    Membership mem = db.Memberships.FirstOrDefault(m => m.CustomerID == cus.CustomerID);
+                    if (mem != null && earnedPoints > 0)
+                    {
+                        mem.CurrentPoints += earnedPoints;
+                        mem.TotalEarnedPoints += earnedPoints;
+                        Session["Points"] = mem.CurrentPoints;
+                    }
+                }
+
+                db.SaveChanges();
+
+                return Json(new
+                {
+                    success = true,
+                    orderCode = newOrder.OrderCode,
+                    earnedPoints = earnedPoints,
+                    isMember = (cus != null)
+                }, JsonRequestBehavior.AllowGet);
+            }
+        }
+
 
         // ==========================================
 
@@ -315,9 +422,39 @@ namespace Tra_Luoi.Controllers
                 }, JsonRequestBehavior.AllowGet);
             }
         }
+
         public ActionResult Employees()
         {
             return View();
         }
     }
+    public class CheckoutRequest
+    {
+        public string CustomerName { get; set; }
+        public string CustomerPhone { get; set; }
+        public string CustomerEmail { get; set; }
+        public string CustomerAddress { get; set; }
+        public string Note { get; set; }
+        public decimal TotalAmount { get; set; }
+        public List<CartItemDto> Items { get; set; }
+    }
+
+    public class CartItemDto
+    {
+        public string ProductId { get; set; }
+        public string ProductName { get; set; }
+        public string Size { get; set; }
+        public string IceLevel { get; set; }
+        public int Quantity { get; set; }
+        public decimal UnitPrice { get; set; }
+        public List<CartToppingDto> Toppings { get; set; }
+    }
+
+    public class CartToppingDto
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+    }
+
 }

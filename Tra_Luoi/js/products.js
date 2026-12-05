@@ -184,6 +184,87 @@
         // =========================
 
         updateTotal();
+        // =========================
+        // THÊM VÀO GIỎ HÀNG & MUA NGAY
+        // =========================
+
+        function addCurrentProductToCart(redirectToCart) {
+            const prodId = product.dataset.productId || "";
+            const prodName = product.querySelector("#product-name")?.textContent.trim() || "Sản phẩm";
+            const prodImg = product.querySelector(".product-image img")?.getAttribute("src") || "";
+            const selectedSize = getSelectedSizeButton();
+            const sizeName = selectedSize ? selectedSize.dataset.size : "M";
+            const sizePrice = getSizePrice(selectedSize);
+
+            let selectedIce = "Đá bình thường";
+            iceOptions.forEach(function (ice) {
+                if (ice.checked) selectedIce = ice.value;
+            });
+
+            let toppingPrice = 0;
+            const selectedToppings = [];
+            const currentToppings = product.querySelectorAll(".topping-checkbox");
+            currentToppings.forEach(function (cb) {
+                if (cb.checked) {
+                    const price = Number(cb.dataset.price) || 0;
+                    toppingPrice += price;
+                    const labelSpan = cb.closest("label")?.querySelector("span");
+                    const tpName = labelSpan ? labelSpan.textContent.split(" (+")[0].trim() : "Topping";
+                    selectedToppings.push({ id: cb.value, name: tpName, price: price });
+                }
+            });
+
+            const qty = parseInt(quantityInput.value, 10) || 1;
+            const unitPrice = sizePrice + toppingPrice;
+
+            const tpKey = selectedToppings.map(t => t.id).sort().join(",");
+            const uniqueKey = `${prodId}_${sizeName}_${selectedIce}_${tpKey}`;
+
+            let cart = JSON.parse(localStorage.getItem("traluoi_cart") || "[]");
+            const existingIndex = cart.findIndex(item => item.key === uniqueKey);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += qty;
+            } else {
+                cart.push({
+                    key: uniqueKey,
+                    productId: prodId,
+                    productName: prodName,
+                    productImage: prodImg,
+                    size: sizeName,
+                    iceLevel: selectedIce,
+                    toppings: selectedToppings,
+                    unitPrice: unitPrice,
+                    quantity: qty
+                });
+            }
+
+            localStorage.setItem("traluoi_cart", JSON.stringify(cart));
+            if (typeof updateHeaderCartCount === "function") {
+                updateHeaderCartCount();
+            }
+
+            if (redirectToCart) {
+                window.location.href = "/Index/Cart";
+            } else {
+                alert("Đã thêm \"" + prodName + "\" vào giỏ hàng!");
+            }
+        }
+
+        const btnAdd = product.querySelector(".btn-add");
+        const btnOrder = product.querySelector(".order-btn");
+
+        if (btnAdd) {
+            btnAdd.addEventListener("click", function () {
+                addCurrentProductToCart(false);
+            });
+        }
+
+        if (btnOrder) {
+            btnOrder.addEventListener("click", function () {
+                addCurrentProductToCart(true);
+            });
+        }
 
     });
 

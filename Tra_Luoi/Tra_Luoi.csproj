@@ -103,7 +103,7 @@
     <Content Include="css\ctrecruiment.css" />
     <Content Include="css\dieukhoan.css" />
     <Content Include="css\faq.css" />
-    <Content Include="css\giohang.css" />
+    <Content Include="css\cart.css" />
     <Content Include="css\Login.css" />
     <Content Include="css\nav.css" />
     <Content Include="css\new1.css" />
@@ -200,6 +200,7 @@
       <DependentUpon>ProductModel.edmx</DependentUpon>
       <LastGenOutput>ProductModel.cs</LastGenOutput>
     </Content>
+    <Content Include="Script\Cart.js" />
     <Content Include="Script\DetailsProducts.js" />
     <Content Include="Script\Faq.js" />
     <Content Include="Script\Login.js" />
@@ -344,6 +345,7 @@
     <Content Include="Views\Index\DetailPromotion.cshtml" />
     <Content Include="Views\Index\Login.cshtml" />
     <Content Include="Views\Shared\_Categoties.cshtml" />
+    <Content Include="Views\Index\Cart.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
