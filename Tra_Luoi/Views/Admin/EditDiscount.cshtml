@@ -1,0 +1,101 @@
+﻿
+@model Tra_Luoi.Models.Discount
+
+@{
+    ViewBag.Title = "Sửa mã giảm giá";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/css/admin-product.css")" rel="stylesheet" />
+}
+
+<div class="product-page">
+
+    <div class="product-page-header">
+        <div>
+            <h2>Sửa mã giảm giá</h2>
+            <p>Cập nhật thông tin chương trình ưu đãi</p>
+        </div>
+
+        <a href="@Url.Action("Discounts", "Admin")" class="btn btn-default">
+            Quay lại
+        </a>
+    </div>
+
+    @using (Html.BeginForm("EditDiscount", "Admin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.DiscountID)
+
+        @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+
+        <div class="product-table-card" style="padding:25px;">
+
+            <div class="form-group">
+                <label>Mã giảm giá</label>
+                @Html.TextBoxFor(m => m.Code,
+                         new { @class = "form-control", required = "required" })
+                @Html.ValidationMessageFor(m => m.Code, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label>Loại giảm giá</label>
+                @Html.TextBoxFor(m => m.DiscountType,
+                         new { @class = "form-control", required = "required" })
+            </div>
+
+            <div class="form-group">
+                <label>Giá trị giảm</label>
+                @Html.TextBoxFor(m => m.Value,
+                         new { @class = "form-control", type = "number", min = "0", step = "0.01", required = "required" })
+            </div>
+
+            <div class="form-group">
+                <label>Đơn hàng tối thiểu (VNĐ)</label>
+                @Html.TextBoxFor(m => m.MinOrderValue,
+                         new { @class = "form-control", type = "number", min = "0", step = "0.01" })
+            </div>
+
+            <div class="form-group">
+                <label>Ngày bắt đầu</label>
+                @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}",
+                         new { @class = "form-control", type = "date", required = "required" })
+            </div>
+
+            <div class="form-group">
+                <label>Ngày kết thúc</label>
+                @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}",
+                         new { @class = "form-control", type = "date", required = "required" })
+            </div>
+
+            <div class="form-group">
+                <label>Điểm cần để đổi voucher</label>
+                @Html.TextBoxFor(m => m.PointsRequired,
+                         new { @class = "form-control", type = "number", min = "0" })
+            </div>
+
+            <div class="form-group">
+                <label>Trạng thái</label>
+
+                <input type="checkbox"
+                       name="IsActive"
+                       value="true"
+                       @(Model.IsActive == true ? "checked=\"checked\"" : "") />
+
+                <input type="hidden" name="IsActive" value="false" />
+
+                <span>Đang hoạt động</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Lưu thay đổi
+            </button>
+
+            <a href="@Url.Action("Discounts", "Admin")" class="btn btn-default">
+                Hủy
+            </a>
+
+        </div>
+    }
+</div>

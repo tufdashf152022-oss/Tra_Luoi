@@ -1,0 +1,282 @@
+﻿
+/* =========================================
+   TRA LUOI ADMIN - ORDER MANAGEMENT
+   Theme: Milk Tea Brown & Cream
+========================================= */
+
+.order-page {
+    padding: 25px;
+    color: #493629;
+}
+
+/* HEADER */
+.order-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+    .order-page-header h2 {
+        margin: 0 0 8px;
+        color: #493629;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .order-page-header p {
+        margin: 0;
+        color: #8b796c;
+        font-size: 14px;
+    }
+
+.order-count {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #f1e5d9;
+    color: #8b6245;
+    font-weight: 600;
+}
+
+/* FILTER */
+.order-filter {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #eee4dc;
+    border-radius: 10px;
+}
+
+    .order-filter input,
+    .order-filter select {
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid #dfd2c7;
+        border-radius: 7px;
+        outline: none;
+        color: #493629;
+        background: #fff;
+        font-size: 14px;
+    }
+
+    .order-filter input {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .order-filter select {
+        width: 210px;
+    }
+
+        .order-filter input:focus,
+        .order-filter select:focus {
+            border-color: #8b6245;
+        }
+
+    .order-filter button {
+        height: 42px;
+        padding: 0 22px;
+        border: none;
+        border-radius: 7px;
+        background: #8b6245;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .order-filter button:hover {
+            background: #704b33;
+        }
+
+/* TABLE CARD */
+.order-table-card,
+.order-info-card {
+    margin-bottom: 22px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #eee4dc;
+    border-radius: 10px;
+}
+
+.order-table-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #eee4dc;
+}
+
+    .order-table-header h3 {
+        margin: 0;
+        color: #493629;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+/* TABLE */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+    .order-table thead {
+        background: #f8f3ee;
+    }
+
+    .order-table th {
+        padding: 15px 14px;
+        color: #76583f;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .order-table td {
+        padding: 15px 14px;
+        border-top: 1px solid #f0e9e3;
+        color: #59483b;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .order-table tbody tr:hover {
+        background: #fcfaf8;
+    }
+
+.order-code {
+    color: #8b6245;
+    font-weight: 700;
+}
+
+/* DETAIL BUTTON */
+.btn-order-detail {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 6px;
+    background: #f1e5d9;
+    color: #80583b;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+}
+
+    .btn-order-detail:hover {
+        background: #8b6245;
+        color: #fff;
+    }
+
+/* EMPTY */
+.order-empty {
+    padding: 35px !important;
+    color: #998b80 !important;
+    text-align: center;
+}
+
+/* PAGINATION */
+.order-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+    .order-pagination a {
+        display: flex;
+        min-width: 36px;
+        height: 36px;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #dfd2c7;
+        border-radius: 6px;
+        color: #76583f;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+        .order-pagination a:hover,
+        .order-pagination a.active {
+            background: #8b6245;
+            border-color: #8b6245;
+            color: #fff;
+        }
+
+/* ORDER INFORMATION */
+.order-info-content {
+    padding: 20px;
+}
+
+    .order-info-content p {
+        margin: 0 0 15px;
+        color: #59483b;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .order-info-content strong {
+        color: #76583f;
+    }
+
+/* ORDER TOTAL */
+.order-total {
+    padding: 20px;
+    text-align: right;
+}
+
+    .order-total p {
+        margin: 0 0 12px;
+        color: #59483b;
+    }
+
+    .order-total h3 {
+        margin: 15px 0 0;
+        color: #8b6245;
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+/* BACK BUTTON */
+.btn-order-back {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid #8b6245;
+    border-radius: 7px;
+    color: #8b6245;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .btn-order-back:hover {
+        background: #8b6245;
+        color: #fff;
+    }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .order-page {
+        padding: 15px;
+    }
+
+    .order-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .order-filter {
+        flex-direction: column;
+    }
+
+        .order-filter input,
+        .order-filter select {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .order-filter button {
+            width: 100%;
+        }
+}

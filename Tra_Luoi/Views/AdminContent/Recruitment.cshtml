@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "Quản lý tuyển dụng";
+    ViewBag.PageName = "Quản lý tuyển dụng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="@Url.Content("~/css/admin-recruitment.css")" />
+}
+
+<div class="admin-recruitment">
+    <div class="page-header">
+        <div>
+            <h2>Quản lý tuyển dụng</h2>
+            <p>Quản lý tin tuyển dụng và cửa hàng đang có nhu cầu tuyển nhân sự.</p>
+        </div>
+
+        <button type="button" id="btnAddRecruitment" class="btn-add">
+            + Thêm tin tuyển dụng
+        </button>
+    </div>
+
+    <div class="recruitment-toolbar">
+        <div class="search-box">
+            <input type="text"
+                   id="recruitmentSearch"
+                   placeholder="Tìm theo tiêu đề, danh mục..." />
+        </div>
+
+        <select id="recruitmentStatus">
+            <option value="">Tất cả trạng thái</option>
+        </select>
+    </div>
+
+    <div id="recruitmentList">
+        <div class="loading-message">
+            Đang tải danh sách tuyển dụng...
+        </div>
+    </div>
+</div>
+
+<div id="recruitmentModal" class="admin-modal">
+    <div class="admin-modal-content">
+        <div class="admin-modal-header">
+            <h3 id="recruitmentModalTitle">Thêm tin tuyển dụng</h3>
+            <button type="button" id="btnCloseRecruitmentModal">&times;</button>
+        </div>
+
+        <div id="recruitmentFormContent">
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Scripts/admin-recruitment.js")"></script>
+}

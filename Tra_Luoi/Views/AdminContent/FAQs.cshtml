@@ -1,0 +1,64 @@
+﻿
+@{
+    ViewBag.Title = "Quản lý FAQ";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/css/admin-product.css")" rel="stylesheet" />
+}
+
+<div class="product-page"
+     id="faq-page"
+     data-list-url="@Url.Action("LoadFAQs", "AdminContent")"
+     data-categories-url="@Url.Action("GetFAQCategories", "AdminContent")"
+     data-form-url="@Url.Action("FAQForm", "AdminContent")"
+     data-save-url="@Url.Action("SaveFAQ", "AdminContent")"
+     data-delete-url="@Url.Action("DeleteFAQ", "AdminContent")">
+
+    <div class="product-page-header">
+        <div>
+            <h2>Quản lý FAQ</h2>
+            <p>Quản lý các câu hỏi thường gặp của khách hàng</p>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btn-add-faq">
+            + Thêm câu hỏi
+        </button>
+    </div>
+
+    <div class="product-table-card">
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+
+            <input type="text"
+                   id="faq-search"
+                   class="form-control"
+                   placeholder="Tìm theo tiêu đề, mô tả..."
+                   style="max-width:320px;" />
+
+            <select id="faq-category"
+                    class="form-control"
+                    style="max-width:220px;">
+                <option value="">Tất cả danh mục</option>
+            </select>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btn-search-faq">
+                Tìm kiếm
+            </button>
+        </div>
+
+        <div id="faq-result">
+            <p>Đang tải dữ liệu...</p>
+        </div>
+    </div>
+
+    <div id="faq-form-container"></div>
+
+    @Html.AntiForgeryToken()
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Script/AdminFAQ.js")"></script>
+}

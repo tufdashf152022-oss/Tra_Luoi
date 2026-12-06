@@ -1,0 +1,54 @@
+﻿
+@{
+    ViewBag.Title = "Thống kê báo cáo";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/css/admin-product.css")" rel="stylesheet" />
+}
+
+<div class="product-page"
+     id="report-page"
+     data-summary-url="@Url.Action("GetSummary", "AdminReport")">
+
+    <div class="product-page-header">
+        <div>
+            <h2>Thống kê báo cáo</h2>
+            <p>Tổng quan tình hình hoạt động của Trà Lười</p>
+        </div>
+    </div>
+
+    <div class="product-grid">
+
+        <div class="product-table-card">
+            <h3>Tổng số đơn hàng</h3>
+            <h2 id="totalOrders">Đang tải...</h2>
+        </div>
+
+        <div class="product-table-card">
+            <h3>Tổng số sản phẩm</h3>
+            <h2 id="totalProducts">Đang tải...</h2>
+        </div>
+
+        <div class="product-table-card">
+            <h3>Tổng số khách hàng</h3>
+            <h2 id="totalCustomers">Đang tải...</h2>
+        </div>
+
+        <div class="product-table-card">
+            <h3>Tổng số thành viên</h3>
+            <h2 id="totalMembers">Đang tải...</h2>
+        </div>
+
+    </div>
+
+    <p id="report-error" style="display:none; color:#d94135; margin-top:15px;">
+        Không thể tải dữ liệu thống kê. Vui lòng thử lại.
+    </p>
+
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/Script/AdminReport.js")"></script>
+}

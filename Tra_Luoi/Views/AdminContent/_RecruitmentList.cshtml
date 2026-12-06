@@ -1,0 +1,111 @@
+﻿
+@model IEnumerable<Tra_Luoi.Models.Job>
+
+@{
+    var page = ViewBag.Page ?? 1;
+    var totalPages = ViewBag.TotalPages ?? 1;
+}
+
+<div class="recruitment-table-wrapper">
+    <table class="recruitment-table">
+        <thead>
+            <tr>
+                <th>Mã tin</th>
+                <th>Tiêu đề tuyển dụng</th>
+                <th>Danh mục</th>
+                <th>Hình thức</th>
+                <th>Mức lương</th>
+                <th>Trạng thái</th>
+                <th>Cửa hàng tuyển dụng</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var job in Model)
+                {
+                    <tr>
+                        <td>#@job.Job_id</td>
+
+                        <td>
+                            <strong>@job.Title</strong>
+                        </td>
+
+                        <td>@job.Category</td>
+
+                        <td>@job.Employment_Type</td>
+
+                        <td>
+                            @job.Salary_min.ToString("N0")
+                            -
+                            @job.Salary_max.ToString("N0")
+                            @job.Salary_Unit
+                        </td>
+
+                        <td>
+                            <span class="recruitment-status">
+                                @job.Status
+                            </span>
+                        </td>
+
+                        <td>
+                            @if (job.Job_Stores != null && job.Job_Stores.Any())
+                            {
+                                foreach (var item in job.Job_Stores)
+                                {
+                                    <div class="recruitment-store-name">
+                                        @(item.Store != null ? item.Store.Store_Name : "Không xác định")
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <span>Chưa chọn cửa hàng</span>
+                            }
+                        </td>
+
+                        <td>
+                            <div class="recruitment-actions">
+                                <button type="button"
+                                        class="btn-edit-recruitment"
+                                        data-id="@job.Job_id">
+                                    Sửa
+                                </button>
+
+                                <button type="button"
+                                        class="btn-delete-recruitment"
+                                        data-id="@job.Job_id">
+                                    Xóa
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="empty-recruitment">
+                        Không tìm thấy tin tuyển dụng nào.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (totalPages > 1)
+{
+    <div class="recruitment-pagination">
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <a href="#"
+               class="recruitment-page @(i == page ? "active" : "")"
+               data-page="@i">
+                @i
+            </a>
+        }
+    </div>
+}

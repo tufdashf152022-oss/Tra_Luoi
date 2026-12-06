@@ -1,0 +1,148 @@
+﻿
+@model IEnumerable<Tra_Luoi.Models.Order>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/css/admin-order.css")" rel="stylesheet" />
+}
+
+<div class="order-page">
+
+    <!-- TIÊU ĐỀ -->
+    <div class="order-page-header">
+        <div>
+            <h2>Quản lý đơn hàng</h2>
+            <p>Quản lý và theo dõi các đơn hàng của khách hàng</p>
+        </div>
+
+        <span class="order-count">
+            @ViewBag.TotalOrders đơn hàng
+        </span>
+    </div>
+
+    <!-- TÌM KIẾM VÀ LỌC -->
+    @using (Html.BeginForm("Orders", "Admin", FormMethod.Get))
+    {
+        <div class="order-filter">
+
+            <input type="text"
+                   name="search"
+                   value="@ViewBag.Search"
+                   placeholder="Tìm mã đơn, tên hoặc số điện thoại..." />
+
+            <select name="status">
+                <option value="">Tất cả trạng thái</option>
+
+                @foreach (var item in (IEnumerable<string>)ViewBag.Statuses)
+                {
+                    <option value="@item"
+                            @(ViewBag.Status == item ? "selected" : "")>
+                        @item
+                    </option>
+                }
+            </select>
+
+            <button type="submit">Tìm kiếm</button>
+
+        </div>
+    }
+
+    <!-- DANH SÁCH ĐƠN HÀNG -->
+    <div class="order-table-card">
+
+        <div class="order-table-header">
+            <h3>Danh sách đơn hàng</h3>
+        </div>
+
+        <div class="table-responsive">
+            <table class="order-table">
+
+                <thead>
+                    <tr>
+                        <th>Mã đơn hàng</th>
+                        <th>Khách hàng</th>
+                        <th>Số điện thoại</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Thanh toán</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var order in Model)
+                        {
+                            <tr>
+                                <td class="order-code">
+                                    @order.OrderCode
+                                </td>
+
+                                <td>@order.CustomerName</td>
+
+                                <td>@order.CustomerPhone</td>
+
+                                <td>
+                                    @(order.OrderDate.HasValue
+                                        ? order.OrderDate.Value.ToString("dd/MM/yyyy HH:mm")
+                                        : "")
+                                </td>
+
+                                <td>
+                                    @order.TotalAmount.ToString("N0") VNĐ
+                                </td>
+
+                                <td>@order.PaymentStatus</td>
+
+                                <td>@order.Status</td>
+
+                                <td>
+                                    <a class="btn-order-detail"
+                                       href="@Url.Action("OrderDetail", "Admin", new { id = order.OrderID })">
+                                        Chi tiết
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="order-empty">
+                                Không tìm thấy đơn hàng.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    <!-- PHÂN TRANG -->
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="order-pagination">
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                <a href="@Url.Action("Orders", "Admin", new {
+                    search = ViewBag.Search,
+                    status = ViewBag.Status,
+                    page = i
+                })"
+                   class="@(i == ViewBag.CurrentPage ? "active" : "")">
+                    @i
+                </a>
+            }
+
+        </div>
+    }
+
+</div>

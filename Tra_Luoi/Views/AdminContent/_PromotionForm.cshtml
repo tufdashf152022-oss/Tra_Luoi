@@ -1,0 +1,82 @@
+﻿
+@model Tra_Luoi.Models.NewPromotion
+
+@{
+    var detail = ViewBag.DetailNews as Tra_Luoi.Models.Detail_News;
+    bool isEdit = !string.IsNullOrWhiteSpace(Model.NewPromotion_Id);
+}
+
+<div class="product-table-card" id="promotion-form-card" style="margin-top:20px;">
+    <h3>@(isEdit ? "Chỉnh sửa nội dung" : "Thêm nội dung mới")</h3>
+
+    <form id="promotion-form">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="id" value="@Model.NewPromotion_Id" />
+
+        <div class="form-group" style="margin-bottom:15px;">
+            <label>Tiêu đề</label>
+            <input type="text"
+                   name="title"
+                   class="form-control"
+                   maxlength="255"
+                   required
+                   value="@Model.Title" />
+        </div>
+
+        <div class="form-group" style="margin-bottom:15px;">
+            <label>Đường dẫn hình ảnh</label>
+            <input type="text"
+                   name="image"
+                   class="form-control"
+                   maxlength="255"
+                   value="@Model.Image_NewPromotion"
+                   placeholder="Ví dụ: img/ten-hinh.jpg" />
+        </div>
+
+        <div class="form-group" style="margin-bottom:15px;">
+            <label>Loại nội dung</label>
+            <input type="text"
+                   name="type"
+                   class="form-control"
+                   maxlength="50"
+                   required
+                   value="@Model.Type"
+                   placeholder="Ví dụ: Promotion hoặc News" />
+        </div>
+
+        <div class="form-group" style="margin-bottom:15px;">
+            <label>Mô tả ngắn</label>
+            <textarea name="description"
+                      class="form-control"
+                      maxlength="255"
+                      rows="3">@Model.Description</textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom:15px;">
+            <label>Nội dung chi tiết</label>
+            <textarea name="content"
+                      class="form-control"
+                      rows="8"
+                      required>@(detail == null ? "" : detail.Content)</textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom:15px;">
+            <label>Ngày tạo</label>
+            <input type="date"
+                   name="createdAt"
+                   class="form-control"
+                   value="@(detail != null && detail.Created_At.HasValue ? detail.Created_At.Value.ToString("yyyy-MM-dd") : DateTime.Today.ToString("yyyy-MM-dd"))" />
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn btn-primary">
+                @(isEdit ? "Lưu thay đổi" : "Thêm mới")
+            </button>
+
+            <button type="button" class="btn-cancel-promotion">
+                Đóng
+            </button>
+        </div>
+    </form>
+</div>

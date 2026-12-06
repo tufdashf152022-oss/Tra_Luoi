@@ -1,0 +1,78 @@
+﻿
+@model IEnumerable<Tra_Luoi.Models.FAQ>
+@using System.Linq
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mã FAQ</th>
+                <th>Tiêu đề</th>
+                <th>Mô tả</th>
+                <th>Danh mục</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.FAQ_Id</td>
+                        <td>@item.Title</td>
+                        <td>@item.Description</td>
+                        <td>
+                            @(item.FAQ_Category != null
+                                ? item.FAQ_Category.CategoryName
+                                : "Chưa phân loại")
+                        </td>
+                        <td>
+                            <button type="button"
+                                    class="btn-edit-faq"
+                                    data-id="@item.FAQ_Id">
+                                Sửa
+                            </button>
+
+                            <button type="button"
+                                    class="btn-delete-faq"
+                                    data-id="@item.FAQ_Id">
+                                Xóa
+                            </button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" style="text-align:center;">
+                        Không tìm thấy câu hỏi phù hợp.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:15px;">
+    <span>Tổng số: @ViewBag.TotalItems câu hỏi</span>
+
+    <div style="display:flex; gap:6px; align-items:center;">
+        @if (ViewBag.TotalPages > 1)
+        {
+            for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+            {
+                <button type="button"
+                        class="btn-faq-page"
+                        data-page="@i"
+                        style="@(i == (int)ViewBag.CurrentPage
+                            ? "font-weight:bold;background:#8B6245;color:white;"
+                            : "")">
+                    @i
+                </button>
+            }
+        }
+    </div>
+</div>

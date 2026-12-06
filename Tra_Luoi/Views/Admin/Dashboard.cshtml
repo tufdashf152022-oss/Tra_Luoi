@@ -1,0 +1,276 @@
+﻿
+@{
+    ViewBag.Title = "Tổng quan";
+    ViewBag.PageName = "Tổng quan";
+
+    var revenueDays = ViewBag.RevenueDays as List<decimal>;
+    var revenueLabels = ViewBag.RevenueLabels as List<string>;
+    decimal maxRevenue = Convert.ToDecimal(ViewBag.MaxRevenue);
+    decimal totalRevenue = Convert.ToDecimal(ViewBag.TotalRevenue);
+    var recentOrders = ViewBag.RecentOrders as List<Tra_Luoi.Models.Order>;
+}
+
+<!-- TIÊU ĐỀ TRANG -->
+<div class="page-heading">
+    <div>
+        <h1>Tổng quan</h1>
+        <p>Chào mừng bạn đến với hệ thống quản trị TRÀ LƯỜI!</p>
+    </div>
+    <div class="page-heading-right">
+        <span class="date-badge" id="dashboardDate"></span>
+    </div>
+</div>
+
+<!-- THỐNG KÊ -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon brown">▣</div>
+            <span class="stat-label">Đơn hàng</span>
+        </div>
+        <div class="stat-number">@ViewBag.TotalOrders</div>
+        <div class="stat-description">Tổng số đơn hàng</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon orange">▤</div>
+            <span class="stat-label">Sản phẩm</span>
+        </div>
+        <div class="stat-number">@ViewBag.TotalProducts</div>
+        <div class="stat-description">Sản phẩm đang quản lý</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon green">♙</div>
+            <span class="stat-label">Khách hàng</span>
+        </div>
+        <div class="stat-number">@ViewBag.TotalCustomers</div>
+        <div class="stat-description">Tổng khách hàng</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon purple">%</div>
+            <span class="stat-label">Mã giảm giá</span>
+        </div>
+        <div class="stat-number">@ViewBag.ActiveDiscounts</div>
+        <div class="stat-description">Mã giảm giá đang hoạt động</div>
+    </div>
+
+</div>
+
+<!-- KHU VỰC BIỂU ĐỒ VÀ HOẠT ĐỘNG -->
+<div class="dashboard-grid">
+
+    <!-- DOANH THU -->
+    <div class="dashboard-card revenue-card">
+
+        <div class="card-header">
+            <div>
+                <h3>Doanh thu</h3>
+                <p>Thống kê doanh thu 7 ngày gần đây</p>
+            </div>
+            <span class="card-badge">7 ngày gần đây</span>
+        </div>
+
+        <div class="revenue-summary">
+            <div>
+                <span>Tổng giá trị đơn hàng</span>
+                <h2>@totalRevenue.ToString("N0")đ</h2>
+            </div>
+        </div>
+
+        <div class="chart-container">
+
+            <div class="chart-y-labels">
+                <span>100%</span>
+                <span>75%</span>
+                <span>50%</span>
+                <span>25%</span>
+                <span>0</span>
+            </div>
+
+            <div class="chart-area">
+
+                <div class="chart-grid-lines">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="chart-bars">
+
+                    @if (revenueDays != null && revenueLabels != null)
+                    {
+                        for (int i = 0; i < revenueDays.Count; i++)
+                        {
+                            decimal percent = maxRevenue > 0
+                                ? (revenueDays[i] / maxRevenue) * 100
+                                : 0;
+
+                            <div class="chart-column">
+                                <div class="chart-bar @(i == revenueDays.Count - 1 ? "highlight" : "")"
+                                     style="height:@Math.Max(0, (double)percent)%"
+                                     title="@revenueDays[i].ToString("N0")đ">
+                                </div>
+                                <span>@revenueLabels[i]</span>
+                            </div>
+                        }
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOẠT ĐỘNG GẦN ĐÂY -->
+    <div class="dashboard-card activity-card">
+
+        <div class="card-header">
+            <div>
+                <h3>Hoạt động gần đây</h3>
+                <p>Các hoạt động trong hệ thống</p>
+            </div>
+        </div>
+
+        <div class="activity-list">
+
+            <div class="activity-item">
+                <div class="activity-icon green">✓</div>
+                <div>
+                    <strong>Đơn hàng mới nhất</strong>
+                    <p>
+                        @if (recentOrders != null && recentOrders.Count > 0)
+                        {
+                            <text>Đơn hàng @recentOrders[0].OrderCode</text>
+                        }
+                        else
+                        {
+                            <text>Chưa có đơn hàng</text>
+                        }
+                    </p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon orange">▤</div>
+                <div>
+                    <strong>Sản phẩm</strong>
+                    <p>Hiện có @ViewBag.TotalProducts sản phẩm trong hệ thống</p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon purple">%</div>
+                <div>
+                    <strong>Mã giảm giá</strong>
+                    <p>@ViewBag.ActiveDiscounts mã đang hoạt động</p>
+                </div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon blue">♙</div>
+                <div>
+                    <strong>Khách hàng</strong>
+                    <p>Hiện có @ViewBag.TotalCustomers khách hàng</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- BẢNG ĐƠN HÀNG -->
+<div class="dashboard-card orders-card">
+
+    <div class="card-header">
+        <div>
+            <h3>Đơn hàng gần đây</h3>
+            <p>Theo dõi các đơn hàng mới nhất</p>
+        </div>
+
+        <a href="#" class="view-all coming-soon">
+            Xem tất cả →
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Mã đơn hàng</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (recentOrders != null && recentOrders.Count > 0)
+                {
+                    foreach (var order in recentOrders)
+                    {
+                        string statusClass = "pending";
+                        string statusText = order.Status ?? "Chưa xác định";
+
+                        if (!string.IsNullOrEmpty(order.Status))
+                        {
+                            string status = order.Status.Trim().ToLower();
+
+                            if (status.Contains("hoàn thành") || status.Contains("completed"))
+                            {
+                                statusClass = "completed";
+                            }
+                            else if (status.Contains("giao") || status.Contains("shipping"))
+                            {
+                                statusClass = "shipping";
+                            }
+                            else if (status.Contains("hủy") || status.Contains("cancel"))
+                            {
+                                statusClass = "cancelled";
+                            }
+                        }
+
+                        <tr>
+                            <td><strong>#@order.OrderCode</strong></td>
+                            <td>@order.CustomerName</td>
+                            <td>
+                                @(order.OrderDate.HasValue
+                                    ? order.OrderDate.Value.ToString("dd/MM/yyyy")
+                                    : "—")
+                            </td>
+                            <td>@order.TotalAmount.ToString("N0")đ</td>
+                            <td>
+                                <span class="status-badge @statusClass">
+                                    @statusText
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" style="text-align:center;">
+                            Chưa có đơn hàng
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

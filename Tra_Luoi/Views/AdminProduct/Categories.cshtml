@@ -1,0 +1,143 @@
+﻿
+@model IEnumerable<Tra_Luoi.Models.Category>
+
+@{
+    ViewBag.Title = "Quản lý danh mục";
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+}
+
+@section Styles {
+    <link href="@Url.Content("~/Content/admin-product.css")"
+          rel="stylesheet" />
+}
+
+<div class="product-page">
+
+    <!-- TIÊU ĐỀ -->
+    <div class="product-page-header">
+        <div>
+            <h2>Quản lý danh mục</h2>
+            <p>Quản lý các danh mục sản phẩm của cửa hàng TRÀ LƯỜI</p>
+        </div>
+
+        <a href="@Url.Action("CreateCategory", "AdminProduct")"
+           class="btn-add-product">
+            <span>+</span> Thêm danh mục
+        </a>
+    </div>
+
+    <!-- THỐNG KÊ -->
+    <div class="product-statistics">
+
+        <div class="product-stat-card">
+            <div class="stat-icon">📁</div>
+            <div>
+                <p>Tổng danh mục</p>
+                <h3>@ViewBag.TotalCategories</h3>
+            </div>
+        </div>
+
+        <div class="product-stat-card">
+            <div class="stat-icon">🥤</div>
+            <div>
+                <p>Tổng sản phẩm</p>
+                <h3>@ViewBag.TotalCategoryProducts</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- THÔNG BÁO -->
+    @if (TempData["CategoryMessage"] != null)
+    {
+        <div class="product-message">
+            @TempData["CategoryMessage"]
+        </div>
+    }
+
+    <!-- DANH SÁCH DANH MỤC -->
+    <div class="product-table-card">
+
+        <div class="product-table-header">
+            <h3>Danh sách danh mục</h3>
+            <span>@(Model == null ? 0 : Model.Count()) danh mục</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="product-table">
+
+                <thead>
+                    <tr>
+                        <th>Mã danh mục</th>
+                        <th>Tên danh mục</th>
+                        <th>Số sản phẩm</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.CatID</td>
+
+                                <td class="product-name">
+                                    @item.CatName
+                                </td>
+
+                                <td>
+                                    @(item.Products == null
+                                        ? 0
+                                        : item.Products.Count)
+                                </td>
+
+                                <td>
+                                    <div class="product-actions">
+
+                                        <a href="@Url.Action(
+                                            "EditCategory",
+                                            "AdminProduct",
+                                            new { id = item.CatID })"
+                                           class="btn-edit">
+                                            Sửa
+                                        </a>
+
+                                        @using (Html.BeginForm(
+                                            "DeleteCategory",
+                                            "AdminProduct",
+                                            new { id = item.CatID },
+                                            FormMethod.Post,
+                                            new { @class = "delete-product-form" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn-delete"
+                                                    onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này không?');">
+                                                Xóa
+                                            </button>
+                                        }
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="empty-product">
+                                Chưa có danh mục nào.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>

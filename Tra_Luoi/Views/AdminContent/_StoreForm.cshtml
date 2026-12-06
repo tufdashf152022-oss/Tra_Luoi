@@ -1,0 +1,90 @@
+﻿
+@model Tra_Luoi.Models.Store
+
+@{
+    bool isEdit = Model != null && Model.Store_ID > 0;
+}
+
+@using (Html.BeginForm("SaveStore", "AdminContent", FormMethod.Post, new { id = "storeForm" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.Hidden("id", isEdit ? (int?)Model.Store_ID : null)
+
+    <div class="store-form">
+        <div class="store-form-grid">
+            <div class="form-group">
+                <label for="storeCode">Mã cửa hàng <span>*</span></label>
+                <input type="text" id="storeCode" name="storeCode"
+                       value="@(Model?.Store_Code ?? "")"
+                       placeholder="VD: TL001" required />
+            </div>
+
+            <div class="form-group">
+                <label for="storeName">Tên cửa hàng <span>*</span></label>
+                <input type="text" id="storeName" name="storeName"
+                       value="@(Model?.Store_Name ?? "")"
+                       placeholder="Nhập tên cửa hàng" required />
+            </div>
+
+            <div class="form-group">
+                <label for="locationType">Loại cửa hàng <span>*</span></label>
+                <input type="text" id="locationType" name="locationType"
+                       value="@(Model?.Location_Type ?? "")"
+                       placeholder="VD: Cửa hàng, kiosk..." required />
+            </div>
+
+            <div class="form-group">
+                <label for="city">Tỉnh / Thành phố <span>*</span></label>
+                <input type="text" id="city" name="city"
+                       value="@(Model?.City ?? "")"
+                       placeholder="Nhập tỉnh / thành phố" required />
+            </div>
+
+            <div class="form-group">
+                <label for="district">Quận / Huyện</label>
+                <input type="text" id="district" name="district"
+                       value="@(Model?.District ?? "")"
+                       placeholder="Nhập quận / huyện" />
+            </div>
+
+            <div class="form-group">
+                <label for="hotline">Hotline</label>
+                <input type="text" id="hotline" name="hotline"
+                       value="@(Model?.Hotline ?? "")"
+                       placeholder="Nhập số điện thoại" />
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Địa chỉ <span>*</span></label>
+                <input type="text" id="address" name="address"
+                       value="@(Model?.Address ?? "")"
+                       placeholder="Nhập địa chỉ chi tiết" required />
+            </div>
+
+            <div class="form-group">
+                <label for="openingHours">Giờ mở cửa</label>
+                <input type="time" id="openingHours" name="openingHours"
+                       value="@(Model?.Opening_Hours.HasValue == true ? Model.Opening_Hours.Value.ToString(@"hh\:mm") : "")" />
+            </div>
+
+            <div class="form-group">
+                <label for="closedHours">Giờ đóng cửa</label>
+                <input type="time" id="closedHours" name="closedHours"
+                       value="@(Model?.Closed_Hours.HasValue == true ? Model.Closed_Hours.Value.ToString(@"hh\:mm") : "")" />
+            </div>
+        </div>
+
+        <div class="store-form-note">
+            <span>*</span> Là những thông tin bắt buộc.
+        </div>
+
+        <div class="store-form-actions">
+            <button type="button" class="btn-cancel-store" data-dismiss-store>
+                Hủy
+            </button>
+            <button type="submit" class="btn-save-store">
+                @(isEdit ? "Lưu thay đổi" : "Thêm cửa hàng")
+            </button>
+        </div>
+    </div>
+}
