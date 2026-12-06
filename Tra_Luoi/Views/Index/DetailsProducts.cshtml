@@ -52,9 +52,16 @@
                     <div class="topping-content">
                         <h4>Chọn mức đá</h4>
                         <div class="topping-options">
-                            <label><input type="radio" name="ice" value="Đá bình thường" checked /><span>Đá bình thường</span></label>
+                            <label><input type="radio" name="ice" value="Bình thường" checked /><span>Bình thường</span></label>
                             <label><input type="radio" name="ice" value="Ít đá" /><span>Ít đá</span></label>
                             <label><input type="radio" name="ice" value="Không đá" /><span>Không đá</span></label>
+                        </div>
+
+                        <h4>Chọn mức đường</h4>
+                        <div class="topping-options">
+                            <label><input type="radio" name="sugar" value="Bình thường" checked /><span>Bình thường</span></label>
+                            <label><input type="radio" name="sugar" value="Ít đường" /><span>Ít đường</span></label>
+                            <label><input type="radio" name="sugar" value="Không đường" /><span>Không đường</span></label>
                         </div>
 
                         <div id="topping-box-area" style="display: none;">
@@ -101,6 +108,6 @@
     }
 </main>
 
-<script src="https://jquery.com"></script>
-<script src="@Url.Content("~/Script/DetailsProducts.js")"></script>
-<script src="@Url.Content("~/js/products.js")"></script>
+@section Scripts {
+    <script src="@Url.Content("~/Script/DetailsProducts.js")"></script>
+}

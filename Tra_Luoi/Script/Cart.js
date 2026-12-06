@@ -58,22 +58,46 @@
         });
 
         $("#cart-items-list").html(html);
+
+        var finalTotal = Math.max(0, totalMoney - discountAmount);
+
         $("#summary-qty").text(totalQty + " ly");
-        $("#summary-total").text(formatMoney(totalMoney));
-        $("#qr-pay-amount").text(formatMoney(totalMoney));
+        $("#summary-discount").text(formatMoney(discountAmount));
+        $("#summary-total").text(formatMoney(finalTotal));
+        $("#qr-pay-amount").text(formatMoney(finalTotal));
 
-        var points = Math.floor(totalMoney / 10000);
+        var points = Math.floor(finalTotal / 10000);
         $("#preview-points").text(points);
-
         $("#payment-qr-section").hide();
         $("#btn-show-qr").show();
     }
+    var appliedDiscountCode = "";
+    var discountAmount = 0;
 
+    function calculateTotal(cart) {
+        var total = 0;
+
+        cart.forEach(function (item) {
+            total += item.unitPrice * item.quantity;
+        });
+
+        return total;
+    }
+
+    function resetDiscount() {
+        appliedDiscountCode = "";
+        discountAmount = 0;
+
+        $("#discount-message").text("");
+        $("#summary-discount").text("0đ");
+        $("#discount-code").val("");
+    }
     $(document).on("click", ".btn-plus", function () {
         var idx = $(this).data("index");
         var cart = getCart();
         cart[idx].quantity += 1;
         saveCart(cart);
+        resetDiscount();
         renderCart();
     });
 
@@ -86,6 +110,7 @@
             cart.splice(idx, 1);
         }
         saveCart(cart);
+        resetDiscount();
         renderCart();
     });
 
@@ -94,6 +119,7 @@
         var cart = getCart();
         cart.splice(idx, 1);
         saveCart(cart);
+        resetDiscount();
         renderCart();
     });
 
@@ -107,15 +133,15 @@
         }
 
         var cart = getCart();
-        var totalMoney = 0;
-        cart.forEach(function (i) { totalMoney += i.unitPrice * i.quantity; });
+        var totalMoney = calculateTotal(cart);
+        var finalTotal = Math.max(0, totalMoney - discountAmount);
 
         $(this).hide();
         $("#payment-qr-section").slideDown();
 
         var qrBox = document.getElementById("payment-qrcode");
         qrBox.innerHTML = "";
-        var qrContent = "THANH TOAN TRA LUOI | KH: " + name + " | SDT: " + phone + " | SO TIEN: " + totalMoney + " VND";
+        var qrContent = "THANH TOAN TRA LUOI | KH: " + name + " | SDT: " + phone + " | SO TIEN: " + finalTotal + " VND";
 
         if (typeof QRCode !== "undefined") {
             new QRCode(qrBox, {
@@ -132,8 +158,8 @@
         var cart = getCart();
         if (cart.length === 0) return;
 
-        var totalMoney = 0;
-        cart.forEach(function (i) { totalMoney += i.unitPrice * i.quantity; });
+        var totalMoney = calculateTotal(cart);
+        var finalTotal = Math.max(0, totalMoney - discountAmount);
 
         var payload = {
             CustomerName: $("#cus-name").val().trim(),
@@ -141,7 +167,8 @@
             CustomerEmail: $("#cus-email").val().trim(),
             CustomerAddress: $("#cus-address").val().trim(),
             Note: $("#order-note").val().trim(),
-            TotalAmount: totalMoney,
+            TotalAmount: finalTotal,
+            DiscountCode: appliedDiscountCode,
             Items: cart.map(function (item) {
                 return {
                     ProductId: item.productId,

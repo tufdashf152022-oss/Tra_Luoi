@@ -99,11 +99,6 @@
   <ItemGroup>
     <Content Include="Content\Site.css" />
     <Content Include="css\aboutus.css" />
-    <Content Include="css\admin-order.css" />
-    <Content Include="css\admin-product.css" />
-    <Content Include="css\admin-recruitment.css" />
-    <Content Include="css\admin-stores.css" />
-    <Content Include="css\admin.css" />
     <Content Include="css\contact.css" />
     <Content Include="css\ctrecruiment.css" />
     <Content Include="css\dieukhoan.css" />
@@ -193,7 +188,6 @@
     <Content Include="img\z7955591126707_011760d26a9173924fa86438906542d7.jpg" />
     <Content Include="img\z7955591127576_f8819339b7548feecd51849fecddb0a1.jpg" />
     <Content Include="img\z7955591130217_4bba29551173b25a61e5cfb01086b19b.jpg" />
-    <Content Include="js\admin.js" />
     <Content Include="js\giohang.js" />
     <Content Include="js\products.js" />
     <Content Include="Models\ProductModel.Context.tt">
@@ -206,11 +200,6 @@
       <DependentUpon>ProductModel.edmx</DependentUpon>
       <LastGenOutput>ProductModel.cs</LastGenOutput>
     </Content>
-    <Content Include="Script\admin-product.js" />
-    <Content Include="Script\admin-recruitment.js" />
-    <Content Include="Script\AdminContent.js" />
-    <Content Include="Script\AdminFAQ.js" />
-    <Content Include="Script\AdminReport.js" />
     <Content Include="Script\Cart.js" />
     <Content Include="Script\DetailsProducts.js" />
     <Content Include="Script\Faq.js" />
@@ -220,11 +209,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="Controllers\AdminContentController.cs" />
-    <Compile Include="Controllers\AdminController.cs" />
-    <Compile Include="Controllers\AdminCustomerController.cs" />
-    <Compile Include="Controllers\AdminProductController.cs" />
-    <Compile Include="Controllers\AdminReportController.cs" />
     <Compile Include="Controllers\EmployeesController.cs" />
     <Compile Include="Controllers\IndexController.cs" />
     <Compile Include="Controllers\MenuController.cs" />
@@ -362,35 +346,6 @@
     <Content Include="Views\Index\Login.cshtml" />
     <Content Include="Views\Shared\_Categoties.cshtml" />
     <Content Include="Views\Index\Cart.cshtml" />
-    <Content Include="Views\Admin\_AdminLayout.cshtml" />
-    <Content Include="Views\Admin\_ViewStart.cshtml" />
-    <Content Include="Views\Admin\Dashboard.cshtml" />
-    <Content Include="Views\AdminProduct\Index.cshtml" />
-    <Content Include="Views\AdminProduct\_ProductList.cshtml" />
-    <Content Include="Views\AdminProduct\Create.cshtml" />
-    <Content Include="Views\AdminProduct\Categories.cshtml" />
-    <Content Include="Views\AdminProduct\CategoryForm.cshtml" />
-    <Content Include="Views\Admin\Orders.cshtml" />
-    <Content Include="Views\Admin\OrderDetail.cshtml" />
-    <Content Include="Views\Admin\Discounts.cshtml" />
-    <Content Include="Views\Admin\CreateDiscount.cshtml" />
-    <Content Include="Views\Admin\EditDiscount.cshtml" />
-    <Content Include="Views\AdminCustomer\Customers.cshtml" />
-    <Content Include="Views\AdminCustomer\CustomerDetail.cshtml" />
-    <Content Include="Views\AdminCustomer\Members.cshtml" />
-    <Content Include="Views\AdminReport\Index.cshtml" />
-    <Content Include="Views\AdminContent\Promotions.cshtml" />
-    <Content Include="Views\AdminContent\_PromotionList.cshtml" />
-    <Content Include="Views\AdminContent\_PromotionForm.cshtml" />
-    <Content Include="Views\AdminContent\FAQs.cshtml" />
-    <Content Include="Views\AdminContent\_FAQList.cshtml" />
-    <Content Include="Views\AdminContent\_FAQForm.cshtml" />
-    <Content Include="Views\AdminContent\Recruitment.cshtml" />
-    <Content Include="Views\AdminContent\_RecruitmentList.cshtml" />
-    <Content Include="Views\AdminContent\_RecruitmentForm.cshtml" />
-    <Content Include="Views\AdminContent\_StoreList.cshtml" />
-    <Content Include="Views\AdminContent\_StoreForm.cshtml" />
-    <Content Include="Views\AdminContent\Stores.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

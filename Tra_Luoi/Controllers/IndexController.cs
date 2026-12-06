@@ -101,28 +101,19 @@ namespace Tra_Luoi.Controllers
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
-                List<Product_Topping> productToppings = db.Product_Topping.Where(pt => pt.ProductID == id).ToList();
+                List<Product_Topping> productToppings = db.Product_Topping
+                    .Where(pt => pt.ProductID == id)
+                    .ToList();
+
                 var result = new List<object>();
 
                 foreach (Product_Topping item in productToppings)
                 {
-                    Topping tp = db.Toppings.FirstOrDefault(t => t.ToppingID == item.ToppingID && (t.IsAvailable == true || t.IsAvailable == null));
-                    if (tp != null)
-                    {
-                        result.Add(new
-                        {
-                            Id = tp.ToppingID,
-                            Name = tp.ToppingName,
-                            Price = tp.Price
-                        });
-                    }
-                }
+                    Topping tp = db.Toppings.FirstOrDefault(t =>
+                        t.ToppingID == item.ToppingID &&
+                        (t.IsAvailable == true || t.IsAvailable == null));
 
-                // Nếu món này chưa có dữ liệu trong Product_Topping thì lấy tất cả Topping có sẵn
-                if (result.Count == 0)
-                {
-                    var allToppings = db.Toppings.Where(t => t.IsAvailable == true || t.IsAvailable == null).ToList();
-                    foreach (var tp in allToppings)
+                    if (tp != null)
                     {
                         result.Add(new
                         {
@@ -136,7 +127,6 @@ namespace Tra_Luoi.Controllers
                 return Json(result, JsonRequestBehavior.AllowGet);
             }
         }
-
 
         // ==========================================
         // ĐĂNG NHẬP / ĐĂNG KÝ / QUÉT MÃ QR MUA NGAY
@@ -176,12 +166,42 @@ namespace Tra_Luoi.Controllers
         {
             using (Tra_LuoiDBContext db = new Tra_LuoiDBContext())
             {
-                Account_User checkExist = db.Account_User.FirstOrDefault(a => a.UserName == userName);
+                Account_User checkExist = db.Account_User
+                .FirstOrDefault(a => a.UserName == userName);
+
                 if (checkExist != null)
                 {
-                    return Json(new { success = false, message = "Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!" }, JsonRequestBehavior.AllowGet);
+                    return Json(new
+                    {
+                        success = false,
+                        message = "Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác!"
+                    });
                 }
+                Customer checkPhone = db.Customers
+    .FirstOrDefault(c => c.Phone == phone);
 
+                if (checkPhone != null)
+                {
+                    return Json(new
+                    {
+                        success = false,
+                        message = "Số điện thoại này đã được sử dụng, vui lòng nhập số khác!"
+                    });
+                }
+                if (!string.IsNullOrWhiteSpace(email))
+                {
+                    Customer checkEmail = db.Customers
+                        .FirstOrDefault(c => c.Email == email);
+
+                    if (checkEmail != null)
+                    {
+                        return Json(new
+                        {
+                            success = false,
+                            message = "Email này đã được sử dụng, vui lòng nhập email khác!"
+                        });
+                    }
+                }
                 string code = Guid.NewGuid().ToString("N").Substring(0, 4).ToUpper();
 
                 string accId = "ACC" + code;
@@ -204,7 +224,7 @@ namespace Tra_Luoi.Controllers
                     Account_User_Id = accId,
                     FullName = fullName,
                     Phone = phone,
-                    Email = email
+                    Email = string.IsNullOrWhiteSpace(email) ? null : email
                 };
                 db.Customers.Add(newCus);
 
@@ -622,6 +642,7 @@ namespace Tra_Luoi.Controllers
         public string CustomerAddress { get; set; }
         public string Note { get; set; }
         public decimal TotalAmount { get; set; }
+        public String DiscountCode { get; set; }
         public List<CartItemDto> Items { get; set; }
     }
 
