@@ -1,0 +1,221 @@
+﻿
+@model Tra_Luoi.Models.AdminDashBoard
+
+@{
+    ViewBag.Title = "Tổng quan";
+    Layout = "~/Views/Shared/Adminstator.cshtml";
+}
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <i class="bi bi-house-door-fill"></i>
+    <span>/</span>
+    <span>Tổng quan</span>
+</div>
+
+<!-- STATISTICS -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-cart-fill"></i>
+        </div>
+
+        <div class="stat-info">
+            <p>Tổng đơn hàng</p>
+            <h2>@Model.TotalOrders.ToString("N0")</h2>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-currency-dollar"></i>
+        </div>
+
+        <div class="stat-info">
+            <p>Tổng doanh thu</p>
+            <h2>@Model.TotalRevenue.ToString("N0")đ</h2>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-people-fill"></i>
+        </div>
+
+        <div class="stat-info">
+            <p>Tổng khách hàng</p>
+            <h2>@Model.TotalCustomers.ToString("N0")</h2>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-box-seam-fill"></i>
+        </div>
+
+        <div class="stat-info">
+            <p>Tổng sản phẩm</p>
+            <h2>@Model.TotalProducts.ToString("N0")</h2>
+        </div>
+    </div>
+
+</section>
+
+<!-- RECENT ORDERS -->
+<section class="content-card orders-card">
+
+    <div class="card-header">
+        <h3>
+            <i class="bi bi-cart-fill"></i>
+            Đơn hàng mới nhất
+        </h3>
+
+        <a href="#">
+            Xem tất cả <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thời gian</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.RecentOrders.Any())
+                {
+                    foreach (var item in Model.RecentOrders)
+                    {
+                        <tr>
+                            <td>@item.OrderCode</td>
+                            <td>@item.CustomerName</td>
+                            <td>@item.TotalAmount.ToString("N0")đ</td>
+                            <td>
+                                <span class="status @item.StatusClass">
+                                    @item.StatusText
+                                </span>
+                            </td>
+                            <td>@item.OrderDateText</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" style="text-align:center;">
+                            Chưa có đơn hàng.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+</section>
+
+<!-- BOTTOM CONTENT -->
+<section class="bottom-grid">
+
+    <!-- BEST SELLING PRODUCTS -->
+    <div class="content-card">
+
+        <div class="card-header">
+            <h3>
+                <i class="bi bi-trophy-fill"></i>
+                Sản phẩm bán chạy
+            </h3>
+
+            <a href="#">
+                Xem chi tiết <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="best-products">
+
+            @if (Model.BestSellingProducts.Any())
+            {
+                foreach (var item in Model.BestSellingProducts)
+                {
+                    <div class="product-item">
+
+                        <div class="product-image">
+                            <i class="bi bi-cup-straw"></i>
+                        </div>
+
+                        <h4>@item.ProductName</h4>
+
+                        <p>@item.Quantity.ToString("N0") ly</p>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <p>Chưa có dữ liệu sản phẩm bán chạy.</p>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- ORDER STATUS -->
+    <div class="content-card">
+
+        <div class="card-header">
+            <h3>
+                <i class="bi bi-pie-chart-fill"></i>
+                Tình trạng đơn hàng
+            </h3>
+        </div>
+
+        <div class="order-status-content">
+
+            <div class="status-list">
+
+                @if (Model.OrderStatuses.Any())
+                {
+                    foreach (var item in Model.OrderStatuses)
+                    {
+                        <div class="status-row">
+
+                            <span class="status-dot"
+                                  style="background-color:@item.Color;">
+                            </span>
+
+                            <span>@item.StatusText</span>
+
+                            <strong>@item.Percentage.ToString("0.#")%</strong>
+
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p>Chưa có dữ liệu đơn hàng.</p>
+                }
+
+            </div>
+
+            <div class="donut-chart"
+                 style="@Model.DonutChartStyle">
+
+                <div class="donut-center">
+                    <strong>@Model.OrderStatusTotalLabel</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

@@ -99,6 +99,7 @@
   <ItemGroup>
     <Content Include="Content\Site.css" />
     <Content Include="css\aboutus.css" />
+    <Content Include="css\Admin.css" />
     <Content Include="css\contact.css" />
     <Content Include="css\ctrecruiment.css" />
     <Content Include="css\dieukhoan.css" />
@@ -116,6 +117,7 @@
     <Content Include="css\store.css" />
     <Content Include="Global.asax" />
     <Content Include="html\aboutus.html" />
+    <Content Include="html\Admin.html" />
     <Content Include="html\c&amp;b.html" />
     <Content Include="html\chitietcafe.html" />
     <Content Include="html\chitietnew1.html" />
@@ -188,6 +190,7 @@
     <Content Include="img\z7955591126707_011760d26a9173924fa86438906542d7.jpg" />
     <Content Include="img\z7955591127576_f8819339b7548feecd51849fecddb0a1.jpg" />
     <Content Include="img\z7955591130217_4bba29551173b25a61e5cfb01086b19b.jpg" />
+    <Content Include="js\Admin.js" />
     <Content Include="js\giohang.js" />
     <Content Include="js\products.js" />
     <Content Include="Models\ProductModel.Context.tt">
@@ -209,6 +212,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\EmployeesController.cs" />
     <Compile Include="Controllers\IndexController.cs" />
     <Compile Include="Controllers\MenuController.cs" />
@@ -219,6 +223,7 @@
     <Compile Include="Models\Account_User.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\AdminDashBoard.cs" />
     <Compile Include="Models\Application.cs">
       <DependentUpon>ProductModel.tt</DependentUpon>
     </Compile>
@@ -346,6 +351,8 @@
     <Content Include="Views\Index\Login.cshtml" />
     <Content Include="Views\Shared\_Categoties.cshtml" />
     <Content Include="Views\Index\Cart.cshtml" />
+    <Content Include="Views\Shared\Adminstator.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trà Lười Admin</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="Admin.css">
+</head>
+<body>
+
+<div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+            </div>
+
+            <div class="logo-text">
+                <h2>Trà Lười</h2>
+                <span>ADMINISTRATION SYSTEM</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <!-- QUẢN LÝ KINH DOANH -->
+            <div class="menu-title">QUẢN LÝ KINH DOANH</div>
+
+            <a href="#" class="menu-item active">
+                <i class="bi bi-house-door-fill"></i>
+                <span>Tổng quan</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-cart-fill"></i>
+                <span>Quản lý đơn hàng</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-cup-hot-fill"></i>
+                <span>Quản lý sản phẩm</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-grid-fill"></i>
+                <span>Quản lý danh mục</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-ticket-perforated-fill"></i>
+                <span>Quản lý mã giảm giá</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-people-fill"></i>
+                <span>Quản lý khách hàng</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-star-fill"></i>
+                <span>Quản lý thành viên</span>
+            </a>
+
+            <div class="menu-divider"></div>
+
+            <!-- QUẢN LÝ NỘI DUNG -->
+            <div class="menu-title">QUẢN LÝ NỘI DUNG</div>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-newspaper"></i>
+                <span>Tin tức & khuyến mãi</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-chat-square-dots-fill"></i>
+                <span>FAQ</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-briefcase-fill"></i>
+                <span>Tuyển dụng</span>
+            </a>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <span>Cửa hàng</span>
+            </a>
+
+            <div class="menu-divider"></div>
+
+            <!-- HỆ THỐNG -->
+            <div class="menu-title">HỆ THỐNG</div>
+
+            <a href="#" class="menu-item">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span>Tài khoản và phân quyền</span>
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+
+        <!-- HEADER -->
+        <header class="admin-header">
+
+            <button class="toggle-btn" id="toggleSidebar">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="admin-account">
+                <div class="avatar">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <span>admin</span>
+                <i class="bi bi-chevron-down"></i>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <main class="admin-content">
+
+            <div class="breadcrumb">
+                <i class="bi bi-house-door-fill"></i>
+                <span>/</span>
+                <span>Tổng quan</span>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-cart-fill"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Tổng đơn hàng</p>
+                        <h2>842</h2>
+                        <span class="stat-up">
+                            <i class="bi bi-arrow-up"></i>
+                            8% so với tháng trước
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Tổng doanh thu</p>
+                        <h2>125.500.000đ</h2>
+                        <span class="stat-up">
+                            <i class="bi bi-arrow-up"></i>
+                            12% so với tháng trước
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Tổng khách hàng</p>
+                        <h2>3.210</h2>
+                        <span class="stat-up">
+                            <i class="bi bi-arrow-up"></i>
+                            15% so với tháng trước
+                        </span>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-box-seam-fill"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Tổng sản phẩm</p>
+                        <h2>48</h2>
+                        <span class="stat-normal">
+                            Không đổi so với tháng trước
+                        </span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- RECENT ORDERS -->
+            <section class="content-card orders-card">
+
+                <div class="card-header">
+                    <h3>
+                        <i class="bi bi-cart-fill"></i>
+                        Đơn hàng mới nhất
+                    </h3>
+
+                    <a href="#">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thời gian</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>DH20261207-001</td>
+                                <td>Nguyễn Văn A</td>
+                                <td>85.000đ</td>
+                                <td>
+                                    <span class="status preparing">
+                                        Đang chuẩn bị
+                                    </span>
+                                </td>
+                                <td>07/12/2026 20:15</td>
+                            </tr>
+
+                            <tr>
+                                <td>DH20261207-002</td>
+                                <td>Trần Thị B</td>
+                                <td>120.000đ</td>
+                                <td>
+                                    <span class="status paid">
+                                        Đã thanh toán
+                                    </span>
+                                </td>
+                                <td>07/12/2026 19:50</td>
+                            </tr>
+
+                            <tr>
+                                <td>DH20261207-003</td>
+                                <td>Lê Văn C</td>
+                                <td>75.000đ</td>
+                                <td>
+                                    <span class="status shipping">
+                                        Đang giao hàng
+                                    </span>
+                                </td>
+                                <td>07/12/2026 18:30</td>
+                            </tr>
+
+                            <tr>
+                                <td>DH20261207-004</td>
+                                <td>Phạm Thị D</td>
+                                <td>90.000đ</td>
+                                <td>
+                                    <span class="status completed">
+                                        Hoàn thành
+                                    </span>
+                                </td>
+                                <td>07/12/2026 17:45</td>
+                            </tr>
+
+                            <tr>
+                                <td>DH20261207-005</td>
+                                <td>Hoàng Văn E</td>
+                                <td>110.000đ</td>
+                                <td>
+                                    <span class="status cancelled">
+                                        Đã hủy
+                                    </span>
+                                </td>
+                                <td>07/12/2026 16:20</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- BOTTOM CONTENT -->
+            <section class="bottom-grid">
+
+                <!-- BEST SELLING PRODUCTS -->
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <h3>
+                            <i class="bi bi-trophy-fill"></i>
+                            Sản phẩm bán chạy
+                        </h3>
+
+                        <a href="#">Xem chi tiết <i class="bi bi-arrow-right"></i></a>
+                    </div>
+
+                    <div class="best-products">
+
+                        <div class="product-item">
+                            <div class="product-image milk-tea">
+                                <i class="bi bi-cup-straw"></i>
+                            </div>
+
+                            <h4>Trà Sữa Truyền Thống</h4>
+                            <p>8.240 ly</p>
+                        </div>
+
+
+                        <div class="product-item">
+                            <div class="product-image coffee">
+                                <i class="bi bi-cup-hot-fill"></i>
+                            </div>
+
+                            <h4>Cà Phê Cappuccino</h4>
+                            <p>6.120 ly</p>
+                        </div>
+
+
+                        <div class="product-item">
+                            <div class="product-image smoothie">
+                                <i class="bi bi-cup-straw"></i>
+                            </div>
+
+                            <h4>Sinh Tố Bơ</h4>
+                            <p>5.780 ly</p>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- ORDER STATUS -->
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <h3>
+                            <i class="bi bi-pie-chart-fill"></i>
+                            Tình trạng đơn hàng
+                        </h3>
+                    </div>
+
+                    <div class="order-status-content">
+
+                        <div class="status-list">
+
+                            <div class="status-row">
+                                <span class="status-dot dot-preparing"></span>
+                                <span>Đang chuẩn bị</span>
+                                <strong>35%</strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="status-dot dot-shipping"></span>
+                                <span>Đang giao hàng</span>
+                                <strong>28%</strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="status-dot dot-completed"></span>
+                                <span>Hoàn thành</span>
+                                <strong>30%</strong>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="status-dot dot-cancelled"></span>
+                                <span>Đã hủy</span>
+                                <strong>7%</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="donut-chart">
+                            <div class="donut-center">
+                                <strong>100%</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<script src="Admin.js"></script>
+
+</body>
+</html>
