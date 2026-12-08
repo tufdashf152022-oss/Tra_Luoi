@@ -51,4 +51,33 @@ namespace Tra_Luoi.Models
         public double Percentage { get; set; }
         public string Color { get; set; }
     }
+
+    public class AdminPageViewModel
+    {
+        public string Title { get; set; }
+        public string Description { get; set; }
+        public string StatusType { get; set; }
+        public List<string> Columns { get; set; }
+        public List<AdminPageRowViewModel> Rows { get; set; }
+        public AdminPageRowViewModel SelectedRow { get; set; }
+
+        public AdminPageViewModel()
+        {
+            Columns = new List<string>();
+            Rows = new List<AdminPageRowViewModel>();
+        }
+    }
+
+    public class AdminPageRowViewModel
+    {
+        public string Id { get; set; }
+        public List<string> Values { get; set; }
+        public string Status { get; set; }
+        public bool CanUpdateStatus { get; set; }
+
+        public AdminPageRowViewModel()
+        {
+            Values = new List<string>();
+        }
+    }
 }

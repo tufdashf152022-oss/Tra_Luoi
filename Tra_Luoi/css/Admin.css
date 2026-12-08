@@ -291,6 +291,56 @@ button {
     text-decoration: underline;
 }
 
+.admin-description {
+    margin-top: 6px;
+    color: #777777;
+    font-size: 13px;
+}
+
+.admin-count {
+    color: #805239;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.admin-actions {
+    white-space: nowrap;
+}
+
+.admin-detail-link {
+    color: #805239;
+    margin-right: 10px;
+}
+
+.status-form {
+    display: inline-block;
+}
+
+.status-form select {
+    padding: 5px 7px;
+    border: 1px solid #E1D4C8;
+    border-radius: 5px;
+    color: #5B3A29;
+    background: #FFFFFF;
+}
+
+.empty-state {
+    text-align: center;
+    color: #777777;
+}
+
+.admin-detail-card {
+    margin-top: 20px;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #EEE8E2;
+}
+
 /* ==============================
    ORDER TABLE
 ============================== */

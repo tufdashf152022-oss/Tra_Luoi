@@ -353,6 +353,19 @@
     <Content Include="Views\Index\Cart.cshtml" />
     <Content Include="Views\Shared\Adminstator.cshtml" />
     <Content Include="Views\Admin\Index.cshtml" />
+    <Content Include="Views\Admin\_ManagementTable.cshtml" />
+    <Content Include="Views\Admin\Accounts.cshtml" />
+    <Content Include="Views\Admin\Orders.cshtml" />
+    <Content Include="Views\Admin\Categories.cshtml" />
+    <Content Include="Views\Admin\Customers.cshtml" />
+    <Content Include="Views\Admin\Memberships.cshtml" />
+    <Content Include="Views\Admin\Promotions.cshtml" />
+    <Content Include="Views\Admin\Stores.cshtml" />
+    <Content Include="Views\Admin\FAQs.cshtml" />
+    <Content Include="Views\Admin\Products.cshtml" />
+    <Content Include="Views\Admin\Discounts.cshtml" />
+    <Content Include="Views\Admin\Recruitment.cshtml" />
+    <Content Include="Views\Admin\Reports.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

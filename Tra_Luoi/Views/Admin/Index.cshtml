@@ -9,7 +9,7 @@
 <!-- BREADCRUMB -->
 <div class="breadcrumb">
     <i class="bi bi-house-door-fill"></i>
-    <span>/</span>
+    @*<span>/</span>*@
     <span>Tổng quan</span>
 </div>
 
@@ -25,8 +25,8 @@
             <p>Tổng đơn hàng</p>
             <h2>@Model.TotalOrders.ToString("N0")</h2>
         </div>
-    </div>
-
+    @*</div>*@
+@**@
     <div class="stat-card">
         <div class="stat-icon">
             <i class="bi bi-currency-dollar"></i>
@@ -71,7 +71,7 @@
             Đơn hàng mới nhất
         </h3>
 
-        <a href="#">
+        <a href="@Url.Action("Orders", "Admin")">
             Xem tất cả <i class="bi bi-arrow-right"></i>
         </a>
     </div>
@@ -134,7 +134,7 @@
                 Sản phẩm bán chạy
             </h3>
 
-            <a href="#">
+            <a href="@Url.Action("Products", "Admin")">
                 Xem chi tiết <i class="bi bi-arrow-right"></i>
             </a>
         </div>

@@ -1,0 +1,77 @@
+@model Tra_Luoi.Models.AdminPageViewModel
+
+<div class="breadcrumb"><i class="bi bi-grid-fill"></i><span>@Model.Title</span></div>
+<div class="content-card admin-management">
+    <div class="card-header">
+        <div>
+            <h3>@Model.Title</h3>
+            <p class="admin-description">@Model.Description</p>
+        </div>
+        <span class="admin-count">@Model.Rows.Count.ToString("N0") bản ghi</span>
+    </div>
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    @foreach (var column in Model.Columns) { <th>@column</th> }
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Rows.Any())
+                {
+                    foreach (var row in Model.Rows)
+                    {
+                        <tr>
+                            @foreach (var value in row.Values) { <td>@value</td> }
+                            <td class="admin-actions">
+                                <a class="admin-detail-link" href="@Url.Action((string)ViewBag.AdminAction, "Admin", new { id = row.Id })">Chi tiết</a>
+                                @if (row.CanUpdateStatus)
+                                {
+                                    <form method="post" action="@Url.Action("UpdateStatus", "Admin")" class="status-form">
+                                        <input type="hidden" name="type" value="@Model.StatusType" />
+                                        <input type="hidden" name="id" value="@row.Id" />
+                                        <select name="status" class="status-select">
+                                            @if (Model.StatusType == "order")
+                                            {
+                                                <option selected="@(row.Status == "Chờ xác nhận")">Chờ xác nhận</option>
+                                                <option selected="@(row.Status == "Đang xử lý")">Đang xử lý</option>
+                                                <option selected="@(row.Status == "Đang giao")">Đang giao</option>
+                                                <option selected="@(row.Status == "Đã giao")">Đã giao</option>
+                                                <option selected="@(row.Status == "Đã hủy")">Đã hủy</option>
+                                            }
+                                            else if (Model.StatusType == "job")
+                                            {
+                                                <option selected="@(row.Status == "Đang tuyển")">Đang tuyển</option>
+                                                <option selected="@(row.Status == "Đã đóng")">Đã đóng</option>
+                                            }
+                                            else
+                                            {
+                                                <option selected="@(row.Status == "Đang hoạt động")">Đang hoạt động</option>
+                                                <option selected="@(row.Status == "Đã tắt")">Đã tắt</option>
+                                            }
+                                        </select>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="@(Model.Columns.Count + 1)" class="empty-state">Chưa có dữ liệu.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@if (Model.SelectedRow != null)
+{
+    <div class="content-card admin-detail-card">
+        <div class="card-header"><h3>Chi tiết bản ghi</h3><a href="@Url.Action((string)ViewBag.AdminAction, "Admin")">Đóng</a></div>
+        @for (int i = 0; i < Model.Columns.Count; i++)
+        {
+            <div class="detail-row"><strong>@Model.Columns[i]</strong><span>@Model.SelectedRow.Values[i]</span></div>
+        }
+    </div>
+}

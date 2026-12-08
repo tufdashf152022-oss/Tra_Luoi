@@ -1,0 +1,18 @@
+@model Tra_Luoi.Models.AdminDashBoard
+@{ ViewBag.Title = "Thống kê báo cáo"; Layout = "~/Views/Shared/Adminstator.cshtml"; }
+<div class="breadcrumb"><i class="bi bi-bar-chart-fill"></i><span>Thống kê báo cáo</span></div>
+<section class="stats-grid">
+    <div class="stat-card"><div class="stat-icon"><i class="bi bi-cart-fill"></i></div><div class="stat-info"><p>Tổng đơn hàng</p><h2>@Model.TotalOrders.ToString("N0")</h2></div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="bi bi-currency-dollar"></i></div><div class="stat-info"><p>Tổng doanh thu</p><h2>@Model.TotalRevenue.ToString("N0")đ</h2></div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="bi bi-people-fill"></i></div><div class="stat-info"><p>Tổng khách hàng</p><h2>@Model.TotalCustomers.ToString("N0")</h2></div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="bi bi-box-seam-fill"></i></div><div class="stat-info"><p>Tổng sản phẩm</p><h2>@Model.TotalProducts.ToString("N0")</h2></div></div>
+</section>
+<section class="content-card">
+    <div class="card-header"><h3><i class="bi bi-pie-chart-fill"></i> Phân bổ trạng thái đơn hàng</h3></div>
+    <div class="status-list">
+        @foreach (var item in Model.OrderStatuses)
+        {
+            <div class="status-row"><span class="status-dot" style="background-color:@item.Color"></span><span>@item.StatusText</span><strong>@item.Count đơn (@item.Percentage.ToString("0.#")%)</strong></div>
+        }
+    </div>
+</section>
