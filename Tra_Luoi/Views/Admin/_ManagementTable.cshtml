@@ -38,7 +38,10 @@
                         <tr>
                             @foreach (var value in row.Values) { <td>@value</td> }
                             <td class="admin-actions">
-                                <a class="admin-detail-link" href="@Url.Action((string)ViewBag.AdminAction, "Admin", new { id = row.Id })">Chi ti&#7871;t</a>
+                                @if (ViewBag.AdminAction as string != "Products" && ViewBag.AdminAction as string != "Recruitment")
+                                {
+                                    <a class="admin-detail-link" href="@Url.Action((string)ViewBag.AdminAction, "Admin", new { id = row.Id })">Chi ti&#7871;t</a>
+                                }
                                 @if (!String.IsNullOrEmpty(Model.CrudType))
                                 {
                                     <a class="admin-edit-link" href="@Url.Action("Form", "Admin", new { type = Model.CrudType, id = row.Id })">S&#7917;a</a>
