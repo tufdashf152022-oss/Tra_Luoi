@@ -366,6 +366,7 @@
     <Content Include="Views\Admin\Discounts.cshtml" />
     <Content Include="Views\Admin\Recruitment.cshtml" />
     <Content Include="Views\Admin\Reports.cshtml" />
+    <Content Include="Views\Admin\Form.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

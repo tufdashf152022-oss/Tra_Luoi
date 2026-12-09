@@ -1,0 +1,36 @@
+@model Tra_Luoi.Models.AdminFormViewModel
+@{ ViewBag.Title = Model.Title; Layout = "~/Views/Shared/Adminstator.cshtml"; }
+<div class="breadcrumb"><i class="bi bi-pencil-square"></i><span>@Model.Title</span></div>
+<div class="content-card admin-form-card">
+    <div class="card-header">
+        <h3>@Model.Title</h3>
+        <a href="@Url.Action(Model.ReturnAction, "Admin")">Quay lại</a>
+    </div>
+    @if (!String.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="admin-alert admin-alert-error">@Model.ErrorMessage</div>
+    }
+    <form method="post" action="@Url.Action("Save", "Admin")" class="admin-form">
+        <input type="hidden" name="type" value="@Model.Type" />
+        <input type="hidden" name="id" value="@Model.Id" />
+        @foreach (var field in Model.Fields)
+        {
+            <div class="admin-form-field">
+                <label for="@field.Name">@field.Label@if (field.Required) { <span>*</span> }</label>
+                @if (field.InputType == "checkbox")
+                {
+                    <input type="hidden" name="@field.Name" value="false" />
+                    <input id="@field.Name" type="checkbox" name="@field.Name" value="true" @(field.Value == "true" ? "checked" : "") />
+                }
+                else
+                {
+                    <input id="@field.Name" type="@field.InputType" name="@field.Name" value="@field.Value" @(field.Required ? "required" : "") @(field.ReadOnly ? "readonly" : "") />
+                }
+            </div>
+        }
+        <div class="admin-form-actions">
+            <button type="submit" class="admin-primary-button"><i class="bi bi-check-lg"></i> Lưu dữ liệu</button>
+            <a href="@Url.Action(Model.ReturnAction, "Admin")" class="admin-cancel-button">Hủy</a>
+        </div>
+    </form>
+</div>

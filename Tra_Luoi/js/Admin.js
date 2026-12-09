@@ -2,9 +2,11 @@
 const toggleSidebar = document.getElementById("toggleSidebar");
 const sidebar = document.getElementById("sidebar");
 
-toggleSidebar.addEventListener("click", function () {
-    sidebar.classList.toggle("collapsed");
-});
+if (toggleSidebar && sidebar) {
+    toggleSidebar.addEventListener("click", function () {
+        sidebar.classList.toggle("collapsed");
+    });
+}
 
 document.querySelectorAll(".status-select").forEach(function (select) {
     select.addEventListener("change", function () {

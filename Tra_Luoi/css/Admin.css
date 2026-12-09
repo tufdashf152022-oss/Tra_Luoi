@@ -341,6 +341,102 @@ button {
     border-bottom: 1px solid #EEE8E2;
 }
 
+.admin-primary-button,
+.admin-cancel-button,
+.admin-delete-button {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.admin-primary-button {
+    background: #805239;
+    color: #FFFFFF;
+}
+
+.admin-cancel-button {
+    background: #F1E8DF;
+    color: #5B3A29;
+}
+
+.admin-edit-link {
+    color: #805239;
+    margin-right: 8px;
+}
+
+.delete-form {
+    display: inline-block;
+}
+
+.admin-delete-button {
+    background: #FFE0DE;
+    color: #B42318;
+}
+
+.admin-form-card {
+    max-width: 760px;
+}
+
+.admin-form {
+    display: grid;
+    gap: 15px;
+}
+
+.admin-form-field {
+    display: grid;
+    gap: 6px;
+}
+
+.admin-form-field label {
+    color: #4C382B;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-form-field label span {
+    color: #B42318;
+    margin-left: 4px;
+}
+
+.admin-form-field input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #E1D4C8;
+    border-radius: 6px;
+    color: #3D3029;
+}
+
+.admin-form-field input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+.admin-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.admin-alert {
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.admin-alert-success {
+    background: #E0F2DF;
+    color: #218838;
+}
+
+.admin-alert-error {
+    background: #FFE0DE;
+    color: #B42318;
+}
+
 /* ==============================
    ORDER TABLE
 ============================== */

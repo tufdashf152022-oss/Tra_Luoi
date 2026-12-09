@@ -57,6 +57,7 @@ namespace Tra_Luoi.Models
         public string Title { get; set; }
         public string Description { get; set; }
         public string StatusType { get; set; }
+        public string CrudType { get; set; }
         public List<string> Columns { get; set; }
         public List<AdminPageRowViewModel> Rows { get; set; }
         public AdminPageRowViewModel SelectedRow { get; set; }
@@ -74,10 +75,36 @@ namespace Tra_Luoi.Models
         public List<string> Values { get; set; }
         public string Status { get; set; }
         public bool CanUpdateStatus { get; set; }
+        public bool CanManage { get; set; }
 
         public AdminPageRowViewModel()
         {
             Values = new List<string>();
         }
+    }
+
+    public class AdminFormViewModel
+    {
+        public string Title { get; set; }
+        public string Type { get; set; }
+        public string Id { get; set; }
+        public string ReturnAction { get; set; }
+        public string ErrorMessage { get; set; }
+        public List<AdminFormFieldViewModel> Fields { get; set; }
+
+        public AdminFormViewModel()
+        {
+            Fields = new List<AdminFormFieldViewModel>();
+        }
+    }
+
+    public class AdminFormFieldViewModel
+    {
+        public string Name { get; set; }
+        public string Label { get; set; }
+        public string Value { get; set; }
+        public string InputType { get; set; }
+        public bool Required { get; set; }
+        public bool ReadOnly { get; set; }
     }
 }

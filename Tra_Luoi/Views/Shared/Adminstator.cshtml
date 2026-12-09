@@ -19,6 +19,8 @@
 
 <body>
 
+@{ var currentAdminAction = ViewContext.RouteData.Values["action"] as string; }
+
     <div class="admin-wrapper">
 
         <!-- SIDEBAR -->
@@ -37,44 +39,44 @@
 
                 <div class="menu-title">QUẢN LÝ KINH DOANH</div>
 
-                <a href="@Url.Action("Index", "Admin")" class="menu-item active">
+                <a href="@Url.Action("Index", "Admin")" class="@(currentAdminAction == "Index" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-house-door-fill"></i>
                     <span>Tổng quan</span>
                 </a>
 
-                <a href="@Url.Action("Orders", "Admin")" class="menu-item">
+                <a href="@Url.Action("Orders", "Admin")" class="@(currentAdminAction == "Orders" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-cart-fill"></i>
                     <span>Quản lý đơn hàng</span>
                 </a>
 
-                <a href="@Url.Action("Products", "Admin")" class="menu-item">
+                <a href="@Url.Action("Products", "Admin")" class="@(currentAdminAction == "Products" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-cup-hot-fill"></i>
                     <span>Quản lý sản phẩm</span>
                 </a>
 
-                <a href="@Url.Action("Categories", "Admin")" class="menu-item">
+                <a href="@Url.Action("Categories", "Admin")" class="@(currentAdminAction == "Categories" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-grid-fill"></i>
                     <span>Quản lý danh mục</span>
                 </a>
 
-                <a href="@Url.Action("Discounts", "Admin")" class="menu-item">
+                <a href="@Url.Action("Discounts", "Admin")" class="@(currentAdminAction == "Discounts" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-ticket-perforated-fill"></i>
                     <span>Quản lý mã giảm giá</span>
                 </a>
 
-                <a href="@Url.Action("Customers", "Admin")" class="menu-item">
+                <a href="@Url.Action("Customers", "Admin")" class="@(currentAdminAction == "Customers" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-people-fill"></i>
                     <span>Quản lý khách hàng</span>
                 </a>
 
-                <a href="@Url.Action("Memberships", "Admin")" class="menu-item">
+                <a href="@Url.Action("Memberships", "Admin")" class="@(currentAdminAction == "Memberships" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-star-fill"></i>
                     <span>Quản lý thành viên</span>
                 </a>
 
                 <div class="menu-divider"></div>
 
-                <a href="@Url.Action("Reports", "Admin")" class="menu-item">
+                <a href="@Url.Action("Reports", "Admin")" class="@(currentAdminAction == "Reports" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-bar-chart-fill"></i>
                     <span>Thống kê báo cáo</span>
                 </a>
@@ -83,22 +85,22 @@
 
                 <div class="menu-title">QUẢN LÝ NỘI DUNG</div>
 
-                <a href="@Url.Action("Promotions", "Admin")" class="menu-item">
+                <a href="@Url.Action("Promotions", "Admin")" class="@(currentAdminAction == "Promotions" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-newspaper"></i>
                     <span>Tin tức & khuyến mãi</span>
                 </a>
 
-                <a href="@Url.Action("FAQs", "Admin")" class="menu-item">
+                <a href="@Url.Action("FAQs", "Admin")" class="@(currentAdminAction == "FAQs" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-chat-square-dots-fill"></i>
                     <span>FAQ</span>
                 </a>
 
-                <a href="@Url.Action("Recruitment", "Admin")" class="menu-item">
+                <a href="@Url.Action("Recruitment", "Admin")" class="@(currentAdminAction == "Recruitment" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-briefcase-fill"></i>
                     <span>Tuyển dụng</span>
                 </a>
 
-                <a href="@Url.Action("Stores", "Admin")" class="menu-item">
+                <a href="@Url.Action("Stores", "Admin")" class="@(currentAdminAction == "Stores" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-geo-alt-fill"></i>
                     <span>Cửa hàng</span>
                 </a>
@@ -107,7 +109,7 @@
 
                 <div class="menu-title">HỆ THỐNG</div>
 
-                <a href="@Url.Action("Accounts", "Admin")" class="menu-item">
+                <a href="@Url.Action("Accounts", "Admin")" class="@(currentAdminAction == "Accounts" ? "menu-item active" : "menu-item")">
                     <i class="bi bi-shield-lock-fill"></i>
                     <span>Tài khoản và phân quyền</span>
                 </a>
