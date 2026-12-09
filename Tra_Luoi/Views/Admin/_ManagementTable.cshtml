@@ -16,10 +16,10 @@
             <h3>@Model.Title</h3>
             <p class="admin-description">@Model.Description</p>
         </div>
-        <span class="admin-count">@Model.Rows.Count.ToString("N0") bản ghi</span>
+        <span class="admin-count">@Model.Rows.Count.ToString("N0") b&#7843;n ghi</span>
         @if (!String.IsNullOrEmpty(Model.CrudType))
         {
-            <a class="admin-primary-button" href="@Url.Action("Form", "Admin", new { type = Model.CrudType })"><i class="bi bi-plus-lg"></i> Thêm mới</a>
+            <a class="admin-primary-button" href="@Url.Action("Form", "Admin", new { type = Model.CrudType })"><i class="bi bi-plus-lg"></i> Th&#234;m m&#7899;i</a>
         }
     </div>
     <div class="table-responsive">
@@ -27,7 +27,7 @@
             <thead>
                 <tr>
                     @foreach (var column in Model.Columns) { <th>@column</th> }
-                    <th>Thao tác</th>
+                    <th>Thao t&#225;c</th>
                 </tr>
             </thead>
             <tbody>
@@ -38,14 +38,14 @@
                         <tr>
                             @foreach (var value in row.Values) { <td>@value</td> }
                             <td class="admin-actions">
-                                <a class="admin-detail-link" href="@Url.Action((string)ViewBag.AdminAction, "Admin", new { id = row.Id })">Chi tiết</a>
+                                <a class="admin-detail-link" href="@Url.Action((string)ViewBag.AdminAction, "Admin", new { id = row.Id })">Chi ti&#7871;t</a>
                                 @if (!String.IsNullOrEmpty(Model.CrudType))
                                 {
-                                    <a class="admin-edit-link" href="@Url.Action("Form", "Admin", new { type = Model.CrudType, id = row.Id })">Sửa</a>
-                                    <form method="post" action="@Url.Action("Delete", "Admin")" class="delete-form" onsubmit="return confirm('Bạn có chắc muốn xóa bản ghi này không?');">
+                                    <a class="admin-edit-link" href="@Url.Action("Form", "Admin", new { type = Model.CrudType, id = row.Id })">S&#7917;a</a>
+                                    <form method="post" action="@Url.Action("Delete", "Admin")" class="delete-form" onsubmit="return confirm('Ban co chac muon xoa ban ghi nay khong?');">
                                         <input type="hidden" name="type" value="@Model.CrudType" />
                                         <input type="hidden" name="id" value="@row.Id" />
-                                        <button type="submit" class="admin-delete-button">Xóa</button>
+                                        <button type="submit" class="admin-delete-button">X&#243;a</button>
                                     </form>
                                 }
                                 @if (row.CanUpdateStatus)
@@ -56,21 +56,21 @@
                                         <select name="status" class="status-select">
                                             @if (Model.StatusType == "order")
                                             {
-                                                if (row.Status == "Chờ xác nhận") { <option selected="selected">Chờ xác nhận</option> } else { <option>Chờ xác nhận</option> }
-                                                if (row.Status == "Đang xử lý") { <option selected="selected">Đang xử lý</option> } else { <option>Đang xử lý</option> }
-                                                if (row.Status == "Đang giao") { <option selected="selected">Đang giao</option> } else { <option>Đang giao</option> }
-                                                if (row.Status == "Đã giao") { <option selected="selected">Đã giao</option> } else { <option>Đã giao</option> }
-                                                if (row.Status == "Đã hủy") { <option selected="selected">Đã hủy</option> } else { <option>Đã hủy</option> }
+                                                if (row.Status == "Chờ xác nhận") { <option selected="selected">Ch&#7901; x&#225;c nh&#7853;n</option> } else { <option>Ch&#7901; x&#225;c nh&#7853;n</option> }
+                                                if (row.Status == "Đang xử lý") { <option selected="selected">&#272;ang x&#7917; l&#253;</option> } else { <option>&#272;ang x&#7917; l&#253;</option> }
+                                                if (row.Status == "Đang giao") { <option selected="selected">&#272;ang giao</option> } else { <option>&#272;ang giao</option> }
+                                                if (row.Status == "Đã giao") { <option selected="selected">&#272;&#227; giao</option> } else { <option>&#272;&#227; giao</option> }
+                                                if (row.Status == "Đã hủy") { <option selected="selected">&#272;&#227; h&#7911;y</option> } else { <option>&#272;&#227; h&#7911;y</option> }
                                             }
                                             else if (Model.StatusType == "job")
                                             {
-                                                if (row.Status == "Đang tuyển") { <option selected="selected">Đang tuyển</option> } else { <option>Đang tuyển</option> }
-                                                if (row.Status == "Đã đóng") { <option selected="selected">Đã đóng</option> } else { <option>Đã đóng</option> }
+                                                if (row.Status == "Đang tuyển") { <option selected="selected">&#272;ang tuy&#7875;n</option> } else { <option>&#272;ang tuy&#7875;n</option> }
+                                                if (row.Status == "Đã đóng") { <option selected="selected">&#272;&#227; &#273;&#243;ng</option> } else { <option>&#272;&#227; &#273;&#243;ng</option> }
                                             }
                                             else
                                             {
-                                                if (row.Status == "Đang hoạt động") { <option selected="selected">Đang hoạt động</option> } else { <option>Đang hoạt động</option> }
-                                                if (row.Status == "Đã tắt") { <option selected="selected">Đã tắt</option> } else { <option>Đã tắt</option> }
+                                                if (row.Status == "Đang hoạt động") { <option selected="selected">&#272;ang ho&#7841;t &#273;&#7897;ng</option> } else { <option>&#272;ang ho&#7841;t &#273;&#7897;ng</option> }
+                                                if (row.Status == "Đã tắt") { <option selected="selected">&#272;&#227; t&#7855;t</option> } else { <option>&#272;&#227; t&#7855;t</option> }
                                             }
                                         </select>
                                     </form>
@@ -90,7 +90,7 @@
 @if (Model.SelectedRow != null)
 {
     <div class="content-card admin-detail-card">
-        <div class="card-header"><h3>Chi tiết bản ghi</h3><a href="@Url.Action((string)ViewBag.AdminAction, "Admin")">Đóng</a></div>
+        <div class="card-header"><h3>Chi ti&#7871;t b&#7843;n ghi</h3><a href="@Url.Action((string)ViewBag.AdminAction, "Admin")">&#272;&#243;ng</a></div>
         @for (int i = 0; i < Model.Columns.Count; i++)
         {
             <div class="detail-row"><strong>@Model.Columns[i]</strong><span>@Model.SelectedRow.Values[i]</span></div>

@@ -357,6 +357,10 @@ button {
     color: #FFFFFF;
 }
 
+.card-header a.admin-primary-button {
+    color: #FFFFFF;
+}
+
 .admin-cancel-button {
     background: #F1E8DF;
     color: #5B3A29;
