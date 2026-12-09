@@ -38,7 +38,7 @@
                         <tr>
                             @foreach (var value in row.Values) { <td>@value</td> }
                             <td class="admin-actions">
-                                @if (ViewBag.AdminAction as string != "Products" && ViewBag.AdminAction as string != "Recruitment")
+                                @if (ViewBag.AdminAction as string != "Products" && ViewBag.AdminAction as string != "Recruitment" && ViewBag.AdminAction as string != "Promotions")
                                 {
                                     <a class="admin-detail-link" href="@Url.Action((string)ViewBag.AdminAction, "Admin", new { id = row.Id })">Chi ti&#7871;t</a>
                                 }
